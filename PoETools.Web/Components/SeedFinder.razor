@@ -78,12 +78,12 @@ else
                     <a href="@TradeUrl(TradeLinks.Global, TopSeeds)" target="_blank" rel="noopener">국제 거래소</a>
                 </span>
             </div>
-            <p class="tj-help">점수가 높은 시드 @(hits.Length)개 · 시드를 누르면 위에서 그 시드로 보여 드려요 · 오른쪽 링크는 그 시드만 거래소에서 찾아요</p>
+            <p class="tj-help">점수가 높은 시드 @(hits.Length)개 · 시드를 누르면 옆(좁은 화면은 아래)에 그 시드 결과가 나와요 · 오른쪽 링크는 그 시드만 거래소에서 찾아요</p>
             <ol class="tj-hits">
                 @foreach (var h in hits)
                 {
-                    <li>
-                        <button type="button" @onclick="() => OnPick.InvokeAsync(h.Seed)">
+                    <li class="@(h.Seed == Current ? "on" : "")">
+                        <button type="button" aria-current="@(h.Seed == Current ? "true" : null)" @onclick="() => OnPick.InvokeAsync(h.Seed)">
                             <span class="tj-hit-seed">@h.Seed.ToString("N0")</span>
                             <span class="tj-hit-score">@h.Score.ToString("0.##", CultureInfo.InvariantCulture)점</span>
                             <span class="tj-hit-counts">
@@ -108,6 +108,8 @@ else
     /// <summary>거래소 검색에 쓸 정복자 (정복자 상관없이를 켜면 이 주얼의 정복자 셋 모두)</summary>
     [Parameter, EditorRequired] public Conqueror Conqueror { get; set; } = default!;
     [Parameter, EditorRequired] public IReadOnlyCollection<int> Chosen { get; set; } = [];
+    /// <summary>지금 보고 있는 시드 (결과 목록에서 표시)</summary>
+    [Parameter] public int? Current { get; set; }
     /// <summary>고른 노드가 바뀔 때마다 올라가는 번호 (같은 HashSet을 고쳐 쓰므로 이것으로 바뀐 것을 압니다)</summary>
     [Parameter] public int ChosenVersion { get; set; }
     [Parameter] public EventCallback<int> OnPick { get; set; }

@@ -684,6 +684,29 @@ a.back { display: inline-block; text-decoration: none; }
 .tj-hits li { display: flex; align-items: stretch; gap: 6px; }
 .tj-hits li > button { flex: 1; }
 .tj-hits li > a { display: flex; align-items: center; padding: 0 10px; font-size: .8rem; }
+.tj-hits li.on > button { border-color: var(--faction); background: #241a10; box-shadow: inset 3px 0 0 var(--faction); }
+
+/* 시드 찾기 옆 고정 패널: 시드를 누르면 여기서 바로 결과를 봅니다. 좁은 화면에서는 목록 아래로 내려갑니다. */
+.tj-finder-layout { display: grid; gap: 16px; }
+.tj-finder-main { min-width: 0; }
+@media (min-width: 1000px) {
+    .tj-finder-layout.with-side { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+    .tj-finder-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+.tj-finder-side {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; background: #120e0b; border: 1px solid var(--faction); border-radius: 8px;
+}
+.tj-side-title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--muted); font-size: .9rem; }
+.tj-side-title b { color: var(--gold); font-size: 1.25rem; }
+.tj-side-changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.tj-side-changes li {
+    display: flex; flex-direction: column; gap: 2px; padding: 6px 10px;
+    background: #0f0c0a; border: 1px solid var(--line); border-radius: 6px; font-size: .88rem;
+}
+.tj-side-changes li.replaced { border-left: 3px solid var(--faction); }
+.tj-side-changes small { color: #cfc3ad; font-size: .8rem; }
+.tj-finder-side .pob-actions { grid-template-columns: 1fr; }
 
 /* 크래프팅 계산기 (/craft) */
 .cr-row { display: flex; flex-wrap: wrap; gap: 12px; }

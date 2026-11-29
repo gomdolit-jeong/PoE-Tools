@@ -89,29 +89,7 @@
                 }
                 else
                 {
-                    <svg class="tj-zoom" viewBox="@ZoomViewBox" role="img" aria-label="고른 소켓의 대형 반경">
-                        <circle class="tj-zradius" cx="@F(socket.X)" cy="@F(socket.Y)" r="@F(TimelessTree.LargeRadius)" />
-                        <path class="tj-zedge" d="@zoomEdges" />
-                        <path class="tj-zedge on" d="@zoomPathEdges" />
-                        @foreach (var n in zoomNodes)
-                        {
-                            var change = changes.GetValueOrDefault(n.I);
-                            <g class="tj-znode @NodeClass(n, change)" @onclick="() => ClickNode(n)">
-                                <circle cx="@F(n.X)" cy="@F(n.Y)" r="@NodeRadius(n)" />
-                                <title>@NodeTooltip(n, change)</title>
-                            </g>
-                        }
-                        <polygon class="tj-zjewel" points="@JewelPoints(socket)" />
-                        @foreach (var n in zoomNodes.Where(n => (n.IsNotable || n.IsKeystone) && inRadius.Contains(n.I)))
-                        {
-                            var change = changes.GetValueOrDefault(n.I);
-                            @* <g>로 감싸야 Razor가 SVG <text>를 자기 <text> 태그로 착각하지 않습니다. *@
-                            <g>
-                                <text class="tj-zlabel @(change?.Kind == NodeChangeKind.Replaced ? "changed" : "")"
-                                      x="@F(n.X)" y="@F(n.Y + NodeRadius(n) + 75)">@Label(n, change)</text>
-                            </g>
-                        }
-                    </svg>
+                    @ZoomMap
                 }
             </div>
 
@@ -218,7 +196,76 @@
     {
         <section class="panel">
             <h2>4. 시드 찾기</h2>
-            <SeedFinder Socket="socket" Jewel="jewel" Conqueror="conqueror" Chosen="chosen" ChosenVersion="chosenVersion" OnPick="PickSeed" />
+            @* 넓은 화면에서는 시드 목록 옆에 지금 시드의 결과(확대 그림·고른 노드 변화·PoB)를 고정해서, 시드를 눌러 가며 바로 비교합니다. *@
+            <div class="tj-finder-layout @(chosen.Count > 0 ? "with-side" : "")">
+                <div class="tj-finder-main">
+                    <SeedFinder Socket="socket" Jewel="jewel" Conqueror="conqueror" Chosen="chosen" ChosenVersion="chosenVersion"
+                                Current="@(SeedValid ? seed : null)" OnPick="PickSeed" />
+                </div>
+                @if (chosen.Count > 0)
+                {
+                    <aside class="tj-finder-side" aria-label="지금 시드 결과">
+                        <p class="tj-side-title">
+                            @if (SeedValid)
+                            {
+                                <b>@seed!.Value.ToString("N0")</b> <span>@jewel.Korean · @conqueror.Display</span>
+                            }
+                            else
+                            {
+                                <span>왼쪽 목록에서 시드를 누르면 여기서 바로 보여 드려요</span>
+                            }
+                        </p>
+                        @ZoomMap
+                        @if (SeedValid)
+                        {
+                            @if (computing)
+                            {
+                                <p class="tj-help">변환표를 받는 중이에요…</p>
+                            }
+                            else if (changesFailed)
+                            {
+                                <p class="tj-help bad">변환표를 받지 못했어요.</p>
+                            }
+                            else
+                            {
+                                <ul class="tj-side-changes">
+                                    @foreach (var id in chosen.OrderBy(id => tree!.Nodes[id].IsSmall).ThenBy(id => tree!.Nodes[id].Display))
+                                    {
+                                        var n = tree!.Nodes[id];
+                                        var c = changes.GetValueOrDefault(id);
+                                        <li class="@(c?.Kind == NodeChangeKind.Replaced ? "replaced" : "")">
+                                            <span class="tj-from">@(n.IsSmall ? "작은 패시브" : n.Display)</span>
+                                            @if (c is null)
+                                            {
+                                                <span class="tj-arrow">그대로</span>
+                                            }
+                                            else if (c.Kind == NodeChangeKind.Replaced)
+                                            {
+                                                <span class="tj-arrow">→ <b>@c.Title</b></span>
+                                            }
+                                            else
+                                            {
+                                                <span class="tj-arrow">+ @string.Join(", ", c.Lines)</span>
+                                            }
+                                            @if (c?.Kind == NodeChangeKind.Replaced)
+                                            {
+                                                @foreach (var line in c.Lines)
+                                                {
+                                                    <small>@line</small>
+                                                }
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            @if (Code is { } sideCode)
+                            {
+                                <PobActions Code="@sideCode" Description="이 시드가 소켓에 꽂힌 상태로 열려요" />
+                            }
+                        }
+                    </aside>
+                }
+            </div>
         </section>
     }
 
@@ -455,6 +502,31 @@
         }
         return sb.ToString();
     }
+
+    /// <summary>고른 소켓의 대형 반경 확대 그림. 2단계와 4단계 옆 패널에서 같이 씁니다.</summary>
+    RenderFragment ZoomMap => @<svg class="tj-zoom" viewBox="@ZoomViewBox" role="img" aria-label="고른 소켓의 대형 반경">
+        <circle class="tj-zradius" cx="@F(socket!.X)" cy="@F(socket.Y)" r="@F(TimelessTree.LargeRadius)" />
+        <path class="tj-zedge" d="@zoomEdges" />
+        <path class="tj-zedge on" d="@zoomPathEdges" />
+        @foreach (var n in zoomNodes)
+        {
+            var change = changes.GetValueOrDefault(n.I);
+            <g class="tj-znode @NodeClass(n, change)" @onclick="() => ClickNode(n)">
+                <circle cx="@F(n.X)" cy="@F(n.Y)" r="@NodeRadius(n)" />
+                <title>@NodeTooltip(n, change)</title>
+            </g>
+        }
+        <polygon class="tj-zjewel" points="@JewelPoints(socket)" />
+        @foreach (var n in zoomNodes.Where(n => (n.IsNotable || n.IsKeystone) && inRadius.Contains(n.I)))
+        {
+            var change = changes.GetValueOrDefault(n.I);
+            @* <g>로 감싸야 Razor가 SVG <text>를 자기 <text> 태그로 착각하지 않습니다. *@
+            <g>
+                <text class="tj-zlabel @(change?.Kind == NodeChangeKind.Replaced ? "changed" : "")"
+                      x="@F(n.X)" y="@F(n.Y + NodeRadius(n) + 75)">@Label(n, change)</text>
+            </g>
+        }
+    </svg>;
 
     static int NodeRadius(TreeNode n) => n.IsKeystone ? 95 : n.IsNotable ? 65 : 38;
 
