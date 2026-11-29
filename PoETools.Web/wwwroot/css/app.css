@@ -690,7 +690,7 @@ a.back { display: inline-block; text-decoration: none; }
 .tj-finder-layout { display: grid; gap: 16px; }
 .tj-finder-main { min-width: 0; }
 @media (min-width: 1000px) {
-    .tj-finder-layout.with-side { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+    .tj-finder-layout.with-side { grid-template-columns: minmax(0, 1fr) 440px; align-items: start; }
     .tj-finder-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
 }
 .tj-finder-side {
