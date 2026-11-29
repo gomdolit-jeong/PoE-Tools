@@ -28,13 +28,18 @@ public static class TradeLinks
             ? [league, $"Hardcore {league}", "Standard", "Hardcore"]
             : ["Standard", "Hardcore"];
 
-    /// <summary>시드들 중 하나라도 맞는 주얼을 찾는 검색 주소. conquerors가 여럿이면 정복자도 상관없이 찾습니다.</summary>
-    public static string Url(TradeSite site, string league, IEnumerable<Conqueror> conquerors, IEnumerable<int> seeds)
+    /// <summary>
+    /// 시드들 중 하나라도 맞는 주얼을 찾는 검색 주소. 주얼의 정복자 모두를 조건에 넣되, enabled에 든 정복자만 체크하고
+    /// 나머지는 체크를 풀어 둡니다 (거래소에서 체크만 하면 다른 정복자도 찾을 수 있게).
+    /// </summary>
+    public static string Url(TradeSite site, string league, IEnumerable<Conqueror> conquerors, IReadOnlyCollection<Conqueror> enabled,
+        IEnumerable<int> seeds)
     {
         var filters = seeds.SelectMany(seed => conquerors.Select(c => new
         {
             id = StatId(c),
             value = new { min = seed, max = seed },
+            disabled = !enabled.Contains(c),
         })).ToArray();
         var query = new
         {

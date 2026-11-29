@@ -119,12 +119,13 @@ else
     string league = "Standard";
     bool anyConqueror;
 
+    /// <summary>거래소 검색에서 체크해 둘 정복자 (나머지 정복자도 체크를 푼 채로 조건에 들어갑니다)</summary>
     Conqueror[] TradeConquerors => anyConqueror ? Jewel.Conquerors : [Conqueror];
 
-    /// <summary>한 번에 검색할 상위 시드 (정복자 상관없이면 시드마다 조건이 셋이라 PoB처럼 줄입니다)</summary>
-    int[] TopSeeds => (hits ?? []).Take(Math.Max(1, TradeLinks.MaxFilters / TradeConquerors.Length)).Select(h => h.Seed).ToArray();
+    /// <summary>한 번에 검색할 상위 시드. 시드마다 정복자 수만큼 조건이 들어가서 PoB처럼 줄입니다.</summary>
+    int[] TopSeeds => (hits ?? []).Take(Math.Max(1, TradeLinks.MaxFilters / Jewel.Conquerors.Length)).Select(h => h.Seed).ToArray();
 
-    string TradeUrl(TradeSite site, int[] seeds) => TradeLinks.Url(site, league, TradeConquerors, seeds);
+    string TradeUrl(TradeSite site, int[] seeds) => TradeLinks.Url(site, league, Jewel.Conquerors, TradeConquerors, seeds);
 
     protected override async Task OnInitializedAsync()
     {
