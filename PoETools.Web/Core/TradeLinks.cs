@@ -45,7 +45,8 @@ public static class TradeLinks
         {
             query = new
             {
-                status = new { option = "online" },
+                // "available" = 즉시 구매 및 직접 거래. "online"(직접 거래만)이면 즉시 구매 매물이 빠져서 결과가 비기 쉽습니다.
+                status = new { option = "available" },
                 stats = new[] { new { type = "count", value = new { min = 1 }, filters } },
             },
             sort = new { price = "asc" },
