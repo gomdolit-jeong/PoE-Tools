@@ -159,7 +159,7 @@
                     {
                         <button type="button" class="tj-change @(c.Node.IsKeystone ? "key" : "") @(c.Node == selectedNode ? "on" : "")"
                                 @onclick="() => selectedNode = c.Node">
-                            <span class="tj-from">@c.Node.Display</span>
+                            <span class="tj-from">@NodeName(c.Node)</span>
                             @if (c.Kind == NodeChangeKind.Replaced)
                             {
                                 <span class="tj-arrow">→ <b>@c.Title</b></span>
@@ -200,7 +200,7 @@
             <div class="tj-finder-layout @(chosen.Count > 0 ? "with-side" : "")">
                 <div class="tj-finder-main">
                     <SeedFinder Socket="socket" Jewel="jewel" Conqueror="conqueror" Chosen="chosen" ChosenVersion="chosenVersion"
-                                Current="@(SeedValid ? seed : null)" OnPick="PickSeed" />
+                                Current="@(SeedValid ? seed : null)" OnPick="PickSeed" OnWeightsChanged="w => wantWeights = w" />
                 </div>
                 @if (chosen.Count > 0)
                 {
@@ -228,35 +228,53 @@
                             }
                             else
                             {
-                                <ul class="tj-side-changes">
-                                    @foreach (var id in chosen.OrderBy(id => tree!.Nodes[id].IsSmall).ThenBy(id => tree!.Nodes[id].Display))
-                                    {
-                                        var n = tree!.Nodes[id];
-                                        var c = changes.GetValueOrDefault(id);
-                                        <li class="@(c?.Kind == NodeChangeKind.Replaced ? "replaced" : "")">
-                                            <span class="tj-from">@(n.IsSmall ? "작은 패시브" : n.Display)</span>
-                                            @if (c is null)
-                                            {
-                                                <span class="tj-arrow">그대로</span>
-                                            }
-                                            else if (c.Kind == NodeChangeKind.Replaced)
-                                            {
-                                                <span class="tj-arrow">→ <b>@c.Title</b></span>
-                                            }
-                                            else
-                                            {
-                                                <span class="tj-arrow">+ @string.Join(", ", c.Lines)</span>
-                                            }
-                                            @if (c?.Kind == NodeChangeKind.Replaced)
-                                            {
-                                                @foreach (var line in c.Lines)
+                                var wanted = ChosenChanges.Where(c => Want(c) > 0).ToArray();
+                                var others = ChosenChanges.Where(c => Want(c) <= 0).ToArray();
+                                @if (wantWeights.Count == 0)
+                                {
+                                    <p class="tj-help">가중치를 주면 원하는 결과로 바뀐 노드를 여기와 지도에 금색으로 표시해요.</p>
+                                }
+                                else
+                                {
+                                    <p class="tj-side-sum">원하는 결과로 바뀐 노드 <b>@wanted.Length</b>개</p>
+                                }
+                                @if (wanted.Length > 0)
+                                {
+                                    <ul class="tj-side-changes">
+                                        @foreach (var c in wanted)
+                                        {
+                                            <li class="want">
+                                                @if (c.Kind == NodeChangeKind.Replaced)
                                                 {
-                                                    <small>@line</small>
+                                                    <span><span class="tj-from">@NodeName(c.Node)</span> → <b>@c.Title</b></span>
+                                                    @foreach (var line in c.Lines)
+                                                    {
+                                                        <small>@line</small>
+                                                    }
                                                 }
+                                                else
+                                                {
+                                                    <span><span class="tj-from">@NodeName(c.Node)</span> + <b>@string.Join(", ", c.Lines)</b></span>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                @if (others.Length > 0)
+                                {
+                                    <details class="tj-side-others" open="@(wanted.Length == 0)">
+                                        <summary>나머지 고른 노드 @(others.Length)개</summary>
+                                        <ul>
+                                            @foreach (var c in others)
+                                            {
+                                                <li class="@(Want(c) < 0 ? "unwant" : "")">
+                                                    <span class="tj-from">@NodeName(c.Node)</span>
+                                                    @(c.Kind == NodeChangeKind.Replaced ? "→ " + c.Title : c.Lines.Length > 0 ? "+ " + string.Join(", ", c.Lines) : "그대로")
+                                                </li>
                                             }
-                                        </li>
-                                    }
-                                </ul>
+                                        </ul>
+                                    </details>
+                                }
                             }
                             @if (Code is { } sideCode)
                             {
@@ -323,6 +341,17 @@
     bool computing;
     bool changesFailed;
     int computeVersion;
+
+    // 시드 찾기의 가중치 (결과 id → 가중치). 원하는 결과로 바뀐 노드를 옆 패널과 확대 그림에서 강조합니다.
+    IReadOnlyDictionary<int, double> wantWeights = new Dictionary<int, double>();
+
+    /// <summary>이 변화의 가중치 합 (0보다 크면 원하는 결과, 작으면 원하지 않는 결과)</summary>
+    double Want(NodeChange? c) => c is null ? 0 : c.Outcomes.Sum(id => wantWeights.GetValueOrDefault(id));
+
+    /// <summary>고른 노드의 변화 (원래 이름 순). 시드에 따라 안 바뀌는 노드는 "그대로"로 넣습니다.</summary>
+    IEnumerable<NodeChange> ChosenChanges => chosen.Select(id => tree!.Nodes[id])
+        .Select(n => changes.GetValueOrDefault(n.I) ?? new NodeChange(n, NodeChangeKind.Added, n.Display, []))
+        .OrderByDescending(c => Want(c)).ThenBy(c => c.Node.IsSmall).ThenBy(c => c.Node.Display);
 
     bool SeedValid => seed is { } s && jewel.IsValidSeed(s);
     // 아직 안 적었을 때는 빨갛게 하지 않습니다.
@@ -528,6 +557,8 @@
         }
     </svg>;
 
+    static string NodeName(TreeNode n) => n.IsSmall ? "작은 패시브" : n.Display;
+
     static int NodeRadius(TreeNode n) => n.IsKeystone ? 95 : n.IsNotable ? 65 : 38;
 
     string NodeClass(TreeNode n, NodeChange? change) => string.Join(' ',
@@ -537,6 +568,7 @@
         pathSet.Contains(n.I) ? "alloc" : "",
         chosen.Contains(n.I) ? "chosen" : "",
         pickMode && CanChoose(n) ? "pickable" : "",
+        chosen.Contains(n.I) && Want(change) > 0 ? "want" : "",
         n == selectedNode ? "sel" : "");
 
     static string Label(TreeNode n, NodeChange? change) =>

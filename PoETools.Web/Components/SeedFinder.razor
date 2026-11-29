@@ -113,6 +113,8 @@ else
     /// <summary>고른 노드가 바뀔 때마다 올라가는 번호 (같은 HashSet을 고쳐 쓰므로 이것으로 바뀐 것을 압니다)</summary>
     [Parameter] public int ChosenVersion { get; set; }
     [Parameter] public EventCallback<int> OnPick { get; set; }
+    /// <summary>가중치가 바뀔 때 (결과 id → 가중치). 페이지가 원하는 결과로 바뀐 노드를 강조하는 데 씁니다.</summary>
+    [Parameter] public EventCallback<IReadOnlyDictionary<int, double>> OnWeightsChanged { get; set; }
 
     // 거래소: 리그 목록은 starter-builds.json의 이번 리그(poe.ninja)에서 만듭니다.
     string[] leagues = TradeLinks.Leagues(null);
@@ -157,7 +159,11 @@ else
         hits = null;
         failed = false;
         // 다른 주얼·소켓이면 나오는 패시브가 달라서 가중치를 비웁니다.
-        if (jewelChanged) weights.Clear();
+        if (jewelChanged && weights.Count > 0)
+        {
+            weights.Clear();
+            await OnWeightsChanged.InvokeAsync(new Dictionary<int, double>());
+        }
         if (Chosen.Count == 0)
         {
             outcomes = null;
@@ -173,12 +179,13 @@ else
 
     string Weight(int id) => weights.TryGetValue(id, out var w) && w != 0 ? w.ToString(CultureInfo.InvariantCulture) : "";
 
-    void SetWeight(int id, object? value)
+    Task SetWeight(int id, object? value)
     {
         if (double.TryParse(value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var w) && w != 0)
             weights[id] = w;
         else
             weights.Remove(id);
+        return OnWeightsChanged.InvokeAsync(new Dictionary<int, double>(weights));
     }
 
     async Task Search()

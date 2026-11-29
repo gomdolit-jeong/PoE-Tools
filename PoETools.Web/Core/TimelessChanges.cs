@@ -49,7 +49,11 @@ public sealed record LegionEntry(string Id, string? N, string? Kn, string[] En, 
 public sealed record LegionData(LegionEntry[] Nodes, LegionEntry[] Additions);
 
 /// <summary>노드 하나가 어떻게 바뀌는지</summary>
-public sealed record NodeChange(TreeNode Node, NodeChangeKind Kind, string Title, string[] Lines);
+public sealed record NodeChange(TreeNode Node, NodeChangeKind Kind, string Title, string[] Lines)
+{
+    /// <summary>이 변화가 시드 찾기의 어떤 결과(SeedOutcome.Id)에 해당하는지. 시드와 상관없는 변화는 비어 있습니다.</summary>
+    public int[] Outcomes { get; init; } = [];
+}
 
 /// <summary>시드 찾기에서 고를 수 있는 결과 (Id: 변환표 값, 337 미만은 덧붙는 능력치, 이상은 바뀌는 패시브)</summary>
 public sealed record SeedOutcome(int Id, string Title, string[] Lines, double PerSeed);
@@ -138,7 +142,7 @@ public sealed class TimelessChanges(HttpClient http)
             else if (node.IsNotable)
             {
                 if (values.TryGetValue(node.I, out var v) && Notable(node, v, vaal, legionData) is { } change)
-                    changes.Add(change);
+                    changes.Add(change with { Outcomes = OutcomeIds(v, vaal).ToArray() });
             }
             else if (node.IsSmall)
             {
@@ -148,7 +152,10 @@ public sealed class TimelessChanges(HttpClient http)
                     if (values.TryGetValue(node.I, out var v) && v.Length >= 2 && Node(legionData, v[0]) is { } entry)
                     {
                         var rolls = entry.V.ToDictionary(s => s.I, _ => (int)v[1]);
-                        changes.Add(new(node, NodeChangeKind.Replaced, entry.Display, entry.Lines(fixedRolls: rolls)));
+                        changes.Add(new(node, NodeChangeKind.Replaced, entry.Display, entry.Lines(fixedRolls: rolls))
+                        {
+                            Outcomes = OutcomeIds(v, vaal).ToArray(),
+                        });
                     }
                 }
                 else if (Small(node, jewel.Faction, nodesById, additionsById) is { } change)
