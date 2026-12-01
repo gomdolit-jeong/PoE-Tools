@@ -160,6 +160,13 @@ public static class Currencies
         : Armour.Contains(itemClass) ? new() { [Divine] = 4, [Blessed] = 4 }
         : new() { [Divine] = 4, [Sacred] = 1 };
 
+    /// <summary>
+    /// 그쪽 옵션이 count개일 때 고정 비용: 1·2개면 작업대 "접두어/접미어 1개(2개) 속성 변경 불가"(신성한 오브 1·2개, 3.30.0)로
+    /// 전부 지킬 수 있어서 그쪽을 쓰고, 3개면 전체 고정을 씁니다.
+    /// </summary>
+    public static Dictionary<string, int> LockCost(string itemClass, int count) =>
+        count is 1 or 2 ? new() { [Divine] = count } : LockCost(itemClass);
+
     /// <summary>카오스 기준 기본 가격 (리그마다 달라서 화면에서 고칠 수 있음)</summary>
     public static readonly Currency[] All =
     [
@@ -879,7 +886,6 @@ public sealed class CraftSimulator
     public Task<CraftResult> MetaLock(bool lockPrefixes, CraftEssence? essence, bool allowBench, CancellationToken cancel)
     {
         var item = NewItem();
-        var lockCost = Currencies.LockCost(pool.Base.Class);
         var forced = essence is null ? null : data.Mods[essence.Mods[pool.Base.Class]];
         var kept = lockPrefixes ? "접두" : "접미";
         var other = lockPrefixes ? "접미" : "접두";
@@ -888,7 +894,7 @@ public sealed class CraftSimulator
         var steps = new List<string>
         {
             $"{roll}로 {kept} 옵션이 원하는 대로 나오고 {other}에 빈자리가 있을 때까지 굴리기",
-            $"작업대에서 \"{lockText}\" 붙이기 (신성한 오브 4개 + α)",
+            $"작업대에서 \"{lockText}\" 붙이기 ({kept} 옵션이 1·2개면 \"{kept}어 1개(2개) 속성 변경 불가\"로 신성한 오브 1·2개, 3개면 신성한 오브 4개 + α)",
             $"정제의 오브로 {other} 옵션만 지우기 ({kept}는 그대로 남고 고정 옵션도 같이 지워짐)",
             $"엑잘티드 오브로 {other} 옵션을 하나씩 추가",
         };
@@ -915,8 +921,9 @@ public sealed class CraftSimulator
                 needRoll = false;
             }
 
-            // 2단계: 고정 → 정제 (반대쪽 옵션이 모두 지워짐)
-            foreach (var (cur, n) in lockCost) Use(uses, cur, n);
+            // 2단계: 고정 → 정제 (반대쪽 옵션이 모두 지워짐). 고정할 쪽 옵션 수에 따라 부분 고정이 더 쌉니다.
+            var keptCount = lockPrefixes ? item.Prefixes : item.Suffixes;
+            foreach (var (cur, n) in Currencies.LockCost(pool.Base.Class, keptCount)) Use(uses, cur, n);
             Use(uses, Currencies.Scour);
             item.Mods.RemoveAll(m => m.Prefix != lockPrefixes && Array.IndexOf(item.Fixed, m) < 0);
 
