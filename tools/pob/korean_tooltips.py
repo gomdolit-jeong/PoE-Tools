@@ -1113,6 +1113,72 @@ SCREEN_PATCHES = [
      '\t\t\tif varData.type == "check" then\n'),
 ]
 
+# 비교 탭: 하위 탭·능력치·계산·설정·슬롯 이름을 그릴 때만 한글로 바꿉니다.
+# (원본 글자는 컨트롤 이름·분류 비교·슬롯 찾기에 쓰여서 그대로 둡니다. 같은 줄이 여러 번 있으면 모두 바꿉니다.)
+COMPARE_PATCHES = [
+    ("Classes/CompareTab.lua",
+     '{i == 1 and 0 or 4, 0, 72, 20}, tabName, function()',
+     '{i == 1 and 0 or 4, 0, 72, 20}, gachaKoreanText(tabName), function()'),
+    ("Classes/CompareTab.lua",
+     'labelColor .. (statData.label or statData.stat))',
+     'labelColor .. gachaKoreanLabel(statData.label or statData.stat))'),
+    ("Classes/CompareTab.lua",
+     'labelColor .. statData.label)',
+     'labelColor .. gachaKoreanLabel(statData.label))'),
+    ("Classes/CompareTab.lua",
+     '"^7" .. subSec.label .. ":")',
+     '"^7" .. gachaKoreanText(subSec.label) .. ":")'),
+    ("Classes/CompareTab.lua",
+     'DrawStringWidth(16, "VAR BOLD", subSec.label .. ":")',
+     'DrawStringWidth(16, "VAR BOLD", gachaKoreanText(subSec.label) .. ":")'),
+    ("Classes/CompareTab.lua",
+     'textColor .. rowData.label .. "^7:")',
+     'textColor .. gachaKoreanText(rowData.label) .. "^7:")'),
+    ("Classes/CompareTab.lua",
+     'local labelStr = varData.label or varData.var',
+     'local labelStr = gachaKoreanText(varData.label or varData.var)'),
+    ("Classes/CompareTab.lua",
+     'local labelText = sec.name',
+     'local labelText = gachaKoreanText(sec.name)'),
+    ("Classes/CompareTab.lua",
+     'local displayName = varData.label or varData.var',
+     'local displayName = gachaKoreanText(varData.label or varData.var)'),
+    ("Classes/CompareTab.lua",
+     'return item.label or tostring(val)',
+     'return gachaKoreanText(item.label) or tostring(val)'),
+    ("Classes/CompareTab.lua",
+     '"^7" .. label .. ":" .. (pWarn or "")',
+     '"^7" .. gachaKoreanText(label) .. ":" .. (pWarn or "")'),
+    ("Classes/CompareTab.lua",
+     'tradeHelpers.drawCompactSlotRow(drawY, label,',
+     'tradeHelpers.drawCompactSlotRow(drawY, gachaKoreanText(label),'),
+    ("Classes/CompareTab.lua",
+     '"^7" .. sn .. ":")',
+     '"^7" .. gachaKoreanText(sn) .. ":")'),
+    ("Classes/CompareTab.lua",
+     'DrawString(x, cy + 2, "LEFT", 14, "VAR", "^7" .. label .. ":")',
+     'DrawString(x, cy + 2, "LEFT", 14, "VAR", "^7" .. gachaKoreanText(label) .. ":")'),
+    ("Classes/ComparePowerReportListControl.lua",
+     'return (entry.categoryColor or "^7") .. entry.category',
+     'return (entry.categoryColor or "^7") .. gachaKoreanText(entry.category)'),
+]
+
+
+def patch_compare(src: Path) -> None:
+    done, missing = 0, []
+    for rel, old, new in COMPARE_PATCHES:
+        path = src / rel
+        text = path.read_text(encoding="utf-8")
+        n = text.count(old)
+        if n:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            done += n
+        else:
+            missing.append(f"{rel}: {old.strip()[:50]}")
+    print(f"한글 화면 글자: 비교 탭 바꾼 곳 {done}곳")
+    if missing:
+        print(f"경고: 비교 탭에서 찾지 못해 영어로 둔 곳: {missing}")
+
 
 def patch_screens(src: Path) -> None:
     screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
@@ -1140,6 +1206,7 @@ def patch_screens(src: Path) -> None:
         print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
     patch_import(src, screens["import"])
     patch_skills(src, screens)
+    patch_compare(src)
     # 패시브 트리·아이템 비교 툴팁의 안내 문구("이 노드를 빼면:" 같은 화면 전용 글자)
     for rel, texts in screens["tooltips"].items():
         patch_literals(src / rel, texts, f"툴팁({rel.split('/')[-1]})")
@@ -1210,7 +1277,7 @@ def patch_ui(src: Path) -> None:
     ui = json.loads(KOREAN_UI.read_text(encoding="utf-8"))
     # 계산·설정 탭 글자(korean_screens.json)도 같은 표에 넣습니다. 겹치면 왼쪽 능력치 목록의 번역을 씁니다.
     screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
-    labels = {**screens["config"], **screens["calcs"], **ui["labels"]}
+    labels = {**screens["compare"], **screens["config"], **screens["calcs"], **ui["labels"]}
     lines = ["-- PoE Tools: 화면 글자의 한글 (tools/pob/korean_ui.json, korean_screens.json)", "return {"]
     lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted(labels.items())]
     lines.append("}")
