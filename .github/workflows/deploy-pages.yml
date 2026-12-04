@@ -41,6 +41,7 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%H)" = "00" ]; then
             python3 tools/crawl_timeless_korean.py || echo "poedb 한글 수집 실패: 저장소 파일을 씁니다"
             python3 tools/crawl_korean_stats.py || echo "RePoE 번역 수집 실패: 저장소 파일을 씁니다"
+            python3 tools/crawl_poe2_korean.py || echo "PoE 2 한글 수집 실패: 저장소 파일을 씁니다"
             python3 tools/crawl_korean_tree.py || echo "poedb 패시브 트리 한글 수집 실패: 저장소 파일을 씁니다"
           else
             echo "매시간 배포: 한글 데이터는 저장소 파일을 씁니다"
@@ -85,7 +86,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/pob/
         run: bash tools/pob/build.sh publish/wwwroot/pob "$BASE_PATH"
 
-      # PoE 2용 PoB (같은 build.sh, 게임만 poe2). 사이트의 pob2/에 올리고, 실패해도 배포는 계속합니다.
+      # PoE 2용 PoB (같은 build.sh, 게임만 poe2, 한글은 tools/poe2/). 사이트의 pob2/에 올리고, 실패해도 배포는 계속합니다.
       - name: Build Path of Building (PoE 2)
         continue-on-error: true
         env:

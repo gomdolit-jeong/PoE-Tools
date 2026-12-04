@@ -8,8 +8,12 @@
 - **빌드 뽑기**: "운명 뽑기" 버튼을 누르면 주사위가 굴러가고, Path of Exile 1의 직업, 전직, 주요 스킬 젬을 무작위로 뽑아 줍니다.
 - 누를 때마다 완전히 새로 뽑습니다.
 - **프레시아 리그** 체크 시 Legacy of Phrecia 전직(19종)에서 뽑고, 이동기도 추천합니다.
-- PoE 2 빌드 뽑기는 개발 예정입니다. PoE 2용 Path of Building은 첫 화면의 **Path of Building 2 열기**로 엽니다 (사이트의 `pob2/`, 아직 영어).
+- PoE 2 빌드 뽑기는 개발 예정입니다. PoE 2용 Path of Building은 첫 화면의 **Path of Building 2 열기**로 엽니다 (사이트의 `pob2/`).
   - 같은 `tools/pob/build.sh`에 게임 `poe2`를 줘서 빌드합니다 ([PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), 버전은 `POB2_TAG`, 패시브 트리는 최신 2개만).
+  - 한글 툴팁·화면 글자는 PoE 1과 같은 `korean_tooltips.py`로 넣고, 데이터만 `tools/poe2/`를 씁니다 (`tools/crawl_poe2_korean.py`).
+    - 아이템 옵션 문장·아이템·젬 이름: [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2)(MIT)의 영어·한국어 데이터 (RePoE의 PoE 2 판에는 한국어가 없음)
+    - 패시브 트리: poe2db 트리 데이터 한국어판 (노드 번호별, 버전은 스크립트의 `TREE_VERSION`)
+    - PoE 1에만 있는 화면(계정 가져오기 일부, 팅크처 등)은 영어로 남습니다.
 - 첫 화면 아래에 **이번 리그 추천 스타터 빌드** 목록이 있습니다.
   - 검증된 스타터 빌드: [Mobalytics](https://mobalytics.gg/poe/starter-builds) 검증 빌드를 직업별로 모음
   - 많이 하는 빌드 TOP 10: [poe.ninja](https://poe.ninja/poe1/builds) 현재 리그 전직 + 스킬 순위

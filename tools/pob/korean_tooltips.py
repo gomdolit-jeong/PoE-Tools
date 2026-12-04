@@ -311,6 +311,36 @@ ITEM_NAME_PATCHES = [
 ]
 
 
+# 화면 글자·젬 이름 바꾸기(GEM_NAME_PATCHES, SCREEN_PATCHES)에서 PoE 2 PoB의 모양이 다른 곳: PoE 1 원문 → (PoE 2 원문, 바꿀 글자)
+POE2_REPLACEMENTS = {
+    'group.displayLabel = (group.displayLabel and group.displayLabel..", " or "") .. grantedEffect.name':
+        ('group.displayLabel = (group.displayLabel and group.displayLabel..", " or "") .. (gemName or grantedEffect.name)',
+         'group.displayLabel = (group.displayLabel and group.displayLabel..", " or "") .. gachaKoreanGem(gemName or grantedEffect.name)'),
+    "label = colourCoded or activeSkill.activeEffect.grantedEffect.name })":
+        ("label = colourCoded or self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill) })",
+         "label = colourCoded or gachaKoreanGem(self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill)) })"),
+    "\t\t\t\tdata.skillColorMap[skillEffect.grantedEffect.color],\n\t\t\t\tskillEffect.grantedEffect.name,\n":
+        ("\t\t\t\tskillEffect.srcInstance.nameSpec or skillEffect.grantedEffect.name,\n",
+         "\t\t\t\tgachaKoreanGem(skillEffect.srcInstance.nameSpec or skillEffect.grantedEffect.name),\n"),
+    "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color],\n\t\t\t\tactiveEffect.grantedEffect.name,\n":
+        ("\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color] or colorCodes.NORMAL,\n\t\t\t\tactiveEffect.grantedEffect.name,\n",
+         "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color] or colorCodes.NORMAL,\n\t\t\t\tgachaKoreanGem(activeEffect.grantedEffect.name),\n"),
+    '"VAR BOLD", "^8"..(subSec.label or ""))':
+        ('"VAR BOLD", "^8"..subSec.label)', '"VAR BOLD", "^8"..gachaKoreanText(subSec.label))'),
+    '"VAR BOLD", textColor..(subSec.label or "")..":")':
+        ('"VAR BOLD", textColor..subSec.label..":")', '"VAR BOLD", textColor..gachaKoreanText(subSec.label)..":")'),
+    '"RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")':
+        ('"RIGHT_X", 16, "VAR", textColor..rowData.label..":")', '"RIGHT_X", 16, "VAR", textColor..gachaKoreanText(rowData.label)..":")'),
+}
+
+
+def poe2_replacement(text: str, old: str, new: str) -> tuple[str, str]:
+    """PoE 1 원문이 없고 PoE 2 원문이 있으면 PoE 2 쪽 (원문, 바꿀 글자)를 돌려줍니다."""
+    if old not in text and old in POE2_REPLACEMENTS and POE2_REPLACEMENTS[old][0] in text:
+        return POE2_REPLACEMENTS[old]
+    return old, new
+
+
 def patch_gem_names(src: Path) -> None:
     common = src / "Modules" / "Common.lua"
     common.write_text(GEM_NAME_HELPER + common.read_text(encoding="utf-8"), encoding="utf-8")
@@ -319,6 +349,7 @@ def patch_gem_names(src: Path) -> None:
         for rel, old, new in patches:
             path = src / rel
             text = path.read_text(encoding="utf-8")
+            old, new = poe2_replacement(text, old, new)
             if text.count(old) == 1:
                 path.write_text(text.replace(old, new), encoding="utf-8")
                 done += 1
@@ -665,6 +696,8 @@ local function translate(line)
 		local value = tokens[row[i + 1] + 1] or "#"
 		if row[i + 2] == 1 then
 			if not value:match("^[%+%-]") then value = "+" .. value end
+		elseif row[i + 2] == 2 then
+			-- PoE 2 데이터(tools/crawl_poe2_korean.py)는 한글 틀에 부호가 없어서 PoB 줄의 부호를 그대로 씁니다.
 		else
 			value = value:gsub("^%+", "")
 		end
@@ -691,13 +724,52 @@ def write_korean_mods(src: Path, korean_stats: Path) -> int:
     return len(rows)
 
 
+# PoE 2 PoB(PathOfBuilding-PoE2)에서 모양이 다른 자리: PoE 1 자리 → [(PoE 2 자리, 넣을 코드)]. patch()가 차례로 찾습니다.
+POE2_ANCHORS = {
+    # 노드 효과 줄에 인자(localIncEffect)가 하나 더 있습니다.
+    ANCHOR: [("""		for i, line in ipairs(mNode.sd) do
+			addModInfoToTooltip(mNode, i, line, localIncEffect)
+		end
+""", KOREAN_BLOCK)],
+    # 옵션 줄에 배경색 인자(bg)가 붙고 한 단계 덜 들여 씁니다.
+    ITEM_ANCHOR: [("""					for _ = 1, variantCount do
+						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg)
+					end
+""", ITEM_BLOCK)],
+    NAME_ANCHOR: [(NAME_ANCHOR.replace('gsub(" %(.+%)",""),"FONTIN SC")', 'gsub(" %(.+%)",""), "FONTIN SC")'), NAME_BLOCK)],
+    # 젬 툴팁 제목이 스킬 이름이 아니라 젬 이름(gemData.name)이고 아이콘 자리만큼 들여 씁니다.
+    GEM_ANCHOR: [("""		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. gemInstance.gemData.name, "FONTIN SC")
+	end
+""", """	-- PoE Tools: 젬 한글 이름 (tools/pob/korean_tooltips.py)
+	if gachaKoreanItemNames == nil then
+		local ok, names = pcall(LoadModule, "Data/KoreanItems")
+		gachaKoreanItemNames = ok and type(names) == "table" and names or false
+	end
+	local koreanGemName = gachaKoreanItemNames and (gachaKoreanItemNames[gemInstance.gemData.name] or gachaKoreanItemNames[grantedEffect.name])
+	if koreanGemName then
+		tooltip:AddLine(fontSizeBig, "^xBFB39C" .. iconNameIndent .. koreanGemName, "FONTIN SC")
+	end
+""")],
+    # 옵션 묶음 반복문이 if/else 안에 있어서 한 단계 더 들여 쓰고, gsub 인자 사이에 공백이 없습니다.
+    AFFIX_ANCHOR: [("""			if #lastSeries.modList == 2 then
+				lastSeries.label = lastSeries.label:gsub("%(%-?[%d%.]+%-%-?[%d%.]+%)","#"):gsub("%-?%d+%.?%d*","#")
+				lastSeries.haveRange = true
+			end
+		end
+	end
+""", AFFIX_BLOCK)],
+}
+
+
 def patch(path: Path, anchor: str, block: str, label: str) -> bool:
+    """anchor 바로 뒤에 block을 넣습니다. PoE 2 PoB에서 모양이 다른 자리는 POE2_ANCHORS의 (자리, 넣을 코드)도 찾아봅니다."""
     text = path.read_text(encoding="utf-8")
-    if anchor not in text:
-        print(f"경고: {path.name}에서 {label}을 넣을 자리를 찾지 못해 건너뜁니다 (PoB는 영어로 동작).")
-        return False
-    path.write_text(text.replace(anchor, anchor + block, 1), encoding="utf-8")
-    return True
+    for candidate, code in [(anchor, block), *POE2_ANCHORS.get(anchor, [])]:
+        if candidate in text:
+            path.write_text(text.replace(candidate, candidate + code, 1), encoding="utf-8")
+            return True
+    print(f"경고: {path.name}에서 {label}을 넣을 자리를 찾지 못해 건너뜁니다 (PoB는 영어로 동작).")
+    return False
 
 
 # 3) 화면 글자: 왼쪽 능력치 목록 이름과 위쪽 탭 버튼 (tools/pob/korean_ui.json)
@@ -797,6 +869,7 @@ def patch_screens(src: Path) -> None:
     for rel, old, new in SCREEN_PATCHES:
         path = src / rel
         text = path.read_text(encoding="utf-8")
+        old, new = poe2_replacement(text, old, new)
         if text.count(old) == 1:
             path.write_text(text.replace(old, new), encoding="utf-8")
             done += 1
@@ -912,13 +985,19 @@ def lua_string(text: str) -> str:
     return f'"{escaped}"'
 
 
+# 트리 파일의 노드 블록과 이름. PoE 1은 `[123] = {`·`["name"] = "…"`, PoE 2는 `[123]={`·`name="…"` 모양입니다.
+NODE_SPLIT = re.compile(r"\n\t\t\[(\d+)\] ?= ?\{")
+NODE_NAME = re.compile(r'(?:\["name"\] = |\n\t\t\tname=)"((?:[^"\\]|\\.)*)"')
+NOTABLE = re.compile(r'(?:\["isNotable"\] = |\bisNotable=|\["isKeystone"\] = |\bisKeystone=)true')
+
+
 def english_names(tree_lua: Path) -> dict[str, str]:
     """트리 파일에서 주요·핵심 패시브의 영어 이름 (비교용 키 → 원래 이름)"""
     text = tree_lua.read_text(encoding="utf-8")
     names = {}
-    for block in re.split(r"\n\t\t\[\d+\] = \{", text):
-        if '["isNotable"] = true' in block or '["isKeystone"] = true' in block:
-            m = re.search(r'\["name"\] = "((?:[^"\\]|\\.)*)"', block)
+    for block in re.split(NODE_SPLIT, text)[2::2]:
+        if NOTABLE.search(block):
+            m = NODE_NAME.search(block)
             if m:
                 name = m.group(1)
                 names.setdefault(key(name), name)
@@ -929,9 +1008,9 @@ def node_names(tree_lua: Path) -> dict[str, str]:
     """트리 파일의 모든 노드: 노드 번호(문자열) → 영어 이름"""
     text = tree_lua.read_text(encoding="utf-8")
     names = {}
-    parts = re.split(r"\n\t\t\[(\d+)\] = \{", text)
+    parts = re.split(NODE_SPLIT, text)
     for node_id, block in zip(parts[1::2], parts[2::2]):
-        m = re.search(r'\["name"\] = "((?:[^"\\]|\\.)*)"', block)
+        m = NODE_NAME.search(block)
         if m:
             names[node_id] = m.group(1)
     return names
@@ -949,7 +1028,10 @@ def key(name: str) -> str:
 
 def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> None:
     src = repo / "src"
-    korean = json.loads(korean_json.read_text(encoding="utf-8"))
+    # PoE 2는 주요 패시브 이름 표(timeless_korean.json)가 없어서 korean_tree.json(노드 번호별)만 씁니다.
+    korean = json.loads(korean_json.read_text(encoding="utf-8")) if korean_json.exists() else {}
+    korean.setdefault("tree", {})
+    korean.setdefault("legion", {})
 
     entries: dict[str, tuple[str, list[str]]] = {}
     for tree_lua in sorted((src / "TreeData").glob("*/tree.lua")):
@@ -957,7 +1039,8 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
             ko = korean["tree"].get(k)
             if ko and name not in entries:
                 entries[name] = (ko["name"], ko["stats"])
-    for name in legion_names(src / "Data" / "TimelessJewelData" / "LegionPassives.lua"):
+    legion_lua = src / "Data" / "TimelessJewelData" / "LegionPassives.lua"
+    for name in legion_names(legion_lua) if legion_lua.exists() else []:
         candidates = korean["legion"].get(key(name)) or []
         if name not in entries and candidates and candidates[0]["name"]:
             entries[name] = (candidates[0]["name"], [])
@@ -1038,8 +1121,9 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
             if GEM_ANCHOR in text:
                 gem_tooltip.write_text(text.replace(GEM_ANCHOR, GEM_ANCHOR + GEM_BLOCK), encoding="utf-8")
                 print(f"한글 툴팁: 젬 이름 ({text.count(GEM_ANCHOR)}곳)")
-            else:
-                print("경고: GemTooltip.lua에서 젬 한글 이름을 넣을 자리를 찾지 못해 건너뜁니다.")
+            elif patch(gem_tooltip, GEM_ANCHOR, GEM_BLOCK, "젬 한글 이름"):
+                # PoE 2 PoB: 제목이 한 곳뿐이라 POE2_ANCHORS의 자리에 넣습니다.
+                print("한글 툴팁: 젬 이름 (1곳)")
             patch_gem_names(src)
             patch_breakdown(src)
             patch_cluster_tooltip(src)

@@ -1,0 +1,174 @@
+"""PoE 2용 PoB 한글 툴팁 데이터를 모아 tools/poe2/ 에 저장합니다.
+
+PoE 1용(crawl_korean_stats.py, crawl_korean_tree.py)과 같은 형식으로 만들어서 tools/pob/korean_tooltips.py가 그대로 씁니다.
+- tools/poe2/korean_stats.json: [영어 틀, 한글 틀, 자리 목록] 목록 (아이템 옵션 줄 번역)
+- tools/poe2/korean_items.json: 기본·고유 아이템과 젬의 영어 이름 → 한글 이름
+- tools/poe2/korean_tree.json: 패시브 트리 노드 번호 → 한글 이름·설명
+
+출처
+- 옵션·아이템·젬: Exiled Exchange 2 (https://github.com/Kvan7/Exiled-Exchange-2, MIT, 데이터는 Grinding Gear Games)의
+  언어별 데이터(renderer/public/data/{en,ko}/stats.ndjson·items.ndjson). RePoE의 PoE 2 판에는 한국어가 없어서 이걸 씁니다.
+  - stats: 같은 영어 원문(ref)의 영어·한국어 matchers가 같은 순서로 짝지어져 있습니다. 숫자 자리는 모두 "#"이고
+    부호(+)는 빠져 있어서, 자리 목록의 세 번째 값을 2(PoB 줄의 부호를 그대로 씀)로 둡니다.
+  - 숫자 자리 번호가 없어서 한국어의 n번째 "#"에 영어의 n번째 "#" 값을 넣습니다 (어순이 바뀌는 문장은 드묾).
+- 패시브 트리: poe2db(https://poe2db.tw/kr/passive-skill-tree)가 읽는 게임 트리 데이터 한국어판. 노드 번호는 PoB와 같습니다.
+
+결과 파일은 저장소에 넣어 두고, 배포할 때 GitHub Actions가 다시 받습니다 (실패하거나 너무 적으면 저장소 파일을 씀).
+사용법: python tools/crawl_poe2_korean.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.request
+from pathlib import Path
+
+OUT_DIR = Path(__file__).resolve().parent / "poe2"
+USER_AGENT = "PoE-Tools fan site (https://github.com/gomdolit-jeong/PoE-Tools)"
+EE2 = "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/"
+# poe2db 트리 버전. tools/pob/build.sh의 PoE 2 KEEP_TREES 중 최신(0_5)과 맞춥니다.
+TREE_VERSION = "0.5"
+TREE_URL = f"https://poe2db.tw/data/passive-skill-tree/{TREE_VERSION}/data_kr.json"
+
+# crawl_korean_stats.py·KoreanMods.lua와 같은 숫자 규칙: 부호가 붙을 수 있는 정수·소수
+NUMBER = re.compile(r"[+-]?\d+\.?\d*")
+KEEP_SIGN = 2  # KoreanMods.lua: PoB 줄의 숫자를 부호까지 그대로 넣습니다.
+
+
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        return response.read()
+
+
+def ndjson(lang: str, name: str) -> list[dict]:
+    text = fetch(f"{EE2}{lang}/{name}.ndjson").decode("utf-8")
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def english_key(text: str) -> tuple[str, list[int]] | None:
+    """영어 문장 → (PoB 줄과 같은 틀, "#" 자리마다 틀 안에서 몇 번째 숫자인지). 박힌 숫자도 "#"가 됩니다."""
+    parts, slots, index = [], [], 0
+    for token in re.split(r"([+-]?#|[+-]?\d+\.?\d*)", text):
+        if not token:
+            continue
+        if token.lstrip("+-") == "#":
+            slots.append(index)
+            parts.append("#")
+            index += 1
+        elif NUMBER.fullmatch(token):
+            parts.append("#")
+            index += 1
+        else:
+            parts.append(token)
+    key = "".join(parts).strip()
+    return (key, slots) if re.search(r"[A-Za-z]", key) else None
+
+
+def korean_template(text: str, slots: list[int]) -> tuple[str, list[list[int]]] | None:
+    """한국어 문장의 n번째 "#"를 {n}으로 바꾸고 자리 목록을 만듭니다. "#" 개수가 다르면 None."""
+    pieces = re.split(r"[+-]?#", text.strip())
+    if len(pieces) - 1 != len(slots) or not text.strip() or text.strip() == "-":
+        return None
+    template = pieces[0]
+    for n, piece in enumerate(pieces[1:]):
+        template += f"{{{n}}}" + piece
+    return template, [[n, position, KEEP_SIGN] for n, position in enumerate(slots)]
+
+
+def stat_rows() -> tuple[list[list], int]:
+    english = {e["ref"]: e for e in ndjson("en", "stats")}
+    table: dict[str, list] = {}
+    skipped = 0
+    for ko_entry in ndjson("ko", "stats"):
+        en_entry = english.get(ko_entry["ref"])
+        en_matchers = (en_entry or {}).get("matchers", [])
+        ko_matchers = ko_entry.get("matchers", [])
+        if len(en_matchers) != len(ko_matchers):
+            skipped += 1
+            continue
+        for en, ko in zip(en_matchers, ko_matchers):
+            if "\n" in en["string"] or "\n" in ko["string"] or en.get("negate") != ko.get("negate"):
+                skipped += 1
+                continue
+            parsed = english_key(en["string"])
+            translated = parsed and korean_template(ko["string"], parsed[1])
+            # 번역이 안 된(영어 그대로인) 문장은 덧붙일 필요가 없습니다.
+            if not translated or not re.search(r"[가-힣]", translated[0]):
+                skipped += 1
+                continue
+            key = parsed[0]
+            # 같은 영어 틀이 여러 번 나오면 처음 것을 씁니다.
+            table.setdefault(key, [key, translated[0], translated[1]])
+    return sorted(table.values()), skipped
+
+
+def item_names() -> dict[str, str]:
+    """기본·고유 아이템과 젬: 영어 이름 → 한글 이름 (PoB 보조 젬 이름은 끝의 " Support"가 없을 수 있음)"""
+    names: dict[str, str] = {}
+    for item in ndjson("ko", "items"):
+        en_name, ko_name = item.get("refName"), item.get("name")
+        if en_name and ko_name and en_name != ko_name and re.search(r"[가-힣]", ko_name):
+            names.setdefault(en_name, ko_name)
+            if item.get("namespace") == "GEM" and en_name.endswith(" Support"):
+                names.setdefault(en_name[: -len(" Support")], ko_name)
+    return names
+
+
+def clean(line: str) -> str:
+    """poe2db 설명 줄의 표시를 걷어 냅니다: "[코드|한글]" → 한글, "<underline>{글자}" → 글자"""
+    line = re.sub(r"\[[^\[\]|]*\|([^\[\]]*)\]", r"\1", line)
+    line = re.sub(r"\[([^\[\]|]*)\]", r"\1", line)
+    line = re.sub(r"<[^<>{}]*>\{([^{}]*)\}", r"\1", line)
+    return re.sub(r"<[^<>]*>", "", line).strip()
+
+
+def tree_nodes() -> dict[str, dict]:
+    data = json.loads(fetch(TREE_URL).decode("utf-8"))
+    nodes = {}
+    for node_id, node in data.get("nodes", {}).items():
+        name = clean(node.get("name") or "")
+        if node_id.isdigit() and name:
+            nodes[node_id] = {"name": name, "stats": [clean(s) for s in node.get("stats", []) if clean(s)]}
+    return nodes
+
+
+def save(name: str, data, minimum: int, count: int, label: str) -> None:
+    # 출처 모양이 바뀌어 거의 못 읽었으면 기존 파일을 그대로 둡니다 (배포 때 자동 실행).
+    if count < minimum:
+        print(f"경고: {label}이(가) 너무 적어 기존 {name}을(를) 둡니다: {count}개 (최소 {minimum})")
+        return
+    path = OUT_DIR / name
+    if isinstance(data, dict):
+        text = json.dumps(data, ensure_ascii=False, indent=0, sort_keys=True)
+    else:
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[")
+    path.write_text(text, encoding="utf-8")
+    print(f"{path}: {label} {count}개, {path.stat().st_size // 1024}KB")
+
+
+def main() -> None:
+    OUT_DIR.mkdir(exist_ok=True)
+    failed = []
+    for label, job in (("옵션 문장", "stats"), ("아이템 이름", "items"), ("트리 노드", "tree")):
+        try:
+            if job == "stats":
+                rows, skipped = stat_rows()
+                print(f"옵션 문장 건너뜀 {skipped}개")
+                save("korean_stats.json", rows, 1500, len(rows), label)
+            elif job == "items":
+                names = item_names()
+                save("korean_items.json", dict(sorted(names.items())), 2000, len(names), label)
+            else:
+                nodes = tree_nodes()
+                save("korean_tree.json", {"version": TREE_VERSION, "nodes": nodes}, 2000, len(nodes), label)
+        except Exception as error:  # 하나가 실패해도 나머지는 받습니다.
+            print(f"경고: {label}을(를) 받지 못해 기존 파일을 둡니다: {error}")
+            failed.append(label)
+    if failed:
+        raise SystemExit(f"받지 못한 것: {', '.join(failed)}")
+
+
+if __name__ == "__main__":
+    main()

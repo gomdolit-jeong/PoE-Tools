@@ -39,3 +39,7 @@
 ### [2026-12-04] PoE 2 군단 주얼 시드 데이터 공개 여부 (PathOfBuilding-PoE2 v0.23.1 / dev)
 - **핵심 결론 및 설계 방향:** PoE 2 시드→주요 패시브 변환표는 공개된 곳이 없음 (PoB-PoE2에 LUT 파일 없음, PassiveSpec.lua의 정복 처리도 `todo: update once we get seed data`로 막혀 있음). 그래서 /timeless2는 시드 계산 없이 반경 안 노드 수·정복자별 핵심 패시브(확정)·죽지 않는 증오 공물 합계·후보 목록만 보여 줌.
 - **적용 근거/주의사항:** poe2db에 PoE 1에 없는 숨은 값 `local unique jewel alternate tree internal revision`이 있고, poe2ref·timelessjewelcalculator.online(Phase 1 미리보기)도 시드 계산 불가로 안내. 반경은 PoB-PoE2 Data.lua 기준 매우 넓은 반경 1500 × PassiveTreeJewelDistanceMultiplier 1.2 = 1800. 데이터는 tools/build_timeless2_tree.py로 tree.json·LegionPassives.lua에서 만들고, 후보별 확률(가중치)은 PoB 데이터에 없어 넣지 않음.
+
+### [2026-12-04] PoE 2 PoB 한글 데이터 출처 (PathOfBuilding-PoE2 v0.23.1)
+- **핵심 결론 및 설계 방향:** RePoE의 PoE 2 판(repoe-fork.github.io/poe2)은 영어만 있고, 카카오 거래소 API는 이 환경에서 접속 불가. 옵션 문장·아이템·젬 이름은 Exiled Exchange 2(MIT)의 `renderer/public/data/{en,ko}/stats.ndjson·items.ndjson`, 패시브 트리는 poe2db `data/passive-skill-tree/0.5/data_kr.json`을 씀 (`tools/crawl_poe2_korean.py` → `tools/poe2/`).
+- **적용 근거/주의사항:** EE2 stats는 같은 `ref`의 영어·한국어 matchers가 같은 순서로 짝지어 있고 숫자는 `#`, 부호(+)는 빠짐 → KoreanMods.lua 자리 목록 세 번째 값 2(PoB 줄 부호 그대로)를 추가. 한국어 `#` 순서는 영어와 같다고 가정. PoE 2 PoB는 트리 파일 모양(`[id]={`, `name="…"`)과 툴팁 코드 일부가 달라서 `korean_tooltips.py`의 POE2_ANCHORS·POE2_REPLACEMENTS로 대체 자리를 둠. poe2db 트리 버전은 PoB KEEP_TREES 최신과 맞출 것.

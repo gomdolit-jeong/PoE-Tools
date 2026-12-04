@@ -70,10 +70,14 @@ git clone -q --depth 1 --branch "$POB_TAG" "$POB_REPO_URL" "$POB_REPO"
 # shellcheck disable=SC2086
 python3 "$HERE/trim_pob.py" "$POB_REPO" $KEEP_TREES
 # 패시브·아이템 툴팁에 한글을 덧붙입니다 (계산용 영어 문장은 그대로). 넣을 자리가 없으면 경고만 합니다.
-# 한글 데이터는 PoE 1 기준이라 PoE 2는 아직 영어로 빌드합니다.
+# PoE 2는 tools/poe2/의 한글 데이터(tools/crawl_poe2_korean.py)를 씁니다. 주요 패시브 이름 표(timeless_korean.json)는
+# PoE 2용이 없어서 없는 경로를 주고, 같은 폴더의 korean_tree.json(노드 번호별)만 씁니다.
 if [ "$GAME" = poe1 ]; then
-  python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$HERE/../timeless_korean.json" "$HERE/../korean_stats.json" || echo "경고: 한글 툴팁을 넣지 못했습니다 (PoB는 영어로 빌드)"
+  KOREAN_DIR="$HERE/.."
+else
+  KOREAN_DIR="$HERE/../poe2"
 fi
+python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$KOREAN_DIR/timeless_korean.json" "$KOREAN_DIR/korean_stats.json" || echo "경고: 한글 툴팁을 넣지 못했습니다 (PoB는 영어로 빌드)"
 (cd packages/packer && deno task pack "$POB_TAG" "$GAME")
 
 # 3) 이 사이트용 시작 페이지로 바꾸고, 사이트 루트(/)를 가정한 경로를 하위 경로로 고치기
