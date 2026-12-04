@@ -60,6 +60,8 @@ python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$HERE/../timeless_korean.json" "
 cp "$HERE/index.html" packages/driver/index.html
 cp "$HERE/pob-run.ts" packages/driver/src/js/pob-run.ts
 cp "$HERE/vite.config.ts" packages/driver/vite.gacha.config.ts
+# root.zip을 받는 동안 받은 양을 시작 페이지에 알리게 합니다 (못 넣으면 경고만).
+python3 "$HERE/progress_patch.py" packages/driver/src/js/broker.ts
 sed -i 's#loadFont("/#loadFont(import.meta.env.BASE_URL + "#' packages/driver/src/js/renderer/text.ts
 sed -i 's#new URL("/texture2ddecoder/#new URL(import.meta.env.BASE_URL + "texture2ddecoder/#' packages/driver/src/js/bc7.ts
 grep -q 'loadFont(import.meta.env.BASE_URL' packages/driver/src/js/renderer/text.ts

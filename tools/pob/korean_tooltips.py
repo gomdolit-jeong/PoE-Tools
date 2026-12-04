@@ -17,6 +17,8 @@
 - src/Classes/GemTooltip.lua: 젬 툴팁의 스킬 이름 아래에 한글 이름을 넣습니다.
 - src/Classes/ItemDBControl.lua: 아이템 목록 검색어에 한글이 있으면 한글 이름·옵션 문장에서도 찾습니다.
 - src/Classes/ItemsTab.lua·DropDownControl.lua: 아이템 제작의 접두·접미 옵션 목록을 한글로 보여 줍니다.
+- src/Modules/Common.lua·CalcSetup.lua·Build.lua, src/Classes/SkillsTab.lua: 소켓 그룹 목록·주요 스킬 목록·소켓 그룹 툴팁의
+  젬 이름을 한글로 보여 줍니다.
 
 PoB를 올렸는데 넣을 자리를 못 찾으면 경고만 하고 그 부분은 건너뜁니다 (PoB는 영어로 정상 동작).
 """
@@ -193,6 +195,61 @@ DROPDOWN_PATCHES = [
     ("\t\t\t\tline = line.label or \"\"\n",
      "\t\t\t\tline = line.koreanLabel or line.label or \"\" -- PoE Tools: 한글 이름\n"),
 ]
+
+
+# 스킬 젬 이름: 소켓 그룹 목록·주요 스킬 목록·소켓 그룹 툴팁에서 한글 이름만 보여 줍니다 (없는 이름은 영어 그대로).
+# 젬을 찾고 비교하는 코드는 grantedEffect.name(영어)을 그대로 쓰고, 화면에 그릴 글자만 바꿉니다.
+# 젬 이름 입력칸(GemSelectControl)은 영어로 검색하는 칸이라 그대로 둡니다.
+GEM_NAME_HELPER = """-- PoE Tools: 젬 이름을 그릴 때만 한글로 바꿉니다 (tools/pob/korean_tooltips.py)
+function gachaKoreanGem(name)
+	if gachaKoreanItemNames == nil then
+		local ok, names = pcall(LoadModule, "Data/KoreanItems")
+		gachaKoreanItemNames = ok and type(names) == "table" and names or false
+	end
+	return name and gachaKoreanItemNames and gachaKoreanItemNames[name] or name
+end
+
+"""
+
+GEM_NAME_PATCHES = [
+    # 소켓 그룹 이름(displayLabel): 스킬 탭 소켓 그룹 목록, 주요 스킬 그룹 목록, 비교 탭에 쓰입니다. 화면 표시에만 쓰는 값입니다.
+    ("Modules/CalcSetup.lua",
+     'group.displayLabel = (group.displayLabel and group.displayLabel..", " or "") .. grantedEffect.name',
+     'group.displayLabel = (group.displayLabel and group.displayLabel..", " or "") .. gachaKoreanGem(grantedEffect.name)'),
+    # 주요 스킬 목록 (한 그룹에 액티브 스킬이 여럿일 때)
+    ("Modules/Build.lua",
+     "label = colourCoded or activeSkill.activeEffect.grantedEffect.name })",
+     "label = colourCoded or gachaKoreanGem(activeSkill.activeEffect.grantedEffect.name) })"),
+    # 소켓 그룹 툴팁의 "Active Skill #1:" 아래 젬 줄
+    ("Classes/SkillsTab.lua",
+     "\t\t\t\tdata.skillColorMap[skillEffect.grantedEffect.color],\n\t\t\t\tskillEffect.grantedEffect.name,\n",
+     "\t\t\t\tdata.skillColorMap[skillEffect.grantedEffect.color],\n\t\t\t\tgachaKoreanGem(skillEffect.grantedEffect.name),\n"),
+    # 같은 툴팁의 소환수 스킬 줄
+    ("Classes/SkillsTab.lua",
+     "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color],\n\t\t\t\tactiveEffect.grantedEffect.name,\n",
+     "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color],\n\t\t\t\tgachaKoreanGem(activeEffect.grantedEffect.name),\n"),
+    # 같은 툴팁의 "Inactive Gems:" 줄
+    ("Classes/SkillsTab.lua",
+     "\t\t\t\t(gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec,\n",
+     "\t\t\t\tgachaKoreanGem((gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec),\n"),
+]
+
+
+def patch_gem_names(src: Path) -> None:
+    common = src / "Modules" / "Common.lua"
+    common.write_text(GEM_NAME_HELPER + common.read_text(encoding="utf-8"), encoding="utf-8")
+    done, missing = 0, []
+    for rel, old, new in GEM_NAME_PATCHES:
+        path = src / rel
+        text = path.read_text(encoding="utf-8")
+        if text.count(old) == 1:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            done += 1
+        else:
+            missing.append(f"{rel}: {old.strip()[:50]}")
+    print(f"한글 화면 글자: 스킬 젬 이름 ({done}곳)")
+    if missing:
+        print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
 
 
 def patch_affix_dropdown(src: Path) -> None:
@@ -477,6 +534,7 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
                 print(f"한글 툴팁: 젬 이름 ({text.count(GEM_ANCHOR)}곳)")
             else:
                 print("경고: GemTooltip.lua에서 젬 한글 이름을 넣을 자리를 찾지 못해 건너뜁니다.")
+            patch_gem_names(src)
 
 
 if __name__ == "__main__":
