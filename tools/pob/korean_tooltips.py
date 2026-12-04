@@ -77,6 +77,36 @@ KOREAN_BLOCK = """		-- PoE Tools: 한글 이름·설명 (tools/pob/korean_toolti
 """
 
 
+# 패시브 트리 아래 검색칸: 영어 노드 이름을 비교한 바로 뒤에 한글 이름·설명(KoreanPassives)도 비교합니다.
+TREE_SEARCH_ANCHOR = """	-- Check node name
+	err, needMatches = PCall(search, node.dn:lower(), needMatches)
+	if err then return false end
+	if #needMatches == 0 then
+		return true
+	end
+"""
+
+TREE_SEARCH_BLOCK = """	-- PoE Tools: 한글 이름·설명으로도 찾습니다 (tools/pob/korean_tooltips.py)
+	if gachaKoreanPassives == nil then
+		local ok, list = pcall(LoadModule, "Data/KoreanPassives")
+		gachaKoreanPassives = ok and type(list) == "table" and list or false
+	end
+	local korean = gachaKoreanPassives and gachaKoreanPassives[node.id]
+	if not korean or korean.en ~= node.dn then
+		korean = gachaKoreanPassives and gachaKoreanPassives[node.dn]
+	end
+	if korean then
+		for _, text in ipairs({ korean.name, unpack(korean.stats or { }) }) do
+			err, needMatches = PCall(search, text:lower(), needMatches)
+			if err then return false end
+			if #needMatches == 0 then
+				return true
+			end
+		end
+	end
+"""
+
+
 # 아이템 툴팁에서 옵션 줄을 그리는 곳. 이 바로 뒤에 한글 줄을 넣습니다.
 ITEM_ANCHOR = """						for _ = 1, variantCount do
 							tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", modLine)
@@ -1304,6 +1334,8 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
 
     if patch(src / "Classes" / "PassiveTreeView.lua", ANCHOR, KOREAN_BLOCK, "패시브 한글 툴팁"):
         print(f"한글 툴팁: 패시브 {len(entries)}개")
+    if patch(src / "Classes" / "PassiveTreeView.lua", TREE_SEARCH_ANCHOR, TREE_SEARCH_BLOCK, "패시브 트리 한글 검색"):
+        print("한글 검색: 패시브 트리 검색칸")
 
     patch_ui(src)
     patch_screens(src)
