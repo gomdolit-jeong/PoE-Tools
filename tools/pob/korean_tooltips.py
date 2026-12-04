@@ -10,6 +10,8 @@
 - src/Data/KoreanUI.lua: 왼쪽 능력치 목록 이름 → 한글 (그릴 때만 바꿈)
 - src/Modules/Build.lua: 능력치 이름 그리는 곳과 위쪽 탭 버튼 글자를 한글로 바꿉니다.
 - src/Classes/EditControl.lua: 한글을 한 글자 단위로 지우고, 붙여넣은 한글을 "?"로 바꾸지 않습니다.
+- 계산 탭·설정 탭 (tools/pob/korean_screens.json도 KoreanUI.lua에 넣음): CalcSectionControl.lua·CalcsTab.lua·
+  CalcSections.lua(칸 머리글)·ConfigTab.lua에서 칸 제목, 줄 이름, 질문, 목록 항목을 한글로 그리고, 검색은 영어·한글 모두 됩니다.
 3) 아이템 툴팁 (korean_stats.json을 줄 때, 같은 폴더의 korean_items.json도 씀)
 - src/Data/KoreanMods.lua: 옵션 줄(숫자를 #로 바꾼 모양) → 한글 문장 틀 표와 번역 함수 (RePoE, tools/crawl_korean_stats.py)
 - src/Data/KoreanItems.lua: 기본·고유 아이템의 영어 이름 → 한글 이름
@@ -411,7 +413,107 @@ function gachaKoreanLabel(label)
 	return label and gachaKoreanLabels and gachaKoreanLabels[label] or label
 end
 
+-- 계산·설정 탭 글자용: 색 코드(^x……, ^숫자)를 빼고 찾고, 앞에 붙은 색 코드는 살려 둡니다.
+function gachaKoreanText(label)
+	if type(label) ~= "string" then
+		return label
+	end
+	local korean = gachaKoreanLabel(label)
+	if korean ~= label or not gachaKoreanLabels then
+		return korean
+	end
+	local plain = label:gsub("%^x%x%x%x%x%x%x", "")
+	plain = plain:gsub("%^%d", "")
+	plain = plain:match("^%s*(.-)%s*$")
+	korean = gachaKoreanLabels[plain]
+	if not korean then
+		return label
+	end
+	return (label:match("^%^x%x%x%x%x%x%x") or label:match("^%^%d") or "") .. korean
+end
+
 """
+
+# 계산 탭·설정 탭 (tools/pob/korean_screens.json). 표에 영어 원래 값은 그대로 두고 그릴 때만 바꿉니다.
+KOREAN_SCREENS = Path(__file__).resolve().parent / "korean_screens.json"
+
+SCREEN_PATCHES = [
+    # 계산 탭 칸 제목과 줄 이름 (CalcsTab.lua의 위쪽 칸도 같은 컨트롤로 그립니다)
+    ("Classes/CalcSectionControl.lua",
+     '"VAR BOLD", "^8"..(subSec.label or ""))',
+     '"VAR BOLD", "^8"..gachaKoreanText(subSec.label or ""))'),
+    ("Classes/CalcSectionControl.lua",
+     '"VAR BOLD", textColor..(subSec.label or "")..":")',
+     '"VAR BOLD", textColor..gachaKoreanText(subSec.label or "")..":")'),
+    ("Classes/CalcSectionControl.lua",
+     'DrawStringWidth(16, "VAR BOLD", subSec.label)',
+     'DrawStringWidth(16, "VAR BOLD", gachaKoreanText(subSec.label))'),
+    ("Classes/CalcSectionControl.lua",
+     '"RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")',
+     '"RIGHT_X", 16, "VAR", textColor..gachaKoreanText(rowData.label).."^7:")'),
+    ("Classes/CalcSectionControl.lua",
+     '"RIGHT_X", 16, "VAR", "^7"..rowData.label.."^7:")',
+     '"RIGHT_X", 16, "VAR", "^7"..gachaKoreanText(rowData.label).."^7:")'),
+    # 계산 탭 검색: 영어나 한글 어느 쪽으로도 찾습니다.
+    ("Classes/CalcsTab.lua",
+     "return string.len(searchStr) > 0 and txt:lower():find(searchStr)",
+     "return string.len(searchStr) > 0 and (txt:lower():find(searchStr) or gachaKoreanText(txt):lower():find(searchStr, 1, true))"),
+    # 설정 탭 묶음 제목
+    ("Classes/ConfigTab.lua",
+     '{0, 0, 360, 0}, varData.section)',
+     '{0, 0, 360, 0}, gachaKoreanText(varData.section))'),
+    # 설정 탭 체크 칸 글자
+    ("Classes/ConfigTab.lua",
+     '{234, 0, 18}, varData.label, function(state)',
+     '{234, 0, 18}, gachaKoreanText(varData.label), function(state)'),
+    # 설정 탭 입력칸·목록 왼쪽 글자 (길면 글씨를 줄이는 계산도 한글 기준)
+    ("Classes/ConfigTab.lua",
+     'DrawStringWidth(14, "VAR", varData.label) > 228 and 12 or 14}, "^7"..varData.label)',
+     'DrawStringWidth(14, "VAR", gachaKoreanText(varData.label)) > 228 and 12 or 14}, "^7"..gachaKoreanText(varData.label))'),
+    # 설정 탭 검색: 영어나 한글 어느 쪽으로도 찾습니다.
+    ("Classes/ConfigTab.lua",
+     'local label = StripEscapes(varData.label or ""):lower()',
+     'local label = StripEscapes(varData.label or ""):lower() .. "\\n" .. StripEscapes(gachaKoreanText(varData.label or "")):lower()'),
+    # 설정 탭 목록(DropDown)의 항목: koreanLabel을 달면 DropDownControl.lua 패치가 한글로 그립니다.
+    ("Classes/ConfigTab.lua",
+     '\t\t\tlocal control\n\t\t\tif varData.type == "check" then\n',
+     '\t\t\tlocal control\n'
+     '\t\t\t-- PoE Tools: 목록 항목의 한글 이름 (tools/pob/korean_tooltips.py)\n'
+     '\t\t\tif type(varData.list) == "table" then\n'
+     '\t\t\t\tfor _, entry in ipairs(varData.list) do\n'
+     '\t\t\t\t\tif type(entry) == "table" and type(entry.label) == "string" and not entry.koreanLabel then\n'
+     '\t\t\t\t\t\tlocal korean = gachaKoreanText(entry.label)\n'
+     '\t\t\t\t\t\tif korean ~= entry.label then entry.koreanLabel = korean end\n'
+     '\t\t\t\t\tend\n'
+     '\t\t\t\tend\n'
+     '\t\t\tend\n'
+     '\t\t\tif varData.type == "check" then\n'),
+]
+
+
+def patch_screens(src: Path) -> None:
+    screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
+    done, missing = 0, []
+    for rel, old, new in SCREEN_PATCHES:
+        path = src / rel
+        text = path.read_text(encoding="utf-8")
+        if text.count(old) == 1:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            done += 1
+        else:
+            missing.append(f"{rel}: {old.strip()[:50]}")
+    # 계산 탭 칸 머리글("Physical:" 같은 고정 글자)은 계산에 쓰이지 않아서 원본 글자를 바로 바꿉니다.
+    sections = src / "Modules" / "CalcSections.lua"
+    text = sections.read_text(encoding="utf-8")
+    headers = 0
+    for en, ko in screens["calcs"].items():
+        pattern = re.compile(r'(format = (?:colorCodes\.\w+\.\.)?)"' + re.escape(en) + '"')
+        text, n = pattern.subn(lambda m: m.group(1) + lua_string(ko), text)
+        headers += n
+    sections.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 계산 탭 {len(screens['calcs'])}개·설정 탭 {len(screens['config'])}개, 바꾼 곳 {done}곳, 칸 머리글 {headers}곳")
+    if missing:
+        print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
 
 LABEL_DRAWS = [
     # 왼쪽 능력치 목록 (두 곳), 비교 툴팁의 "+52 Total Life" 같은 줄
@@ -422,8 +524,11 @@ LABEL_DRAWS = [
 
 def patch_ui(src: Path) -> None:
     ui = json.loads(KOREAN_UI.read_text(encoding="utf-8"))
-    lines = ["-- PoE Tools: 능력치 이름의 한글 (tools/pob/korean_ui.json)", "return {"]
-    lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted(ui["labels"].items())]
+    # 계산·설정 탭 글자(korean_screens.json)도 같은 표에 넣습니다. 겹치면 왼쪽 능력치 목록의 번역을 씁니다.
+    screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
+    labels = {**screens["config"], **screens["calcs"], **ui["labels"]}
+    lines = ["-- PoE Tools: 화면 글자의 한글 (tools/pob/korean_ui.json, korean_screens.json)", "return {"]
+    lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted(labels.items())]
     lines.append("}")
     (src / "Data" / "KoreanUI.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -497,6 +602,7 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
         print(f"한글 툴팁: 패시브 {len(entries)}개")
 
     patch_ui(src)
+    patch_screens(src)
     patch_edit_control(src)
 
     if korean_stats is not None:
