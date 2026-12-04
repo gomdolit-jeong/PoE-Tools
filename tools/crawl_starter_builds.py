@@ -61,6 +61,10 @@ MOBALYTICS2_QUERY = (MOBALYTICS_QUERY
                      .replace("game: poe {", "game: poe2 {"))
 NINJA2_INDEX = "https://poe.ninja/poe2/api/data/build-index-state"
 POE2DB_KR = "https://poe2db.tw/kr/"
+# poe2db에 문서가 없는 PoE 2 리그의 한글 이름 (카카오게임즈 공지 표기)
+# - Forbidden Rites: "패스 오브 엑자일 2: 금단의 의식 업데이트 및 서비스 안내" (poe.kakaogames.com/forum/view-forum/news2)
+KNOWN_POE2_LEAGUES_KR = {"Forbidden Rites": "금단의 의식"}
+
 # 빌드 목록에 아직 안 나온 전직도 직업 색을 칠하도록 넣어 둔 기본값 (나머지는 Mobalytics 태그에서 모읍니다)
 KNOWN_ASCENDANCY_CLASS = {
     "Titan": "Warrior", "Warbringer": "Warrior", "Smith of Kitava": "Warrior",
@@ -236,6 +240,9 @@ def crawl_korean_names(data: dict, known: dict, base: str = POEDB_KR) -> dict:
         # PoE 2는 직업 이름도 한글로 보여 줍니다 (PoE 1 직업은 뽑기 목록에 있음).
         if base == POE2DB_KR and b.get("class"):
             wanted.add(b["class"])
+    # PoE 2 리그 이름 (poe2db 문서 제목, 예: Runes of Aldur → 알두르의 룬)
+    if base == POE2DB_KR and (data.get("season") or {}).get("name"):
+        wanted.add(data["season"]["name"])
     for name in sorted(wanted - names.keys()):
         try:
             page = get_text(base + urllib.parse.quote(name.replace(" ", "_")))
@@ -326,10 +333,16 @@ def crawl_poe2(previous: dict) -> dict:
             pairs[b["ascendancy"]] = b["class"]
     data["ascendancyClass"] = pairs
     try:
-        data["koreanNames"] = crawl_korean_names(data, previous.get("koreanNames") or {}, POE2DB_KR)
+        known = {**KNOWN_POE2_LEAGUES_KR, **(previous.get("koreanNames") or {})}
+        data["koreanNames"] = crawl_korean_names(data, known, POE2DB_KR)
         print(f"poe2 koreanNames: {len(data['koreanNames'])}개")
     except Exception as e:
         print(f"poe2 koreanNames: 실패 - {e}")
+
+    # 리그 한글 이름 (못 찾으면 영어 그대로)
+    season = data.get("season")
+    if season and (data.get("koreanNames") or {}).get(season["name"]):
+        season["korean"] = data["koreanNames"][season["name"]]
     return data
 
 

@@ -84,7 +84,7 @@
                 @if (game == 2)
                 {
                     <p class="muted">
-                        @ninja.League 리그 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 순위예요. (PoE 2는 poe.ninja가 전직 순위만 공개해요)
+                        @(view.Season?.Name == ninja.League ? view.Season.Display : ninja.League) 리그 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 순위예요. (PoE 2는 poe.ninja가 전직 순위만 공개해요)
                     </p>
                 }
                 else if (IsCurrentLeague(ninja))

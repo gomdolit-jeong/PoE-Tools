@@ -114,7 +114,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-04T08:17:30Z",
+  "updatedAt": "2026-12-04T08:26:14Z",
   "ninja": {
     "source": "https://poe.ninja/poe1/builds/covens",
     "league": "Covens",
@@ -283,7 +283,7 @@
           "ascendancy": "Martial Artist",
           "patch": "0.5.5 FR",
           "author": "FGKorbyn21",
-          "favorites": 4005,
+          "favorites": 4006,
           "updatedAt": "2026-10-30T18:50:42Z",
           "url": "https://mobalytics.gg/poe-2/profile/fgkorbyn21/builds/0-5-martial-artist-league-starter-build-name-tbd"
         },
@@ -700,7 +700,8 @@
     "season": {
       "version": "0.5.5",
       "name": "Forbidden Rites",
-      "source": "https://poe.ninja/poe2/builds/forbiddenrites"
+      "source": "https://poe.ninja/poe2/builds/forbiddenrites",
+      "korean": "금단의 의식"
     },
     "ascendancyClass": {
       "Titan": "Warrior",
@@ -728,6 +729,7 @@
       "Amazon": "Huntress"
     },
     "koreanNames": {
+      "Forbidden Rites": "금단의 의식",
       "Abyssal Lich": "심연의 리치",
       "Amazon": "아마존",
       "Blood Mage": "블러드 메이지",
