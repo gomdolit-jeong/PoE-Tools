@@ -113,6 +113,13 @@ def item_names() -> dict[str, str]:
             names.setdefault(en_name, ko_name)
             if item.get("namespace") == "GEM" and en_name.endswith(" Support"):
                 names.setdefault(en_name[: -len(" Support")], ko_name)
+    # 아이템이 주는 스킬("Grants Skill: Level # Purity of Fire")의 이름 — 계산 탭 자세히 보기의 출처 이름에 씁니다.
+    granted = {row.get("ref"): row for row in ndjson("ko", "stats")}
+    for ref, row in granted.items():
+        en_match = re.fullmatch(r"Grants Skill: Level # (.+)", ref or "")
+        ko_match = en_match and re.fullmatch(r"스킬 부여: #레벨 (.+)", (row.get("matchers") or [{}])[0].get("string", ""))
+        if ko_match:
+            names.setdefault(en_match.group(1), ko_match.group(1))
     return names
 
 

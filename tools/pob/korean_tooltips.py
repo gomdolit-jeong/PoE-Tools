@@ -410,6 +410,36 @@ function gachaKoreanBreakdown(text)
 			local korean = lookup(neg or rest) or (neg or rest)
 			return color .. words[head .. ":"] .. ": " .. korean .. (neg and (" " .. words["Not"]) or "")
 		end
+		-- 이름 앞에 붙는 대상("enemy Life" 등)은 떼고 찾습니다.
+		local function name(text)
+			return lookup(text) or (text:match("^%l+ (.+)$") and lookup(text:match("^%l+ (.+)$"))) or text
+		end
+		-- "+0.9 per 1 Life" → "생명력 1당 +0.9", "per Frenzy Charge" → "격분 충전당"
+		local base, per = body:match("^(.-)per (.+)$")
+		if per and base:match("^[%d%.%%%+%- ]*$") and (base == "" or base:sub(-1) == " ") then
+			local div, perName = per:match("^([%d%.]+) (.+)$")
+			base = base:gsub(" +$", "")
+			return color .. name(perName or per) .. (div and (" " .. div) or "") .. "당" .. (base ~= "" and (" " .. base) or "")
+		end
+		-- "+25% of Life Cost" → "생명력 소모의 +25%"
+		local ofBase, ofName = body:match("^(.-)%% of (.+)$")
+		if ofBase and ofBase:match("^[%+%-]?[%d%.]+[%d%.%%%+%- ]*$") then
+			return color .. name(ofName) .. "의 " .. ofBase .. (ofBase:sub(-1) == "%" and "" or "%")
+		end
+		-- "If Life Unreserved >= 2" → "점유되지 않은 생명력 >= 2일 때"
+		local ifName, op, threshold = body:match("^If (.+) ([<>]=) (.+)$")
+		if ifName then
+			return color .. name(ifName) .. " " .. op .. " " .. name(threshold) .. "일 때"
+		end
+		-- "3034 to 4551" 같은 범위, "50% to Chaos" 같은 변환
+		local low, high = body:match("^(%-?[%d%.,]+) to (%-?[%d%.,]+)$")
+		if low then return color .. low .. " ~ " .. high end
+		local share, target = body:match("^([%d%.]+%%) to (%a+)$")
+		if share then return color .. share .. " → " .. name(target) end
+		local slot = body:match("^When in slot #(%d+)$")
+		if slot then return color .. slot .. "번 슬롯일 때" end
+		local limit = body:match("^Limited to (.+)$")
+		if limit then return color .. "최대 " .. name(limit) end
 		return part
 	end
 	local whole = one(text)
@@ -425,7 +455,10 @@ end
 -- 자세히 보기의 계산식 줄: 줄 앞 이름표("Min:", "^8Total:" 등)와 괄호 안 설명("(damage from crits)" 등)만
 -- 한글로 바꿉니다. 숫자와 식은 그대로 둡니다.
 function gachaKoreanBreakdownLine(line)
-	if type(line) ~= "string" or not line:find("[(:]") then return line end
+	if type(line) ~= "string" then return line end
+	-- "8351 to 8351" 같은 범위는 "8351 ~ 8351"로 씁니다.
+	line = line:gsub("(%d) to (%-?%d)", "%1 ~ %2")
+	if not line:find("[(:]") then return line end
 	gachaKoreanBreakdown("Value")
 	local words = gachaKoreanBreakdownWords
 	if not words then return line end
@@ -437,7 +470,21 @@ function gachaKoreanBreakdownLine(line)
 	if not line:find("(", 1, true) then return line end
 	return (line:gsub("%(([^()]+)%)", function(note)
 		local korean = words[note]
-		return korean and ("(" .. korean .. ")") or nil
+		if korean then return "(" .. korean .. ")" end
+		-- 숫자가 든 설명("multiplier from 8% chance …")은 숫자를 #으로 바꿔 찾고, 찾은 한글에 숫자를 차례로 되돌려 넣습니다.
+		local numbers = { }
+		local template = note:gsub("%d[%d,%.]*", function(number)
+			local core, tail = number:match("^(.-)([,%.]*)$")
+			numbers[#numbers + 1] = core
+			return "#" .. tail
+		end)
+		local found = #numbers > 0 and words["~" .. template]
+		if not found then return nil end
+		local index = 0
+		return "(" .. found:gsub("#", function()
+			index = index + 1
+			return numbers[index] or "#"
+		end) .. ")"
 	end))
 end
 
@@ -489,6 +536,8 @@ def patch_breakdown(src: Path) -> None:
     words = screens["breakdown"]
     # 계산식 줄 앞 이름표("Min:")는 표 글자("Condition:")와 겹치지 않게 "line:" 키로 따로 넣습니다.
     line_labels = {f"line:{en}": ko for en, ko in screens["breakdown_lines"].items()}
+    # 숫자가 든 괄호 설명은 숫자 자리를 #으로 둔 틀로 찾습니다 ("~" 키).
+    line_labels.update({f"~{en}": ko for en, ko in screens["breakdown_numbered"].items()})
     lines = ["-- PoE Tools: 계산 탭 자세히 보기 표의 한글 (tools/pob/korean_screens.json의 breakdown, breakdown_lines)", "return {"]
     lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted({**words, **line_labels}.items())]
     lines.append("}")
