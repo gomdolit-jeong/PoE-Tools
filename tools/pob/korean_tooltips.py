@@ -12,6 +12,7 @@
 - src/Classes/EditControl.lua: 한글을 한 글자 단위로 지우고, 붙여넣은 한글을 "?"로 바꾸지 않습니다.
 - 계산 탭·설정 탭 (tools/pob/korean_screens.json도 KoreanUI.lua에 넣음): CalcSectionControl.lua·CalcsTab.lua·
   CalcSections.lua(칸 머리글)·ConfigTab.lua에서 칸 제목, 줄 이름, 질문, 목록 항목을 한글로 그리고, 검색은 영어·한글 모두 됩니다.
+- 가져오기 탭 (korean_screens.json의 import): ImportTab.lua의 화면 글자를 원본 글자 그대로 한글로 바꿉니다.
 3) 아이템 툴팁 (korean_stats.json을 줄 때, 같은 폴더의 korean_items.json도 씀)
 - src/Data/KoreanMods.lua: 옵션 줄(숫자를 #로 바꾼 모양) → 한글 문장 틀 표와 번역 함수 (RePoE, tools/crawl_korean_stats.py)
 - src/Data/KoreanItems.lua: 기본·고유 아이템의 영어 이름 → 한글 이름
@@ -201,7 +202,7 @@ DROPDOWN_PATCHES = [
 
 # 스킬 젬 이름: 소켓 그룹 목록·주요 스킬 목록·소켓 그룹 툴팁에서 한글 이름만 보여 줍니다 (없는 이름은 영어 그대로).
 # 젬을 찾고 비교하는 코드는 grantedEffect.name(영어)을 그대로 쓰고, 화면에 그릴 글자만 바꿉니다.
-# 젬 이름 입력칸(GemSelectControl)은 영어로 검색하는 칸이라 그대로 둡니다.
+# 젬 이름 입력칸(GemSelectControl)은 입력 중에는 영어로 검색하고, 입력하지 않을 때와 펼친 목록에서만 한글을 보여 줍니다.
 GEM_NAME_HELPER = """-- PoE Tools: 젬 이름을 그릴 때만 한글로 바꿉니다 (tools/pob/korean_tooltips.py)
 function gachaKoreanGem(name)
 	if gachaKoreanItemNames == nil then
@@ -209,6 +210,27 @@ function gachaKoreanGem(name)
 		gachaKoreanItemNames = ok and type(names) == "table" and names or false
 	end
 	return name and gachaKoreanItemNames and gachaKoreanItemNames[name] or name
+end
+
+-- PoE Tools: 아이템 목록에 그릴 이름. item.name("고유 이름, 기본 아이템" 또는 "접두 기본 아이템 접미")에서
+-- 고유 이름과 기본 아이템만 한글로 바꿉니다. 희귀 아이템의 무작위 이름과 마법 아이템의 접두·접미는 영어 그대로 둡니다.
+function gachaKoreanItemName(item)
+	local name = item and item.name
+	if not name then return name end
+	gachaKoreanGem(nil)
+	local names = gachaKoreanItemNames
+	if not names then return name end
+	if item.title and names[item.title] and name:sub(1, #item.title) == item.title then
+		name = names[item.title] .. name:sub(#item.title + 1)
+	end
+	local base = item.baseName and item.baseName:gsub(" %(.+%)", "")
+	if base and names[base] then
+		local s, e = name:find(base, 1, true)
+		if s then
+			name = name:sub(1, s - 1) .. names[base] .. name:sub(e + 1)
+		end
+	end
+	return name
 end
 
 """
@@ -234,24 +256,55 @@ GEM_NAME_PATCHES = [
     ("Classes/SkillsTab.lua",
      "\t\t\t\t(gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec,\n",
      "\t\t\t\tgachaKoreanGem((gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec),\n"),
+    # 스킬 탭 젬 이름 입력칸: 입력 중이 아닐 때 보이는 글자(EditControl의 inactiveText). buf는 영어 그대로 둡니다.
+    ("Classes/GemSelectControl.lua",
+     "\tself.skillsTab = skillsTab\n\tself.gems = { }\n",
+     "\tself.skillsTab = skillsTab\n"
+     "\tself.inactiveText = function(buf) return gachaKoreanGem(buf) end -- PoE Tools: 한글 젬 이름\n"
+     "\tself.gems = { }\n"),
+    # 같은 칸의 펼친 목록: 영어로 검색하므로 "한글  영어"로 함께 보여 줍니다.
+    ("Classes/GemSelectControl.lua",
+     '\t\t\tlocal gemText = gemData and gemData.name or "<No matches>"\n',
+     '\t\t\tlocal gemText = gemData and gemData.name or "<No matches>"\n'
+     '\t\t\tif gemData and gachaKoreanGem(gemData.name) ~= gemData.name then -- PoE Tools: 한글 젬 이름\n'
+     '\t\t\t\tgemText = gachaKoreanGem(gemData.name) .. "  ^8" .. gemData.name\n'
+     '\t\t\tend\n'),
+]
+
+# 아이템 이름: 아이템 탭의 장착 칸 목록·내 아이템 목록·고유 아이템 목록·공유 아이템 목록 (그릴 때만, item.name은 영어 그대로).
+ITEM_NAME_PATCHES = [
+    ("Classes/ItemListControl.lua",
+     "return colorCodes[item.rarity] .. item.name .. used",
+     "return colorCodes[item.rarity] .. gachaKoreanItemName(item) .. used"),
+    ("Classes/ItemDBControl.lua",
+     "return colorCodes[item.rarity] .. item.name\n",
+     "return colorCodes[item.rarity] .. gachaKoreanItemName(item)\n"),
+    ("Classes/SharedItemListControl.lua",
+     "return colorCodes[item.rarity] .. item.name\n",
+     "return colorCodes[item.rarity] .. gachaKoreanItemName(item)\n"),
+    # 장착 칸 드롭다운: 줄을 표로 넣어 koreanLabel로 그리고, 목록 안 검색은 영어 label로 합니다.
+    ("Classes/ItemSlotControl.lua",
+     "t_insert(self.list, colorCodes[item.rarity]..item.name)",
+     "t_insert(self.list, { label = colorCodes[item.rarity]..item.name, koreanLabel = colorCodes[item.rarity]..gachaKoreanItemName(item) })"),
 ]
 
 
 def patch_gem_names(src: Path) -> None:
     common = src / "Modules" / "Common.lua"
     common.write_text(GEM_NAME_HELPER + common.read_text(encoding="utf-8"), encoding="utf-8")
-    done, missing = 0, []
-    for rel, old, new in GEM_NAME_PATCHES:
-        path = src / rel
-        text = path.read_text(encoding="utf-8")
-        if text.count(old) == 1:
-            path.write_text(text.replace(old, new), encoding="utf-8")
-            done += 1
-        else:
-            missing.append(f"{rel}: {old.strip()[:50]}")
-    print(f"한글 화면 글자: 스킬 젬 이름 ({done}곳)")
-    if missing:
-        print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
+    for title, patches in (("스킬 젬 이름", GEM_NAME_PATCHES), ("아이템 목록 이름", ITEM_NAME_PATCHES)):
+        done, missing = 0, []
+        for rel, old, new in patches:
+            path = src / rel
+            text = path.read_text(encoding="utf-8")
+            if text.count(old) == 1:
+                path.write_text(text.replace(old, new), encoding="utf-8")
+                done += 1
+            else:
+                missing.append(f"{rel}: {old.strip()[:50]}")
+        print(f"한글 화면 글자: {title} ({done}곳)")
+        if missing:
+            print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
 
 
 def patch_affix_dropdown(src: Path) -> None:
@@ -514,6 +567,27 @@ def patch_screens(src: Path) -> None:
     print(f"한글 화면 글자: 계산 탭 {len(screens['calcs'])}개·설정 탭 {len(screens['config'])}개, 바꾼 곳 {done}곳, 칸 머리글 {headers}곳")
     if missing:
         print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
+    patch_import(src, screens["import"])
+
+
+def patch_import(src: Path, texts: dict[str, str]) -> None:
+    # 가져오기 탭은 따옴표 안 글자가 화면에만 쓰이고 비교·저장에 쓰이지 않아서 원본 글자를 바로 바꿉니다.
+    # (새 빌드 이름 "Imported build"처럼 저장되는 글자는 표에 넣지 않습니다.)
+    path = src / "Classes" / "ImportTab.lua"
+    text = path.read_text(encoding="utf-8")
+    done, missing = 0, []
+    for en, ko in texts.items():
+        n = text.count(lua_string(en))
+        if n:
+            text = text.replace(lua_string(en), lua_string(ko))
+            done += n
+        else:
+            missing.append(en)
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 가져오기 탭 {len(texts) - len(missing)}개, 바꾼 곳 {done}곳")
+    if missing:
+        print(f"경고: 가져오기 탭에서 찾지 못해 영어로 둔 글자: {missing}")
+
 
 LABEL_DRAWS = [
     # 왼쪽 능력치 목록 (두 곳), 비교 툴팁의 "+52 Total Life" 같은 줄

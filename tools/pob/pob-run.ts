@@ -14,7 +14,7 @@ function show(message: string) {
   status.hidden = false;
 }
 
-// 시작 화면: PoB 데이터(root.zip)를 받은 양과 걸린 시간을 1초마다 다시 그려서, 받는 중인지 멈췄는지 알 수 있게 합니다.
+// 시작 화면: PoB 데이터(root.zip)를 받은 양을 1초마다 다시 그려서, 받는 중인지 멈췄는지 알 수 있게 합니다.
 // 받은 양은 broker.ts에 넣은 코드(progress_patch.py)가 PROGRESS_CHANNEL로 보내 줍니다.
 const PROGRESS_CHANNEL = "poe-tools:pob-progress";
 const STALL_SECONDS = 15;     // 받은 양이 이만큼 그대로면 멈춘 것 같다고 알립니다.
@@ -64,7 +64,6 @@ function startLoadingView(): () => void {
 
   const render = () => {
     const now = Date.now();
-    const seconds = Math.floor((now - startedAt) / 1000);
     if (now - lastSample.at >= 1000) {
       speed = ((loaded - lastSample.loaded) * 1000) / (now - lastSample.at);
       lastSample = { at: now, loaded };
@@ -75,7 +74,7 @@ function startLoadingView(): () => void {
       title.textContent = "데이터를 다 받았어요. PoB를 시작하는 중이에요…";
       fill.style.width = "100%";
       bar.classList.remove("unknown");
-      detail.textContent = `${mb(loaded)}MB 받음 · 시작 ${startSeconds}초째`;
+      detail.textContent = `${mb(loaded)}MB 받음`;
       warn.hidden = startSeconds < SLOW_START_SECONDS;
       warn.textContent = "시작이 오래 걸리고 있어요. 계속 이 화면이면 새로고침(F5)해 주세요.";
       return;
@@ -93,7 +92,6 @@ function startLoadingView(): () => void {
       detail.textContent = loaded > 0 ? `${mb(loaded)}MB 받음` : "처음에는 200MB 정도라 시간이 걸려요";
     }
     if (loaded > 0 && speed > 0) detail.textContent += ` · ${mb(speed)}MB/s`;
-    detail.textContent += ` · ${seconds}초째`;
 
     const stalled = Math.floor((now - lastChangeAt) / 1000);
     warn.hidden = stalled < STALL_SECONDS;
