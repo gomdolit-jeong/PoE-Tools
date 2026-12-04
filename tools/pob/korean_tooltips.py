@@ -13,6 +13,11 @@
 - 계산 탭·설정 탭 (tools/pob/korean_screens.json도 KoreanUI.lua에 넣음): CalcSectionControl.lua·CalcsTab.lua·
   CalcSections.lua(칸 머리글)·ConfigTab.lua에서 칸 제목, 줄 이름, 질문, 목록 항목을 한글로 그리고, 검색은 영어·한글 모두 됩니다.
 - 가져오기 탭 (korean_screens.json의 import): ImportTab.lua의 화면 글자를 원본 글자 그대로 한글로 바꿉니다.
+- 계산 탭 자세히 보기 표 (korean_screens.json의 breakdown → Data/KoreanBreakdown.lua): CalcBreakdownControl.lua가
+  표를 그릴 때만 머리글, 능력치 이름, 값 단위, 비고, 출처 이름을 한글로 바꿉니다.
+- 스킬 탭 (korean_screens.json의 skills, skills_lists): SkillsTab.lua·SkillListControl.lua의 화면 글자와 목록 항목.
+- 클러스터 주얼 패시브: 게임 번역의 "# Added Passive Skill is …"에서 한글 이름을 KoreanPassives.lua에 넣고,
+  아이템 툴팁 아래 패시브 이름·효과 줄에 한글 줄을 붙입니다.
 3) 아이템 툴팁 (korean_stats.json을 줄 때, 같은 폴더의 korean_items.json도 씀)
 - src/Data/KoreanMods.lua: 옵션 줄(숫자를 #로 바꾼 모양) → 한글 문장 틀 표와 번역 함수 (RePoE, tools/crawl_korean_stats.py)
 - src/Data/KoreanItems.lua: 기본·고유 아이템의 영어 이름 → 한글 이름
@@ -307,6 +312,170 @@ def patch_gem_names(src: Path) -> None:
             print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
 
 
+BREAKDOWN_HELPER = """-- PoE Tools: 계산 탭 "자세히 보기" 표의 글자를 그릴 때만 한글로 바꿉니다 (tools/pob/korean_tooltips.py)
+-- 표에 들어 있는 값(영어)은 그대로 두고, DrawString/DrawStringWidth에 넘기는 글자만 바꿉니다.
+function gachaKoreanBreakdown(text)
+	if type(text) ~= "string" or text == "" then return text end
+	if gachaKoreanBreakdownWords == nil then
+		local ok, words = pcall(LoadModule, "Data/KoreanBreakdown")
+		gachaKoreanBreakdownWords = ok and type(words) == "table" and words or false
+		if gachaKoreanPassives == nil then
+			local okPassives, list = pcall(LoadModule, "Data/KoreanPassives")
+			gachaKoreanPassives = okPassives and type(list) == "table" and list or false
+		end
+		gachaKoreanGem(nil)
+	end
+	local words = gachaKoreanBreakdownWords
+	if not words then return text end
+	-- 능력치·표 글자 → 젬·아이템 이름 → 패시브 이름 → 계산·설정 탭 글자 순서로 찾습니다.
+	local function lookup(body)
+		local found = words[body] or (gachaKoreanItemNames and gachaKoreanItemNames[body])
+		if found then return found end
+		local passive = gachaKoreanPassives and gachaKoreanPassives[body]
+		if passive then return passive.name end
+		if gachaKoreanText then
+			local korean = gachaKoreanText(body)
+			if korean ~= body then return korean end
+		end
+	end
+	local function one(part)
+		local color, body = part:match("^(%^x%x%x%x%x%x%x)(.*)$")
+		if not color then color, body = part:match("^(%^%d)(.*)$") end
+		if not color then color, body = "", part end
+		local found = lookup(body)
+		if found then return color .. found end
+		-- "+15 base", "21% more" 같은 값
+		local num, kind = body:match("^([%+%-]?[%d%.]+%%?) (%a+)$")
+		if num and words["#" .. kind] then return color .. num .. " " .. words["#" .. kind] end
+		-- "Condition: X", "Skill type: Not X" 같은 비고
+		local head, rest = body:match("^([%a ]+): (.+)$")
+		if head and words[head .. ":"] then
+			local neg = rest:match("^Not (.+)$")
+			local korean = lookup(neg or rest) or (neg or rest)
+			return color .. words[head .. ":"] .. ": " .. korean .. (neg and (" " .. words["Not"]) or "")
+		end
+		return part
+	end
+	local whole = one(text)
+	if whole ~= text or not text:find(", ", 1, true) then return whole end
+	-- "Attack, Hit"나 "Buff, Condition: X"처럼 쉼표로 이은 글자는 하나씩 바꿉니다.
+	local parts = { }
+	for part in (text .. ", "):gmatch("(.-), ") do
+		parts[#parts + 1] = one(part)
+	end
+	return table.concat(parts, ", ")
+end
+
+"""
+
+# (원본 글자, 바꿀 글자, 원본에 있어야 하는 횟수)
+BREAKDOWN_PATCHES = [
+    # 표 칸 폭 계산 (천 단위 쉼표가 있을 때·없을 때 두 곳)
+    ('DrawStringWidth(16, "VAR", col.label) + 6, DrawStringWidth(12, "VAR", row[col.key])',
+     'DrawStringWidth(16, "VAR", gachaKoreanBreakdown(col.label)) + 6, DrawStringWidth(12, "VAR", gachaKoreanBreakdown(row[col.key]))', 2),
+    ('6 + DrawStringWidth(16, "VAR", section.label..":")',
+     '6 + DrawStringWidth(16, "VAR", gachaKoreanBreakdown(section.label)..":")', 1),
+    # 표 제목·머리글·칸 글자
+    ('DrawString(x + 2, y, "LEFT", 16, "VAR", "^7"..section.label..":")',
+     'DrawString(x + 2, y, "LEFT", 16, "VAR", "^7"..gachaKoreanBreakdown(section.label)..":")', 1),
+    ('DrawString(colX, y + 2, "LEFT", 16, "VAR", col.label)',
+     'DrawString(colX, y + 2, "LEFT", 16, "VAR", gachaKoreanBreakdown(col.label))', 1),
+    ('"^7"..formatNumSep(tostring(row[col.key]))',
+     '"^7"..formatNumSep(tostring(gachaKoreanBreakdown(row[col.key])))', 2),
+    ('"^7"..tostring(row[col.key]))',
+     '"^7"..tostring(gachaKoreanBreakdown(row[col.key])))', 1),
+    # 출처 이름의 아이템 이름
+    ('row.sourceName = colorCodes[item.rarity]..item.name',
+     'row.sourceName = colorCodes[item.rarity]..gachaKoreanItemName(item)', 1),
+    ('row.sourceLabel = colorCodes[row.item.rarity]..row.item.name',
+     'row.sourceLabel = colorCodes[row.item.rarity]..gachaKoreanItemName(row.item)', 1),
+    # 출처 칸에 마우스를 올렸을 때 툴팁 제목
+    ('tooltip:AddLine(16, "Total from "..sourceType..":")',
+     'tooltip:AddLine(16, gachaKoreanBreakdown(sourceType).." 합계:")', 1),
+]
+
+
+def patch_breakdown(src: Path) -> None:
+    words = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))["breakdown"]
+    lines = ["-- PoE Tools: 계산 탭 자세히 보기 표의 한글 (tools/pob/korean_screens.json의 breakdown)", "return {"]
+    lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted(words.items())]
+    lines.append("}")
+    (src / "Data" / "KoreanBreakdown.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    common = src / "Modules" / "Common.lua"
+    common.write_text(BREAKDOWN_HELPER + common.read_text(encoding="utf-8"), encoding="utf-8")
+    path = src / "Classes" / "CalcBreakdownControl.lua"
+    text = path.read_text(encoding="utf-8")
+    done, missing = 0, []
+    for old, new, count in BREAKDOWN_PATCHES:
+        if text.count(old) == count:
+            text = text.replace(old, new)
+            done += 1
+        else:
+            missing.append(old[:50])
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 계산 탭 자세히 보기 {len(words)}개, 바꾼 곳 {done}/{len(BREAKDOWN_PATCHES)}")
+    if missing:
+        print(f"경고: CalcBreakdownControl.lua에서 찾지 못해 영어로 둔 곳: {missing}")
+
+
+def cluster_names(korean_stats: Path) -> dict[str, str]:
+    text = korean_stats.read_text(encoding="utf-8")
+    names = {}
+    for en, ko in re.findall(r'\["# Added Passive Skill is ([^"]+)","([^"]+)"', text):
+        ko_name = re.sub(r"\s*패시브 스킬 \S+ 추가$", "", ko)
+        if ko_name and ko_name != ko:
+            names[en] = ko_name
+    return names
+
+
+# 아이템 툴팁 아래쪽 클러스터 주얼 패시브(이름과 효과 줄)에 한글 줄을 붙입니다. 두 곳(특화 패시브·핵심 패시브)입니다.
+CLUSTER_HELPER = """-- PoE Tools: 클러스터 주얼 패시브의 한글 이름·효과 줄 (tools/pob/korean_tooltips.py)
+function gachaKoreanClusterName(tooltip, name, fontSize)
+	if gachaKoreanPassives == nil then
+		local ok, list = pcall(LoadModule, "Data/KoreanPassives")
+		gachaKoreanPassives = ok and type(list) == "table" and list or false
+	end
+	local korean = gachaKoreanPassives and gachaKoreanPassives[name]
+	if korean then
+		tooltip:AddLine(fontSize - 2, "^xBFB39C" .. korean.name, "FONTIN SC")
+	end
+end
+
+function gachaKoreanClusterStat(tooltip, line, fontSize)
+	if gachaKoreanModLine == nil then
+		local ok, translate = pcall(LoadModule, "Data/KoreanMods")
+		gachaKoreanModLine = ok and type(translate) == "function" and translate or false
+	end
+	local korean = gachaKoreanModLine and gachaKoreanModLine(line)
+	if korean then
+		tooltip:AddLine(fontSize - 2, "^xBFB39C" .. korean, "FONTIN SC")
+	end
+end
+
+"""
+
+CLUSTER_PATCHES = [
+    ('tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. node.dn, "FONTIN SC")',
+     'tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. node.dn, "FONTIN SC") gachaKoreanClusterName(tooltip, node.dn, fontSizeBig)'),
+    ('tooltip:AddLine(fontSizeBig, "^x7F7F7F"..stat, "FONTIN SC")',
+     'tooltip:AddLine(fontSizeBig, "^x7F7F7F"..stat, "FONTIN SC") gachaKoreanClusterStat(tooltip, stat, fontSizeBig)'),
+]
+
+
+def patch_cluster_tooltip(src: Path) -> None:
+    common = src / "Modules" / "Common.lua"
+    common.write_text(CLUSTER_HELPER + common.read_text(encoding="utf-8"), encoding="utf-8")
+    path = src / "Classes" / "ItemsTab.lua"
+    text = path.read_text(encoding="utf-8")
+    done = 0
+    for old, new in CLUSTER_PATCHES:
+        if text.count(old) == 2:
+            text = text.replace(old, new)
+            done += 2
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 툴팁: 클러스터 주얼 패시브 ({done}/4곳)")
+
+
 def patch_affix_dropdown(src: Path) -> None:
     if not patch(src / "Classes" / "ItemsTab.lua", AFFIX_ANCHOR, AFFIX_BLOCK, "제작 옵션 목록 한글"):
         return
@@ -568,12 +737,17 @@ def patch_screens(src: Path) -> None:
     if missing:
         print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
     patch_import(src, screens["import"])
+    patch_skills(src, screens)
 
 
 def patch_import(src: Path, texts: dict[str, str]) -> None:
     # 가져오기 탭은 따옴표 안 글자가 화면에만 쓰이고 비교·저장에 쓰이지 않아서 원본 글자를 바로 바꿉니다.
     # (새 빌드 이름 "Imported build"처럼 저장되는 글자는 표에 넣지 않습니다.)
-    path = src / "Classes" / "ImportTab.lua"
+    patch_literals(src / "Classes" / "ImportTab.lua", texts, "가져오기 탭")
+
+
+def patch_literals(path: Path, texts: dict[str, str], title: str) -> None:
+    # 따옴표 안 원본 글자("…")를 통째로 한글 글자로 바꿉니다. 화면에만 쓰이는 글자만 표에 넣습니다.
     text = path.read_text(encoding="utf-8")
     done, missing = 0, []
     for en, ko in texts.items():
@@ -584,9 +758,40 @@ def patch_import(src: Path, texts: dict[str, str]) -> None:
         else:
             missing.append(en)
     path.write_text(text, encoding="utf-8")
-    print(f"한글 화면 글자: 가져오기 탭 {len(texts) - len(missing)}개, 바꾼 곳 {done}곳")
+    print(f"한글 화면 글자: {title} {len(texts) - len(missing)}개, 바꾼 곳 {done}곳")
     if missing:
-        print(f"경고: 가져오기 탭에서 찾지 못해 영어로 둔 글자: {missing}")
+        print(f"경고: {title}에서 찾지 못해 영어로 둔 글자: {missing}")
+
+
+# 스킬 탭 사용 팁 (여러 줄 [[ ]] 글자라 통째로 바꿉니다)
+SKILLS_TIPS = ("""^7Usage Tips:
+- You can copy/paste socket groups using Ctrl+C and Ctrl+V.
+- Ctrl + Click to enable/disable socket groups.
+- Ctrl + Right click to include/exclude in FullDPS calculations.
+- Right click to set as the Main skill group.
+""", """^7사용 팁:
+- Ctrl+C, Ctrl+V로 소켓 그룹을 복사하고 붙여넣을 수 있어요.
+- Ctrl + 클릭: 소켓 그룹 켜기/끄기
+- Ctrl + 오른쪽 클릭: 전체 DPS 계산에 넣기/빼기
+- 오른쪽 클릭: 주요 스킬 그룹으로 지정
+""")
+
+
+def patch_skills(src: Path, screens: dict) -> None:
+    for rel, texts in screens["skills"].items():
+        patch_literals(src / rel, texts, f"스킬 탭({rel.split('/')[-1]})")
+    path = src / "Classes" / "SkillsTab.lua"
+    text = path.read_text(encoding="utf-8")
+    # 목록 항목: label은 영어로 두고(선택·저장에 쓰임) 그릴 때 쓰는 koreanLabel을 붙입니다.
+    done = 0
+    for en, ko in screens["skills_lists"].items():
+        pattern = re.compile(r'(label = ' + re.escape(lua_string(en)) + r')(\s*[,}])')
+        text, n = pattern.subn(lambda m: f"{m.group(1)}, koreanLabel = {lua_string(ko)}{m.group(2)}", text)
+        done += n
+    tips = text.count(SKILLS_TIPS[0]) == 1
+    text = text.replace(SKILLS_TIPS[0], SKILLS_TIPS[1])
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 스킬 탭 목록 항목 {done}곳, 사용 팁 {'바꿈' if tips else '못 찾음'}")
 
 
 LABEL_DRAWS = [
@@ -663,6 +868,11 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
         candidates = korean["legion"].get(key(name)) or []
         if name not in entries and candidates and candidates[0]["name"]:
             entries[name] = (candidates[0]["name"], [])
+    # 클러스터 주얼 패시브 이름: 게임 번역의 "# Added Passive Skill is 영어 이름" = "한글 이름 패시브 스킬 1개 추가"에서 가져옵니다.
+    if korean_stats is not None:
+        for name, ko_name in cluster_names(korean_stats).items():
+            if name not in entries:
+                entries[name] = (ko_name, [])
 
     lines = ["-- PoE Tools: 패시브 툴팁의 한글 이름·설명 (tools/pob/korean_tooltips.py가 poedb 데이터로 만듦)", "return {"]
     for name in sorted(entries):
@@ -715,6 +925,8 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
             else:
                 print("경고: GemTooltip.lua에서 젬 한글 이름을 넣을 자리를 찾지 못해 건너뜁니다.")
             patch_gem_names(src)
+            patch_breakdown(src)
+            patch_cluster_tooltip(src)
 
 
 if __name__ == "__main__":
