@@ -158,7 +158,7 @@
                     }
                 </p>
                 <div class="cr-price-grid">
-                    @foreach (var c in Currencies.All.Take(12).Concat(Currencies.Harvest))
+                    @foreach (var c in Currencies.All.Take(13).Concat(Currencies.Harvest))
                     {
                         <label class="cr-field">
                             <span>@c.Korean</span>
@@ -289,6 +289,8 @@
             메타 크래프팅은 "접두어/접미어 속성 변경 불가 → 정제 → 엑잘"만 계산해요 (고정 비용은 3.30.0 패치 노트 기준).
             고정할 쪽 옵션이 1·2개면 1·2개만 고정하는 옵션(신성한 오브 1·2개)을 쓴다고 봐요. 무효화는 아직 계산하지 않아요.
             수확은 "X 옵션 포함 재구성"만 계산하고(태그가 붙은 옵션 하나를 먼저 넣고 나머지는 보통대로 굴린다고 봄, 비용은 poedb 원예 작업대 표 기준), 같은 옵션 종류가 더/덜 나오는 재구성과 옵션 바꾸기는 아직 계산하지 않아요.
+            분열은 나오기 어려운 목표 2개까지, 그 옵션만 맞춘 옵션 4개 레어에 분열의 오브를 써서(1/4 확률로 균열) 균열 베이스를 만든 뒤 나머지를 만드는 비용을 더해요.
+            균열 후 단계는 분열 없이 쌌던 방법 3개만 다시 굴려 봐요. 영향력 아이템이나 이미 균열된 아이템에는 계산하지 않아요.
         </p>
     }
 </main>
@@ -494,13 +496,123 @@
         // 베일드 목표를 모두 해금 선택지에서 얻을 확률 (목표마다 따로 붙이고 해금)
         var rng = new Random();
         var unveil = targets.Where(t => t.Reserved).Aggregate(1.0, (p, t) => p * pool.UnveilChance(t, rng));
+        var jobs = BuildJobs(targets, unveil, token, skipped);
+        // 분열 전략과 비교하려고 방법 이름(라벨)별 결과를 남겨 둡니다.
+        var ran = new List<(string Label, CraftResult Result)>();
+
+        try
+        {
+            for (var i = 0; i < jobs.Count; i++)
+            {
+                progress = $"{i + 1}/{jobs.Count} {jobs[i].Label}";
+                StateHasChanged();
+                var r = await jobs[i].Run();
+                results.Add(r);
+                ran.Add((jobs[i].Label, r));
+            }
+            await AddFractureResults(ran, unveil, token);
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            running = false;
+            progress = "";
+        }
+    }
+
+    /// <summary>
+    /// 분열 전략: 가장 나오기 어려운 목표 2개까지, 그 목표 하나만 맞춘 옵션 4개 레어를 만들어 분열의 오브로 균열시킨 뒤(1단계),
+    /// 그 옵션이 균열된 베이스에서 나머지를 만드는(2단계) 비용을 더합니다. 2단계는 분열 없이 쌌던 방법 3개만 다시 굴려 봅니다
+    /// (찾은 방법이 3개 미만이면 모든 방법). 분열의 오브는 영향력 아이템에 못 쓰고, 이미 균열 옵션이 있으면 더 못 씁니다.
+    /// </summary>
+    async Task AddFractureResults(List<(string Label, CraftResult Result)> ran, double unveil, CancellationToken token)
+    {
+        if (data is null || pool is null) return;
+        var open = targets.Where(t => !t.Reserved).ToList();
+        if (open.Count < 2) return;
+        if (targets.Any(t => t.Fixed) || influences.Count > 0)
+        {
+            skipped.Add(influences.Count > 0 ? "영향력 아이템에는 분열의 오브를 못 써서 분열 방법은 뺐어요." : "이미 균열 옵션이 있어서 분열 방법은 뺐어요.");
+            return;
+        }
+        var found = ran.Where(x => x.Result.Found).OrderBy(x => x.Result.Cost).Select(x => x.Label).ToList();
+        var labels = found.Count >= 3 ? found.Take(3).ToHashSet() : null;
+
+        // 나오기 어려운(가중치 비중이 작은) 목표부터. 에센스 전용처럼 일반으로 안 나오는 목표는 비중 0이라 맨 앞.
+        var candidates = open.OrderBy(t => (double)pool.WeightOf(t) / Math.Max(1, pool.Total)).Take(2).ToList();
+        for (var c = 0; c < candidates.Count; c++)
+        {
+            var target = candidates[c];
+            var name = OneLine(CraftHelpers.Template(target.Threshold.Text));
+
+            // 1단계: 목표 하나만 맞추는 방법들 (카오스·에센스·수확·화석) 중 가장 싼 것
+            var first = new List<Func<Task<CraftResult>>>();
+            var sim1 = new CraftSimulator(data, pool, [target], Price);
+            if (pool.WeightOf(target) > 0) first.Add(() => sim1.Fracture(null, null, null, null, token));
+            var essence = UsableEssences.Where(e => e.Level >= 5 && data.Mods.GetValueOrDefault(e.Mods[itemClass]) is { } m && target.Matches(m))
+                .OrderByDescending(e => e.Level).FirstOrDefault();
+            if (essence is not null) first.Add(() => sim1.Fracture(essence, null, null, null, token));
+            foreach (var h in Currencies.HarvestReforges.Where(h => target.Threshold.Tags.Contains(h.Tag) && pool.HasTag(h.Tag)))
+                first.Add(() => sim1.Fracture(null, h, null, null, token));
+            foreach (var (fossils, resonator) in BestFossilCombos(1, null, [target]))
+            {
+                var fossilSim = new CraftSimulator(data, pool.WithFossils(fossils), [target], Price);
+                first.Add(() => fossilSim.Fracture(null, null, resonator, fossils, token));
+            }
+            if (first.Count == 0) continue;
+
+            // 2단계: 그 목표가 균열된 베이스에서 나머지 만들기
+            var fixedTargets = targets.Select(t => new CraftTarget
+            {
+                Type = t.Type, Prefix = t.Prefix, Tiers = t.Tiers, Tier = t.Tier, Reserved = t.Reserved, Fixed = t == target,
+            }).ToList();
+            var second = BuildJobs(fixedTargets, unveil, token, null).Where(j => labels is null || labels.Contains(j.Label)).ToList();
+            if (second.Count == 0) continue;
+
+            var total = first.Count + second.Count;
+            CraftResult? best1 = null, best2 = null;
+            for (var i = 0; i < total; i++)
+            {
+                progress = $"분열 {c + 1}/{candidates.Count} · {i + 1}/{total}";
+                StateHasChanged();
+                if (i < first.Count)
+                {
+                    var r = await first[i]();
+                    if (r.Found && (best1 is null || r.Cost < best1.Cost)) best1 = r;
+                }
+                else
+                {
+                    var r = await second[i - first.Count].Run();
+                    if (r.Found && (best2 is null || r.Cost < best2.Cost)) best2 = r;
+                }
+            }
+            if (best1 is null || best2 is null)
+            {
+                skipped.Add($"\"{name}\" 분열: {(best1 is null ? "균열시킬 아이템" : "균열 후 나머지")}를 시간 안에 못 만들어서 뺐어요.");
+                continue;
+            }
+            var uses = new Dictionary<string, double>(best1.Uses);
+            foreach (var (cur, n) in best2.Uses) uses[cur] = uses.GetValueOrDefault(cur) + n;
+            results.Add(new CraftResult(
+                $"분열 · \"{name}\" 균열 → {best2.Name}",
+                [.. best1.Steps.Select(s => "1단계: " + s), .. best2.Steps.Select(s => "2단계(균열 베이스): " + s),
+                 $"비용: 1단계 약 {Format(best1.Cost)} 카오스 (균열 성공 1번에 분열의 오브 평균 {Format(best1.Uses.GetValueOrDefault(Currencies.Fracture))}개) + 2단계 약 {Format(best2.Cost)} 카오스. 성공 확률·예시는 2단계 기준"],
+                best2.SuccessPerTry, best2.Successes, best2.Tries, uses, best1.Cost + best2.Cost,
+                null, best2.Samples, best2.Extras));
+        }
+    }
+
+    /// <summary>목표 목록으로 돌려 볼 방법들을 만듭니다. notes가 있으면 뺀 방법과 이유를 적습니다.</summary>
+    List<(string Label, Func<Task<CraftResult>> Run)> BuildJobs(List<CraftTarget> targets, double unveil, CancellationToken token, List<string>? notes)
+    {
+        var jobs = new List<(string Label, Func<Task<CraftResult>> Run)>();
+        if (data is null || pool is null) return jobs;
         var sim = new CraftSimulator(data, pool, targets, Price) { Unveil = unveil };
 
         // 일반으로 안 나오는 목표가 있으면, 그 목표를 확정으로 붙이는 에센스나 작업대로만 채울 수 있습니다.
         var unnatural = targets.Select((t, i) => (t, i)).Where(x => !x.t.Fixed && !x.t.Reserved && !pool.Mods.Any(m => x.t.Matches(m))).ToList();
         var benchOnly = unnatural.Count == 1 && allowBench && sim.CanBench(unnatural[0].i);
 
-        var jobs = new List<(string Label, Func<Task<CraftResult>> Run)>();
         var essenceJobs = 0;
         if (unnatural.Count == 0 || benchOnly)
         {
@@ -515,13 +627,15 @@
         }
         else
         {
-            skipped.Add("일반으로는 안 나오는 옵션이 있어서 카오스·변화 방법은 뺐어요: " + string.Join(", ", unnatural.Select(x => OneLine(x.t.Threshold.Text))));
+            notes?.Add("일반으로는 안 나오는 옵션이 있어서 카오스·변화 방법은 뺐어요: " + string.Join(", ", unnatural.Select(x => OneLine(x.t.Threshold.Text))));
         }
 
         foreach (var e in UsableEssences)
         {
             var forced = data.Mods.GetValueOrDefault(e.Mods[itemClass]);
             if (forced is null || !targets.Any(t => !t.Fixed && t.Matches(forced))) continue;
+            // 균열 아이템은 일반 아이템으로 못 되돌려서, 레어를 다시 굴리는 에센스(비명 이상)만 씁니다.
+            if (e.Level < 5 && targets.Any(t => t.Fixed)) continue;
             if (targets.Any(t => t.Fixed && t.Threshold.Groups.Intersect(forced.Groups).Any())) continue;  // 균열 옵션과 같은 그룹이면 못 붙음
             // 확정 옵션이 채우는 목표를 빼고 남은 목표가 모두 일반으로 나올 수 있어야 합니다.
             var rest = unnatural.Where(x => !x.t.Matches(forced)).ToList();
@@ -556,7 +670,7 @@
         var fossilOk = restUnnatural.Count == 0 || (restUnnatural.Count == 1 && allowBench && sim.CanBench(restUnnatural[0].i));
         if (fossilOk)
         {
-            foreach (var (fossils, resonator) in BestFossilCombos(3, required))
+            foreach (var (fossils, resonator) in BestFossilCombos(3, required, targets))
             {
                 var fossilSim = new CraftSimulator(data, pool.WithFossils(fossils), targets, Price) { Unveil = unveil };
                 jobs.Add(("화석 · " + string.Join(" + ", fossils.Select(f => f.Korean)), () => fossilSim.FossilSpam(resonator, fossils, allowBench, token)));
@@ -564,30 +678,15 @@
         }
 
         if (essenceJobs == 0)
-            skipped.Add("원하는 옵션을 확정으로 붙이는 에센스가 없어서 에센스 방법은 뺐어요.");
-
-        try
-        {
-            for (var i = 0; i < jobs.Count; i++)
-            {
-                progress = $"{i + 1}/{jobs.Count} {jobs[i].Label}";
-                StateHasChanged();
-                results.Add(await jobs[i].Run());
-            }
-        }
-        catch (OperationCanceledException) { }
-        finally
-        {
-            running = false;
-            progress = "";
-        }
+            notes?.Add("원하는 옵션을 확정으로 붙이는 에센스가 없어서 에센스 방법은 뺐어요.");
+        return jobs;
     }
 
     /// <summary>
     /// 화석 조합 어림 점수: 목표마다 (그 목표 옵션 가중치 / 전체 가중치)를 곱한 값이 "한 번에 다 붙을 가능성"에 비례한다고 보고,
     /// (공명기 + 화석 가격) / 점수가 작은 순서로 고릅니다. 화석 없이 굴리는 것(카오스)보다 나은 조합만 돌려줍니다.
     /// </summary>
-    List<(CraftFossil[] Fossils, CraftResonator Resonator)> BestFossilCombos(int count, CraftFossil? required = null)
+    List<(CraftFossil[] Fossils, CraftResonator Resonator)> BestFossilCombos(int count, CraftFossil? required, IReadOnlyList<CraftTarget> targets)
     {
         if (data is null || pool is null || data.Resonators.Length == 0) return [];
         var forcedMods = (required?.Forced ?? []).Select(id => data.Mods.GetValueOrDefault(id)).OfType<CraftMod>().ToArray();

@@ -147,6 +147,7 @@ public static class Currencies
     public const string Blessed = P + "CurrencyRerollImplicit";
     public const string Sacred = P + "CurrencyRerollDefences";
     public const string VeiledExalt = P + "CurrencyRerollRareVeiled";
+    public const string Fracture = P + "CurrencyFracturingOrb";
 
     static readonly string[] Jewellery = ["Amulet", "Ring", "Belt"];
     static readonly string[] Armour = ["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Quiver"];
@@ -182,6 +183,7 @@ public static class Currencies
         new(Blessed, "Blessed Orb", "축복의 오브", 0.5),
         new(Sacred, "Sacred Orb", "신성화의 오브", 10),
         new(VeiledExalt, "Veiled Exalted Orb", "장막의 엑잘티드 오브", 500),
+        new(Fracture, "Fracturing Orb", "분열의 오브", 1000),
         new(P + "CurrencyCorrupt", "Vaal Orb", "바알 오브", 1),
         new(P + "CurrencyFlaskQuality", "Glassblower's Bauble", "유리공의 방울", 0.1),
         new(P + "CurrencyArmourQuality", "Armourer's Scrap", "방어구 장인의 고철", 0.02),
@@ -939,6 +941,51 @@ public sealed class CraftSimulator
             if (!item.HasRoom(!lockPrefixes)) { Use(uses, Currencies.Scour); needRoll = true; }
             return null;
         }, 400, 200_000, cancel);
+    }
+
+    /// <summary>
+    /// 분열 1단계: 목표(이 시뮬레이터의 목표 하나)가 붙고 옵션이 딱 4개인 레어가 나올 때까지 굴린 뒤 분열의 오브를 씁니다.
+    /// 분열의 오브는 옵션 4개 중 하나를 무작위로 균열시키므로 1/4 확률로 성공하고, 다른 옵션이 균열되면 처음부터 다시 합니다.
+    /// 굴리는 방법: 공명기가 있으면 화석, 에센스가 있으면 에센스, 수확이 있으면 태그 재구성, 다 없으면 카오스.
+    /// </summary>
+    public Task<CraftResult> Fracture(CraftEssence? essence, HarvestReforge? harvest, CraftResonator? resonator, CraftFossil[]? fossils, CancellationToken cancel)
+    {
+        var item = NewItem();
+        var target = targets[0];
+        CraftMod? forced = null;
+        string roll;
+        if (resonator is not null && fossils is not null)
+        {
+            roll = $"{resonator.Korean}({string.Join(" + ", fossils.Select(f => f.Korean))})";
+            forced = fossils.SelectMany(f => f.Forced ?? []).Select(id => data.Mods.GetValueOrDefault(id)).OfType<CraftMod>().FirstOrDefault();
+        }
+        else if (essence is not null)
+        {
+            roll = essence.Korean;
+            forced = data.Mods[essence.Mods[pool.Base.Class]];
+        }
+        else roll = harvest is not null ? $"원예 작업대 {harvest.Korean} 포함 재구성" : "카오스 오브";
+        var label = CraftHelpers.Template(target.Threshold.Text).Replace("\n", " / ");
+        string[] steps =
+        [
+            $"{roll}{(harvest is not null && resonator is null && essence is null ? "으로" : "로")} \"{label}\"이(가) 붙고 옵션이 4개인 레어가 나올 때까지 굴리기",
+            "분열의 오브 사용 (옵션 4개 중 하나가 무작위로 균열, 원하는 옵션이 아니면 처음부터)",
+        ];
+        return Run($"분열 준비 · {roll}", steps, item, uses =>
+        {
+            if (resonator is not null && fossils is not null)
+            {
+                Use(uses, resonator.Id);
+                foreach (var f in fossils) Use(uses, f.Id);
+            }
+            else if (essence is not null) Use(uses, essence.Id);
+            else if (harvest is not null) foreach (var (cur, n) in harvest.Cost) Use(uses, cur, n);
+            else Use(uses, Currencies.Chaos);
+            RollRare(item, forced, harvest?.Tag);
+            if (item.Mods.Count != 4 || !Check(item, false).Ok) return null;
+            Use(uses, Currencies.Fracture);
+            return target.Matches(item.Mods[rng.Next(4)]) ? -1 : null;
+        }, 400, 3_000_000, cancel);
     }
 
     /// <summary>아직 못 채운 목표가 들어갈 접두·접미 자리가 남았는지</summary>
