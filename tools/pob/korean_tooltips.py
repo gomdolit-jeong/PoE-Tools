@@ -49,11 +49,28 @@ KOREAN_BLOCK = """		-- PoE Tools: 한글 이름·설명 (tools/pob/korean_toolti
 			local ok, list = pcall(LoadModule, "Data/KoreanPassives")
 			gachaKoreanPassives = ok and type(list) == "table" and list or false
 		end
-		local korean = gachaKoreanPassives and gachaKoreanPassives[mNode.dn]
+		-- 노드 번호로 먼저 찾고(작은 패시브는 같은 이름이라도 효과가 다름), 없으면 이름으로 찾습니다.
+		local korean = gachaKoreanPassives and gachaKoreanPassives[mNode.id]
+		if not korean or korean.en ~= mNode.dn then
+			korean = gachaKoreanPassives and gachaKoreanPassives[mNode.dn]
+		end
 		if korean then
 			tooltip:AddLine(10, "")
 			tooltip:AddLine(fontSizeBig, "^xE8C46A" .. korean.name, "FONTIN")
-			for _, koreanLine in ipairs(korean.stats or {}) do
+			local koreanStats = korean.stats or {}
+			if #koreanStats == 0 and mNode.sd then
+				-- 클러스터 주얼 패시브처럼 설명이 없으면 영어 효과 줄을 게임 번역으로 바꿉니다.
+				if gachaKoreanModLine == nil then
+					local ok, translate = pcall(LoadModule, "Data/KoreanMods")
+					gachaKoreanModLine = ok and type(translate) == "function" and translate or false
+				end
+				koreanStats = { }
+				for _, line in ipairs(mNode.sd) do
+					local koreanLine = gachaKoreanModLine and gachaKoreanModLine(line)
+					if koreanLine then t_insert(koreanStats, koreanLine) end
+				end
+			end
+			for _, koreanLine in ipairs(koreanStats) do
 				tooltip:AddLine(fontSizeBig - 2, "^xBFB39C" .. koreanLine, "FONTIN")
 			end
 		end
@@ -374,12 +391,19 @@ function gachaKoreanBreakdown(text)
 	return table.concat(parts, ", ")
 end
 
--- 자세히 보기의 계산식 줄: 괄호 안 설명("(damage from crits)" 등)만 한글로 바꿉니다. 숫자와 식은 그대로 둡니다.
+-- 자세히 보기의 계산식 줄: 줄 앞 이름표("Min:", "^8Total:" 등)와 괄호 안 설명("(damage from crits)" 등)만
+-- 한글로 바꿉니다. 숫자와 식은 그대로 둡니다.
 function gachaKoreanBreakdownLine(line)
-	if type(line) ~= "string" or not line:find("(", 1, true) then return line end
+	if type(line) ~= "string" or not line:find("[(:]") then return line end
 	gachaKoreanBreakdown("Value")
 	local words = gachaKoreanBreakdownWords
 	if not words then return line end
+	local prefix, label, rest = line:match("^(%^x%x%x%x%x%x%x)(%a[%w '/%-]*):(.*)$")
+	if not prefix then prefix, label, rest = line:match("^(%^%d)(%a[%w '/%-]*):(.*)$") end
+	if not prefix then prefix, label, rest = "", line:match("^(%a[%w '/%-]*):(.*)$") end
+	local korean = label and words["line:" .. label .. ":"]
+	if korean then line = prefix .. korean .. ":" .. rest end
+	if not line:find("(", 1, true) then return line end
 	return (line:gsub("%(([^()]+)%)", function(note)
 		local korean = words[note]
 		return korean and ("(" .. korean .. ")") or nil
@@ -430,9 +454,12 @@ CALC_MODES = ["Unbuffed", "Buffed", "In Combat", "Effective DPS"]
 
 
 def patch_breakdown(src: Path) -> None:
-    words = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))["breakdown"]
-    lines = ["-- PoE Tools: 계산 탭 자세히 보기 표의 한글 (tools/pob/korean_screens.json의 breakdown)", "return {"]
-    lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted(words.items())]
+    screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
+    words = screens["breakdown"]
+    # 계산식 줄 앞 이름표("Min:")는 표 글자("Condition:")와 겹치지 않게 "line:" 키로 따로 넣습니다.
+    line_labels = {f"line:{en}": ko for en, ko in screens["breakdown_lines"].items()}
+    lines = ["-- PoE Tools: 계산 탭 자세히 보기 표의 한글 (tools/pob/korean_screens.json의 breakdown, breakdown_lines)", "return {"]
+    lines += [f"\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in sorted({**words, **line_labels}.items())]
     lines.append("}")
     (src / "Data" / "KoreanBreakdown.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
     common = src / "Modules" / "Common.lua"
@@ -789,6 +816,9 @@ def patch_screens(src: Path) -> None:
         print(f"경고: 찾지 못해 영어로 둔 곳: {missing}")
     patch_import(src, screens["import"])
     patch_skills(src, screens)
+    # 패시브 트리·아이템 비교 툴팁의 안내 문구("이 노드를 빼면:" 같은 화면 전용 글자)
+    for rel, texts in screens["tooltips"].items():
+        patch_literals(src / rel, texts, f"툴팁({rel.split('/')[-1]})")
 
 
 def patch_import(src: Path, texts: dict[str, str]) -> None:
@@ -895,6 +925,18 @@ def english_names(tree_lua: Path) -> dict[str, str]:
     return names
 
 
+def node_names(tree_lua: Path) -> dict[str, str]:
+    """트리 파일의 모든 노드: 노드 번호(문자열) → 영어 이름"""
+    text = tree_lua.read_text(encoding="utf-8")
+    names = {}
+    parts = re.split(r"\n\t\t\[(\d+)\] = \{", text)
+    for node_id, block in zip(parts[1::2], parts[2::2]):
+        m = re.search(r'\["name"\] = "((?:[^"\\]|\\.)*)"', block)
+        if m:
+            names[node_id] = m.group(1)
+    return names
+
+
 def legion_names(legion_lua: Path) -> list[str]:
     text = legion_lua.read_text(encoding="utf-8")
     return sorted(set(re.findall(r'\["dn"\] = "((?:[^"\\]|\\.)*)"', text)))
@@ -919,6 +961,24 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
         candidates = korean["legion"].get(key(name)) or []
         if name not in entries and candidates and candidates[0]["name"]:
             entries[name] = (candidates[0]["name"], [])
+    # 작은 패시브·전직 노드: poedb 트리 데이터(korean_tree.json, 노드 번호별)를 PoB 트리의 노드 번호로 영어 이름과 맞춥니다.
+    by_id: dict[int, tuple[str, str, list[str]]] = {}
+    korean_tree = korean_json.with_name("korean_tree.json")
+    if korean_tree.exists():
+        tree_nodes = json.loads(korean_tree.read_text(encoding="utf-8"))["nodes"]
+        added = 0
+        for tree_lua in sorted((src / "TreeData").glob("*/tree.lua")):
+            for node_id, name in node_names(tree_lua).items():
+                ko = tree_nodes.get(node_id)
+                if not ko:
+                    continue
+                # 같은 이름이라도 노드마다 효과가 다를 수 있어서 설명은 노드 번호로 찾게 둡니다.
+                by_id[int(node_id)] = (name, ko["name"], ko["stats"])
+                if name not in entries:
+                    # 이름으로 찾는 곳(계산 탭 출처 이름 등)에는 이름만 넣습니다.
+                    entries[name] = (ko["name"], [])
+                    added += 1
+        print(f"한글 툴팁: 트리 데이터 노드 {len(by_id)}개 (이름만 새로 채운 패시브 {added}개)")
     # 클러스터 주얼 패시브 이름: 게임 번역의 "# Added Passive Skill is 영어 이름" = "한글 이름 패시브 스킬 1개 추가"에서 가져옵니다.
     if korean_stats is not None:
         for name, ko_name in cluster_names(korean_stats).items():
@@ -930,6 +990,11 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
         ko_name, stats = entries[name]
         stat_list = ", ".join(lua_string(s) for s in stats)
         lines.append(f"\t[{lua_string(name)}] = {{ name = {lua_string(ko_name)}, stats = {{ {stat_list} }} }},")
+    for node_id in sorted(by_id):
+        en_name, ko_name, stats = by_id[node_id]
+        stat_list = ", ".join(lua_string(s) for s in stats)
+        # en: 군단 주얼로 바뀐 노드는 번호가 같아도 이름이 달라서, 영어 이름이 같을 때만 씁니다.
+        lines.append(f"\t[{node_id}] = {{ en = {lua_string(en_name)}, name = {lua_string(ko_name)}, stats = {{ {stat_list} }} }},")
     lines.append("}")
     (src / "Data" / "KoreanPassives.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

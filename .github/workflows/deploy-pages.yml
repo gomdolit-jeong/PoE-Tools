@@ -41,6 +41,7 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%H)" = "00" ]; then
             python3 tools/crawl_timeless_korean.py || echo "poedb 한글 수집 실패: 저장소 파일을 씁니다"
             python3 tools/crawl_korean_stats.py || echo "RePoE 번역 수집 실패: 저장소 파일을 씁니다"
+            python3 tools/crawl_korean_tree.py || echo "poedb 패시브 트리 한글 수집 실패: 저장소 파일을 씁니다"
           else
             echo "매시간 배포: 한글 데이터는 저장소 파일을 씁니다"
           fi
