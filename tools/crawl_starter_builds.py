@@ -5,6 +5,11 @@
 - poe.ninja: 현재 리그에서 실제로 많이 하는 전직 + 스킬 순위
 - poedb (https://poedb.tw/kr/): 순위에 나온 스킬·전직의 한국어 이름
 
+PoE 2 목록은 "poe2" 키에 따로 넣습니다.
+- Mobalytics PoE 2 스타터 빌드 (https://mobalytics.gg/poe-2/starter-builds, API 루트 필드 poe2)
+- poe.ninja PoE 2: 전직 순위만 공개 JSON으로 줍니다 (전직+스킬 순위는 protobuf라 쓰지 않음)
+- poe2db (https://poe2db.tw/kr/): 전직·직업 한국어 이름
+
 공식 사이트의 /api/ 경로는 robots.txt에서 자동 수집을 금지하므로 쓰지 않습니다.
 
 Maxroll은 robots.txt에서 자동 수집을 금지하므로 쓰지 않습니다.
@@ -47,10 +52,30 @@ MOBALYTICS_QUERY = """query PoeStFilterDocumentContentQuery($input: PoeStructDoc
 
 NINJA_INDEX = "https://poe.ninja/poe1/api/data/build-index-state"
 
+# PoE 2: 같은 GraphQL 문서 구조에서 루트 필드와 입력 타입 이름만 다릅니다.
+MOBALYTICS2_API = "https://mobalytics.gg/api/poe-2/v1/graphql/query"
+MOBALYTICS2_PAGE = "https://mobalytics.gg/poe-2/starter-builds"
+MOBALYTICS2_QUERY = (MOBALYTICS_QUERY
+                     .replace("PoeStFilterDocumentContentQuery", "Poe2StFilterDocumentContentQuery")
+                     .replace("PoeStructDocumentInputBySlug", "Poe2StructDocumentInputBySlug")
+                     .replace("game: poe {", "game: poe2 {"))
+NINJA2_INDEX = "https://poe.ninja/poe2/api/data/build-index-state"
+POE2DB_KR = "https://poe2db.tw/kr/"
+# 빌드 목록에 아직 안 나온 전직도 직업 색을 칠하도록 넣어 둔 기본값 (나머지는 Mobalytics 태그에서 모읍니다)
+KNOWN_ASCENDANCY_CLASS = {
+    "Titan": "Warrior", "Warbringer": "Warrior", "Smith of Kitava": "Warrior",
+    "Invoker": "Monk", "Acolyte of Chayula": "Monk",
+    "Deadeye": "Ranger", "Pathfinder": "Ranger",
+}
+
 # 공식 패치 노트 게시판 (robots.txt에서 허용된 경로). 가장 최근 "Content Update 3.xx.0" 글 제목에서 리그 이름을 읽습니다.
 PATCH_NOTES_FORUM = "https://www.pathofexile.com/forum/view-forum/patch-notes"
 POEDB_KR = "https://poedb.tw/kr/"
 OG_TITLE = re.compile(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"')
+
+# 카카오게임즈 한국 공식 패치 노트 게시판 (robots.txt의 User-agent * 허용). 같은 버전 글 제목에서 한글 리그 이름을 읽습니다.
+PATCH_NOTES_FORUM_KR = "https://poe.kakaogames.com/forum/view-forum/patch-notes"
+SEASON_TITLE_KR = re.compile(r"(\d+\.\d+)\.0\s*(?:—|--|-)\s*패스 오브 엑자일:\s*([^<\n]+?)\s*<")
 
 SEASON_TITLE = re.compile(r"Content Update (\d+\.\d+)\.0\s*(?:—|--|-)\s*Path of Exile:\s*([^<\n]+?)\s*<")
 
@@ -86,15 +111,27 @@ def get_text(url: str) -> str:
         return res.read().decode("utf-8", errors="replace")
 
 
-def crawl_season() -> dict:
+def crawl_season(previous: dict | None = None) -> dict:
     page = get_text(PATCH_NOTES_FORUM)
     m = SEASON_TITLE.search(page)
     if not m:
         raise RuntimeError("패치 노트 게시판에서 리그 이름을 찾지 못했습니다")
-    return {"version": m.group(1), "name": html.unescape(m.group(2)).strip(), "source": PATCH_NOTES_FORUM}
+    season = {"version": m.group(1), "name": html.unescape(m.group(2)).strip(), "source": PATCH_NOTES_FORUM}
+
+    # 한글 이름: 한국 게시판에 같은 버전 글이 아직 없거나 읽지 못하면, 같은 버전이었던 기존 한글 이름을 둡니다.
+    try:
+        kr = {v: html.unescape(n).strip() for v, n in SEASON_TITLE_KR.findall(get_text(PATCH_NOTES_FORUM_KR))}
+        if season["version"] in kr:
+            season["korean"] = kr[season["version"]]
+    except Exception as e:
+        print(f"  한글 리그 이름 못 읽음: {e}")
+    if "korean" not in season and previous and previous.get("version") == season["version"] and previous.get("korean"):
+        season["korean"] = previous["korean"]
+    return season
 
 
-def mobalytics_page(widget_id: str | None, cursor: str | None) -> list[dict]:
+def mobalytics_page(widget_id: str | None, cursor: str | None,
+                    api: str = MOBALYTICS_API, query: str = MOBALYTICS_QUERY) -> list[dict]:
     variables: dict = {"input": {"slug": "starter-builds"}}
     if widget_id is not None:
         variables["input"]["widgetsOverride"] = [{
@@ -103,7 +140,7 @@ def mobalytics_page(widget_id: str | None, cursor: str | None) -> list[dict]:
                 "name": None, "sortBy": None, "publishedTimeframe": None, "tags": None, "cursor": cursor,
             },
         }]
-    result = post_json(MOBALYTICS_API, {"query": MOBALYTICS_QUERY, "variables": variables})
+    result = post_json(api, {"query": query, "variables": variables})
     if result.get("errors"):
         raise RuntimeError(result["errors"][0].get("message"))
     content = result["data"]["game"]["documents"]["structDocumentBySlug"]["data"]["content"]
@@ -111,8 +148,9 @@ def mobalytics_page(widget_id: str | None, cursor: str | None) -> list[dict]:
     return [c for c in content if c and (c.get("data") or {}).get("discovery", {}).get("items")]
 
 
-def crawl_mobalytics(limit: int = 40) -> dict:
-    widgets = mobalytics_page(None, None)
+def crawl_mobalytics(limit: int = 40, api: str = MOBALYTICS_API, query: str = MOBALYTICS_QUERY,
+                     page: str = MOBALYTICS_PAGE, profile: str = "https://mobalytics.gg/poe/profile") -> dict:
+    widgets = mobalytics_page(None, None, api, query)
     if not widgets:
         raise RuntimeError("빌드 목록 위젯을 찾지 못했습니다")
     widget = widgets[0]
@@ -134,17 +172,17 @@ def crawl_mobalytics(limit: int = 40) -> dict:
                 "author": (doc.get("author") or {}).get("name"),
                 "favorites": (doc.get("favorites") or {}).get("favoritesCount", 0),
                 "updatedAt": doc.get("updatedAt"),
-                "url": f"https://mobalytics.gg/poe/profile/{username}/builds/{doc['slugifiedName']}" if username else MOBALYTICS_PAGE,
+                "url": f"{profile}/{username}/builds/{doc['slugifiedName']}" if username else page,
             })
         page_info = items["pageInfo"]
         if not page_info["hasMoreItems"] or len(builds) >= limit:
             break
-        widgets = [w for w in mobalytics_page(widget_id, page_info["cursor"]) if w["id"] == widget_id]
+        widgets = [w for w in mobalytics_page(widget_id, page_info["cursor"], api, query) if w["id"] == widget_id]
         if not widgets:
             break
         items = widgets[0]["data"]["discovery"]["items"]
 
-    return {"source": MOBALYTICS_PAGE, "builds": builds[:limit]}
+    return {"source": page, "builds": builds[:limit]}
 
 
 def is_season_league(league_name: str, season_name: str | None) -> bool:
@@ -186,7 +224,7 @@ def crawl_ninja(season_name: str | None = None) -> dict:
     }
 
 
-def crawl_korean_names(data: dict, known: dict) -> dict:
+def crawl_korean_names(data: dict, known: dict, base: str = POEDB_KR) -> dict:
     """순위에 나온 스킬·전직의 한국어 이름을 poedb에서 찾습니다. 이미 아는 이름은 다시 받지 않습니다."""
     names = dict(known)
     wanted = set()
@@ -195,9 +233,12 @@ def crawl_korean_names(data: dict, known: dict) -> dict:
     for b in (data.get("mobalytics") or {}).get("builds", []):
         if b.get("ascendancy"):
             wanted.add(b["ascendancy"])
+        # PoE 2는 직업 이름도 한글로 보여 줍니다 (PoE 1 직업은 뽑기 목록에 있음).
+        if base == POE2DB_KR and b.get("class"):
+            wanted.add(b["class"])
     for name in sorted(wanted - names.keys()):
         try:
-            page = get_text(POEDB_KR + urllib.parse.quote(name.replace(" ", "_")))
+            page = get_text(base + urllib.parse.quote(name.replace(" ", "_")))
             m = OG_TITLE.search(page)
             korean = html.unescape(m.group(1)).strip() if m else ""
             # 한글이 없으면 (번역 없음·없는 페이지) 저장하지 않습니다.
@@ -209,6 +250,89 @@ def crawl_korean_names(data: dict, known: dict) -> dict:
     return names
 
 
+def patch_initials(builds: list[dict]) -> tuple[str, str] | None:
+    """가장 새 패치 태그(예: "0.5.5 FR")의 버전과 리그 머리글자"""
+    best = None
+    for b in builds:
+        m = re.match(r"(\d+(?:\.\d+)+)\s+(\w+)", b.get("patch") or "")
+        if m:
+            key = tuple(int(x) for x in m.group(1).split("."))
+            if best is None or key > best[0]:
+                best = (key, m.group(1), m.group(2))
+    return (best[1], best[2]) if best else None
+
+
+def initials(name: str) -> str:
+    return "".join(w[0] for w in re.split(r"\W+", name) if w).lower()
+
+
+def crawl_ninja2(patch: tuple[str, str] | None) -> dict:
+    leagues = get_json(NINJA2_INDEX)["leagueBuilds"]
+    # 진행 중인(status 0) 일반 챌린지 리그(소프트코어, SSF 아님)만 봅니다.
+    challenge = [l for l in leagues
+                 if l.get("category") == 0 and l.get("status") == 0 and not l.get("hardcore")
+                 and l.get("statistics") and not l["leagueName"].upper().startswith("SSF")]
+    if not challenge:
+        raise RuntimeError("통계가 있는 리그를 찾지 못했습니다")
+    # PoE 2는 정규 리그와 이벤트 리그가 함께 열려 있어서, 가장 새 패치 태그의 머리글자(FR = Forbidden Rites)로 고릅니다.
+    # 못 찾으면 poe.ninja 목록의 첫 리그(가장 최근 리그)를 씁니다.
+    matched = [l for l in challenge if patch and initials(l["leagueName"]) == patch[1].lower()]
+    league = (matched or challenge)[0]
+    return {
+        "source": f"https://poe.ninja/poe2/builds/{league['leagueUrl']}",
+        "league": league["leagueName"],
+        "leagueUrl": league["leagueUrl"],
+        "characters": league.get("total", 0),
+        "version": patch[0] if matched else None,
+        "top": [
+            {
+                "ascendancy": s["class"],
+                "skill": None,
+                "percentage": round(s["percentage"], 2),
+                "trend": s.get("trend", 0),
+            }
+            for s in league.get("statistics", [])
+        ],
+    }
+
+
+def crawl_poe2(previous: dict) -> dict:
+    """PoE 2 목록. 한쪽이 실패하면 기존 값을 둡니다."""
+    data = dict(previous)
+    ok = 0
+    try:
+        data["mobalytics"] = crawl_mobalytics(api=MOBALYTICS2_API, query=MOBALYTICS2_QUERY, page=MOBALYTICS2_PAGE,
+                                              profile="https://mobalytics.gg/poe-2/profile")
+        ok += 1
+        print("poe2 mobalytics: OK")
+    except Exception as e:
+        print(f"poe2 mobalytics: 실패 - {e} (기존 데이터 유지)")
+    try:
+        ninja = crawl_ninja2(patch_initials((data.get("mobalytics") or {}).get("builds", [])))
+        version = ninja.pop("version")
+        data["ninja"] = ninja
+        data["season"] = {"version": version or "", "name": ninja["league"], "source": ninja["source"]}
+        ok += 1
+        print("poe2 ninja: OK")
+    except Exception as e:
+        print(f"poe2 ninja: 실패 - {e} (기존 데이터 유지)")
+    if ok == 0:
+        raise RuntimeError("PoE 2 출처가 모두 실패했습니다")
+
+    # 전직 → 직업 (poe.ninja 순위 색을 직업별로 칠하려고). 빌드 목록에 나온 짝을 계속 모아 둡니다.
+    pairs = {**KNOWN_ASCENDANCY_CLASS, **(previous.get("ascendancyClass") or {})}
+    for b in (data.get("mobalytics") or {}).get("builds", []):
+        if b.get("ascendancy") and b.get("class"):
+            pairs[b["ascendancy"]] = b["class"]
+    data["ascendancyClass"] = pairs
+    try:
+        data["koreanNames"] = crawl_korean_names(data, previous.get("koreanNames") or {}, POE2DB_KR)
+        print(f"poe2 koreanNames: {len(data['koreanNames'])}개")
+    except Exception as e:
+        print(f"poe2 koreanNames: 실패 - {e}")
+    return data
+
+
 def main() -> int:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUT
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
@@ -216,7 +340,7 @@ def main() -> int:
     ok = 0
 
     crawlers = (
-        ("season", crawl_season),
+        ("season", lambda: crawl_season(previous.get("season"))),
         ("mobalytics", crawl_mobalytics),
         ("ninja", lambda: crawl_ninja((data.get("season") or {}).get("name"))),
     )
@@ -233,6 +357,12 @@ def main() -> int:
         print(f"koreanNames: {len(data['koreanNames'])}개")
     except Exception as e:
         print(f"koreanNames: 실패 - {e}")
+
+    try:
+        data["poe2"] = crawl_poe2(previous.get("poe2") or {})
+        ok += 1
+    except Exception as e:
+        print(f"poe2: 실패 - {e} (기존 데이터 유지)")
 
     if ok == 0:
         print("모든 출처가 실패해서 파일을 바꾸지 않습니다.")

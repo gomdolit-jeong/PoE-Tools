@@ -116,7 +116,11 @@
                     <div class="tj-detail-col">
                         <span class="tj-detail-head">원래 패시브</span>
                         <b>@sel.Display</b>
-                        @foreach (var line in sel.S ?? [])
+                        @if (sel.Kn is not null)
+                        {
+                            <small class="tj-en">@sel.N</small>
+                        }
+                        @foreach (var line in sel.Stats ?? [])
                         {
                             <small>@line</small>
                         }
@@ -179,7 +183,7 @@
                                 <span class="tj-from">@k.Display</span>
                                 <span class="tj-arrow">→ <b>@conqueror.KeystoneKorean</b></span>
                                 <small>@key.N</small>
-                                @foreach (var line in key.S)
+                                @foreach (var line in key.Stats)
                                 {
                                     <small>@line</small>
                                 }
@@ -200,7 +204,7 @@
                     <ul>
                         @foreach (var n in notables)
                         {
-                            <li><b>@n.Display</b> <span class="tj-count">@string.Join(" / ", n.S ?? [])</span></li>
+                            <li><b>@n.Display</b> <span class="tj-count">@string.Join(" / ", n.Stats ?? [])</span></li>
                         }
                     </ul>
                 </details>
@@ -221,8 +225,12 @@
             @foreach (var n in Faction.Notables)
             {
                 <div class="tj-change tj2-pool">
-                    <b>@n.N</b>
-                    @foreach (var line in n.S)
+                    <b>@n.Name</b>
+                    @if (n.K is not null)
+                    {
+                        <small class="tj-en">@n.N</small>
+                    }
+                    @foreach (var line in n.Stats)
                     {
                         <small>@line</small>
                     }
@@ -316,11 +324,11 @@
     IEnumerable<string> AfterLines(Tree2Node n)
     {
         if (!inRadius.Contains(n.I)) return ["반경 밖이라 그대로예요"];
-        if (n.IsKeystone && Keystone(conqueror) is { } key) return [$"→ {conqueror.KeystoneKorean} ({key.N})", .. key.S];
+        if (n.IsKeystone && Keystone(conqueror) is { } key) return [$"→ {conqueror.KeystoneKorean} ({key.N})", .. key.Stats];
         if (n.IsNotable) return [$"시드에 따라 후보 {Faction.Notables.Length}개 중 하나로 바뀌어요"];
         if (!jewel.ChangesSmall) return ["그대로예요 (영웅적인 비극은 작은 패시브를 바꾸지 않음)"];
-        if (n.IsAttribute && Faction.Attribute is { } attr) return [.. n.S ?? ["+5 to any Attribute"], .. attr.S.Select(s => "+ " + s)];
-        return Faction.Small is { } small ? [$"→ {small.N}", .. small.S] : ["공물로 바뀌어요"];
+        if (n.IsAttribute && Faction.Attribute is { } attr) return [.. n.Stats ?? ["아무 능력치 +5"], .. attr.Stats.Select(s => "+ " + s)];
+        return Faction.Small is { } small ? [$"→ {small.Name}", .. small.Stats] : ["공물로 바뀌어요"];
     }
 
     /// <summary>연결선 SVG path. 같은 그룹·같은 궤도면 PoB처럼 궤도를 따라 호로 그립니다.</summary>

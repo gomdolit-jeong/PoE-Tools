@@ -13,6 +13,13 @@
       "runtimeArgs": ["run", "--project", "PoETools.Web", "--no-launch-profile", "--urls", "http://127.0.0.1:5090"],
       "port": 5090,
       "autoPort": false
+    },
+    {
+      "name": "web-3",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "PoETools.Web", "--no-launch-profile", "--urls", "http://127.0.0.1:5091"],
+      "port": 5091,
+      "autoPort": false
     }
   ]
 }

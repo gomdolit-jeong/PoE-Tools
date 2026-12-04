@@ -743,3 +743,20 @@ a.back { display: inline-block; text-decoration: none; }
 /* 시드에 따라 바뀌는 노드 (결과는 모름): 세력 색 점선 테두리 */
 .tj-znode.maybe circle { stroke: var(--faction); stroke-dasharray: 16 10; fill: color-mix(in srgb, var(--faction) 22%, #1a1410); }
 .tj-znode.maybe.small circle { stroke-width: 12; }
+
+/* ===== 추천 스타터 빌드: PoE 1 / PoE 2 전환 ===== */
+.starters-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.starters-head h2 { margin-bottom: 0; }
+.game-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.game-switch button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: .85rem;
+    padding: 5px 14px;
+    cursor: pointer;
+}
+.game-switch button:hover { color: var(--text); }
+.game-switch button.active { background: #3b3127; color: var(--gold); font-weight: 700; }
+.starters-head + * { margin-top: 14px; }

@@ -43,3 +43,8 @@
 ### [2026-12-04] PoE 2 PoB 한글 데이터 출처 (PathOfBuilding-PoE2 v0.23.1)
 - **핵심 결론 및 설계 방향:** RePoE의 PoE 2 판(repoe-fork.github.io/poe2)은 영어만 있고, 카카오 거래소 API는 이 환경에서 접속 불가. 옵션 문장·아이템·젬 이름은 Exiled Exchange 2(MIT)의 `renderer/public/data/{en,ko}/stats.ndjson·items.ndjson`, 패시브 트리는 poe2db `data/passive-skill-tree/0.5/data_kr.json`을 씀 (`tools/crawl_poe2_korean.py` → `tools/poe2/`).
 - **적용 근거/주의사항:** EE2 stats는 같은 `ref`의 영어·한국어 matchers가 같은 순서로 짝지어 있고 숫자는 `#`, 부호(+)는 빠짐 → KoreanMods.lua 자리 목록 세 번째 값 2(PoB 줄 부호 그대로)를 추가. 한국어 `#` 순서는 영어와 같다고 가정. PoE 2 PoB는 트리 파일 모양(`[id]={`, `name="…"`)과 툴팁 코드 일부가 달라서 `korean_tooltips.py`의 POE2_ANCHORS·POE2_REPLACEMENTS로 대체 자리를 둠. poe2db 트리 버전은 PoB KEEP_TREES 최신과 맞출 것.
+
+### [2026-12-04] PoE 2 스타터 빌드 출처 (Mobalytics PoE 2 GraphQL, poe.ninja poe2)
+- **핵심 결론 및 설계 방향:** Mobalytics `https://mobalytics.gg/api/poe-2/v1/graphql/query`에 PoE 1과 같은 문서 쿼리를 쓰되 루트 필드 `poe2`, 입력 타입 `Poe2StructDocumentInputBySlug`, slug `starter-builds`로 받는다 (직접 호출로 확인). 빌드 주소는 `https://mobalytics.gg/poe-2/profile/{user}/builds/{slug}` (브라우저로 확인).
+- **적용 근거/주의사항:** poe.ninja `poe2/api/data/build-index-state`는 전직 순위만 주고 전직+스킬은 protobuf(`/poe2/api/builds/{version}/search`)라 쓰지 않는다. PoE 2는 정규·이벤트 리그가 동시에 status 0이라 패치 태그 머리글자로 고른다. 2026-12-11 1.0 출시(새 리그) 뒤 태그 형식이 바뀌면 첫 리그로 폴백된다(agy 조사, 미검증). Mobalytics 페이지 자체는 봇에 403이고 API는 열려 있다.
+

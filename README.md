@@ -18,6 +18,11 @@
   - 검증된 스타터 빌드: [Mobalytics](https://mobalytics.gg/poe/starter-builds) 검증 빌드를 직업별로 모음
   - 많이 하는 빌드 TOP 10: [poe.ninja](https://poe.ninja/poe1/builds) 현재 리그 전직 + 스킬 순위
   - 배포할 때와 1시간마다 `tools/crawl_starter_builds.py`가 새로 받아옵니다. 실패하면 저장소에 있는 마지막 목록을 씁니다.
+  - 리그 이름은 공식 패치 노트에서 읽고, 한글 이름(예: 움브라의 마녀단)은 [카카오게임즈 한국 패치 노트](https://poe.kakaogames.com/forum/view-forum/patch-notes)의 같은 버전 글에서 읽습니다.
+  - 목록 위의 **PoE 1 / PoE 2** 버튼으로 게임을 바꿉니다. PoE 2는 같은 파일의 `poe2` 키에 있습니다.
+    - 검증된 스타터 빌드: [Mobalytics PoE 2](https://mobalytics.gg/poe-2/starter-builds) (한글 전직·직업 이름은 [poe2db](https://poe2db.tw/kr/))
+    - 많이 하는 전직 TOP 10: [poe.ninja PoE 2](https://poe.ninja/poe2/builds). 전직+스킬 순위는 공개 JSON이 없어서 전직 순위만 보여 줍니다.
+    - 정규 리그와 이벤트 리그가 함께 열려 있을 때는 Mobalytics 최신 패치 태그의 머리글자(예: `0.5.5 FR` → Forbidden Rites)로 리그를 고릅니다.
 
 - 뽑기 결과에서 **Path of Building**을 바로 열 수 있습니다.
   - 뽑힌 직업·전직·주요 스킬(프레시아면 이동기까지)이 들어간 PoB 코드를 만듭니다. 패시브 트리와 장비는 비어 있습니다.

@@ -46,19 +46,26 @@ public static class TimelessJewels2
 /// <summary>
 /// PoE 2 트리 노드 (timeless2-tree.json). K: S 소켓, K 핵심, N 주요, n 작은 노드.
 /// G·O: 그룹 번호와 궤도 반지름, N·S: 영어 이름·설명(핵심·주요만), A: 능력치 노드(+5 아무 능력치)
+/// Kn·Ks: 한글 이름·설명 (tools/poe2/korean_tree.json, 없으면 영어)
 /// </summary>
-public sealed record Tree2Node(int I, double X, double Y, string K, int G, double O, string? N, string[]? S, int? A)
+public sealed record Tree2Node(int I, double X, double Y, string K, int G, double O, string? N, string[]? S, int? A,
+    string? Kn = null, string[]? Ks = null)
 {
     public bool IsSocket => K == "S";
     public bool IsKeystone => K == "K";
     public bool IsNotable => K == "N";
     public bool IsSmall => K == "n";
     public bool IsAttribute => A == 1;
-    public string Display => N ?? (IsAttribute ? "능력치" : "작은 패시브");
+    public string Display => Kn ?? N ?? (IsAttribute ? "능력치" : "작은 패시브");
+    public string[]? Stats => Ks ?? S;
 }
 
-/// <summary>군단 주얼이 바꿔 넣는 패시브 (영어 이름과 설명)</summary>
-public sealed record LegionPassive2(string N, string[] S);
+/// <summary>군단 주얼이 바꿔 넣는 패시브. N·S: 영어 이름·설명, K·Ks: 한글 이름·설명 (tools/poe2/korean_legion.json)</summary>
+public sealed record LegionPassive2(string N, string[] S, string? K = null, string[]? Ks = null)
+{
+    public string Name => K ?? N;
+    public string[] Stats => Ks ?? S;
+}
 
 public sealed record LegionFaction2(Dictionary<string, LegionPassive2> Keystones, LegionPassive2[] Notables,
     LegionPassive2? Small, LegionPassive2? Attribute);

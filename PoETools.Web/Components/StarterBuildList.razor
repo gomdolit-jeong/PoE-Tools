@@ -2,17 +2,27 @@
 @inject StarterBuildStore Store
 
 <section class="panel starters">
-    <h2>
-        이번 리그 추천 스타터 빌드
-        @if (data?.Season is { } season)
-        {
-            <span class="season">@season</span>
-        }
-    </h2>
+    <div class="starters-head">
+        <h2>
+            이번 리그 추천 스타터 빌드
+            @if (view?.Season is { } season)
+            {
+                <span class="season" title="@season.Name">@season</span>
+            }
+        </h2>
+        <div class="game-switch" role="group" aria-label="게임 고르기">
+            <button class="@(game == 1 ? "active" : "")" aria-pressed="@(game == 1)" @onclick="() => game = 1">PoE 1</button>
+            <button class="@(game == 2 ? "active" : "")" aria-pressed="@(game == 2)" @onclick="() => game = 2">PoE 2</button>
+        </div>
+    </div>
 
     @if (data is null)
     {
         <p class="muted">@(failed ? "목록을 불러오지 못했어요." : "불러오는 중...")</p>
+    }
+    else if (view is null)
+    {
+        <p class="muted">PoE 2 목록은 다음 갱신 때 생겨요.</p>
     }
     else
     {
@@ -21,13 +31,13 @@
                 검증된 스타터 빌드
             </button>
             <button role="tab" class="tab @(tab == 1 ? "active" : "")" aria-selected="@(tab == 1)" @onclick="() => tab = 1">
-                많이 하는 빌드 TOP 10
+                @(game == 2 ? "많이 하는 전직 TOP 10" : "많이 하는 빌드 TOP 10")
             </button>
         </div>
 
         @if (tab == 0)
         {
-            var builds = data.Mobalytics?.Builds ?? [];
+            var builds = view.Mobalytics?.Builds ?? [];
             <p class="muted">이번 리그(@SeasonText)에 맞춰 Mobalytics에서 전문가 검증을 받은 스타터 빌드예요. 직업별로 모았어요.</p>
 
             @if (builds.Length == 0)
@@ -59,11 +69,11 @@
                 </ul>
             }
 
-            <p class="source">출처: <a href="@(data.Mobalytics?.Source ?? "https://mobalytics.gg/poe/starter-builds")" target="_blank" rel="noopener">Mobalytics</a></p>
+            <p class="source">출처: <a href="@(view.Mobalytics?.Source ?? MobalyticsHome)" target="_blank" rel="noopener">Mobalytics</a></p>
         }
         else
         {
-            var ninja = data.Ninja;
+            var ninja = view.Ninja;
             @if (ninja is null || ninja.Top.Length == 0)
             {
                 <p class="muted">아직 통계가 없어요. 리그가 막 시작되면 조금 뒤에 생겨요.</p>
@@ -71,7 +81,13 @@
             else
             {
                 var max = ninja.Top.Max(t => t.Percentage);
-                @if (IsCurrentLeague(ninja))
+                @if (game == 2)
+                {
+                    <p class="muted">
+                        @ninja.League 리그 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 순위예요. (PoE 2는 poe.ninja가 전직 순위만 공개해요)
+                    </p>
+                }
+                else if (IsCurrentLeague(ninja))
                 {
                     <p class="muted">
                         이번 리그(@SeasonText) 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 + 스킬 순위예요.
@@ -86,14 +102,17 @@
                 <ol class="rank-list">
                     @foreach (var (t, i) in ninja.Top.Select((t, i) => (t, i)))
                     {
-                        var cls = PoeData.ClassOfAscendancy(t.Ascendancy);
                         <li>
                             <a class="rank" href="@NinjaLink(ninja, t)" target="_blank" rel="noopener"
-                               style="--class-color: @(cls?.Color ?? "#7f8c8d")">
+                               style="--class-color: @RankColor(t.Ascendancy)">
                                 <span class="rank-no">@(i + 1)</span>
                                 <span class="rank-body">
                                     <span class="rank-title">
-                                        @AscendancyLabel(t.Ascendancy) · @(data.Korean(t.Skill) ?? t.Skill)
+                                        @AscendancyLabel(t.Ascendancy)
+                                        @if (t.Skill is { } skill)
+                                        {
+                                            @(" · " + (view.Korean(skill) ?? skill))
+                                        }
                                         @if (t.Trend > 0) { <span class="trend up" title="오르는 중">▲</span> }
                                         else if (t.Trend < 0) { <span class="trend down" title="내리는 중">▼</span> }
                                     </span>
@@ -106,7 +125,7 @@
                 </ol>
             }
 
-            <p class="source">출처: <a href="@(ninja?.Source ?? "https://poe.ninja/poe1/builds")" target="_blank" rel="noopener">poe.ninja</a></p>
+            <p class="source">출처: <a href="@(ninja?.Source ?? $"https://poe.ninja/{GamePath}/builds")" target="_blank" rel="noopener">poe.ninja</a></p>
         }
 
         @if (UpdatedText is { } updated)
@@ -120,6 +139,26 @@
     StarterBuildData? data;
     bool failed;
     int tab;
+    int game = 1;
+
+    // 지금 보는 게임의 목록 (PoE 2는 starter-builds.json의 "poe2")
+    StarterBuildData? view => game == 2 ? data?.Poe2 : data;
+
+    string GamePath => game == 2 ? "poe2" : "poe1";
+    string MobalyticsHome => game == 2 ? "https://mobalytics.gg/poe-2/starter-builds" : "https://mobalytics.gg/poe/starter-builds";
+
+    /// <summary>PoE 2 직업 (순서·색은 PoE 1 비슷한 계열로). 한글 이름은 poe2db에서 받은 것을 씁니다.</summary>
+    static readonly (string Name, string Color)[] Poe2Classes =
+    [
+        ("Warrior", "#c0392b"),
+        ("Mercenary", "#d35400"),
+        ("Ranger", "#27ae60"),
+        ("Huntress", "#16a085"),
+        ("Monk", "#b8a03a"),
+        ("Sorceress", "#2980b9"),
+        ("Witch", "#8e44ad"),
+        ("Druid", "#6d8b3a"),
+    ];
 
     sealed record ClassGroup(string Title, string Color, MobalyticsBuild[] Builds);
 
@@ -129,8 +168,22 @@
         failed = data is null;
     }
 
-    static IEnumerable<ClassGroup> GroupByClass(MobalyticsBuild[] builds)
+    IEnumerable<ClassGroup> GroupByClass(MobalyticsBuild[] builds)
     {
+        if (game == 2)
+        {
+            foreach (var (name, color) in Poe2Classes)
+            {
+                var list = builds.Where(b => string.Equals(b.Class, name, StringComparison.OrdinalIgnoreCase))
+                                 .OrderByDescending(b => b.Favorites)
+                                 .ToArray();
+                if (list.Length > 0) yield return new ClassGroup(view?.Received(name) ?? name, color, list);
+            }
+            var rest = builds.Where(b => Poe2Classes.All(c => !string.Equals(b.Class, c.Name, StringComparison.OrdinalIgnoreCase))).ToArray();
+            if (rest.Length > 0) yield return new ClassGroup("기타", "#7f8c8d", rest);
+            yield break;
+        }
+
         // 직업 순서는 뽑기 목록과 같게, 직업 안에서는 좋아요 많은 순
         foreach (var c in PoeData.Classes)
         {
@@ -146,7 +199,7 @@
         if (etc.Length > 0) yield return new ClassGroup("기타", "#7f8c8d", etc);
     }
 
-    string SeasonText => data?.Season?.ToString() ?? "현재 시즌";
+    string SeasonText => view?.Season?.ToString() ?? "현재 시즌";
 
     /// <summary>poe.ninja 리그 이름(예: Allflame)이 이번 리그 이름(예: Curse of the Allflame)에 들어 있으면 이번 리그로 봅니다.</summary>
     bool IsCurrentLeague(NinjaList ninja) =>
@@ -155,10 +208,19 @@
                .Any(word => word.Length > 2 && season.Name.Contains(word, StringComparison.OrdinalIgnoreCase));
 
     string AscendancyLabel(string? ascendancy) =>
-        ascendancy is null ? "전직 미정" : data?.Korean(ascendancy) ?? ascendancy;
+        ascendancy is null ? "전직 미정"
+        : (game == 2 ? view?.Received(ascendancy) : data?.Korean(ascendancy)) ?? ascendancy;
 
-    static string NinjaLink(NinjaList ninja, NinjaEntry t) =>
-        $"https://poe.ninja/poe1/builds/{ninja.LeagueUrl}?class={Uri.EscapeDataString(t.Ascendancy)}&skills={Uri.EscapeDataString(t.Skill)}";
+    string RankColor(string ascendancy)
+    {
+        if (game != 2) return PoeData.ClassOfAscendancy(ascendancy)?.Color ?? "#7f8c8d";
+        var cls = view?.AscendancyClass?.GetValueOrDefault(ascendancy);
+        return Poe2Classes.FirstOrDefault(c => c.Name == cls).Color ?? "#7f8c8d";
+    }
+
+    string NinjaLink(NinjaList ninja, NinjaEntry t) =>
+        $"https://poe.ninja/{GamePath}/builds/{ninja.LeagueUrl}?class={Uri.EscapeDataString(t.Ascendancy)}"
+        + (t.Skill is null ? "" : $"&skills={Uri.EscapeDataString(t.Skill)}");
 
     static string Width(double value, double max) =>
         (max <= 0 ? 0 : value / max * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
