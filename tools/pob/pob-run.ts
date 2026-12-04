@@ -111,6 +111,7 @@ function startLoadingView(): () => void {
   };
 }
 
+// (터치 기기용, PC는 아래 addDirectKoreanInput을 씁니다)
 // PoB 화면은 캔버스라 브라우저 한글 입력기가 켜지지 않습니다. 한글 검색이 되는 아이템 목록 검색칸을 누르거나 오른쪽 아래
 // "한글 입력" 버튼을 누르면 작은 창이 뜨고, 거기서 한글을 치고 Enter를 누르면 글자를 하나씩 키 입력으로 보내서
 // PoB에서 고른 입력칸에 들어갑니다. (붙여넣기 이벤트로는 PoB 입력칸까지 전달되지 않아서 키 입력을 씁니다.)
@@ -203,6 +204,119 @@ function addKoreanInput(): void {
   document.body.append(open, dialog);
 }
 
+// 마우스가 있는 기기(PC)에서는 PoB 입력칸에 한글을 바로 칩니다.
+// PoB 화면(#window의 tabindex 칸)은 모든 키 입력을 막고 PoB로 보내서 브라우저 한글 입력기가 조합을 못 합니다.
+// 그래서 PoB 화면에 포커스가 오면 그 안에 1픽셀짜리 숨긴 입력칸을 두고 포커스를 옮겨 입력기를 켭니다.
+// - 조합 중인 키(Process, 한/영 등)는 PoB로 가지 않게 막습니다.
+// - 조합 중인 글자가 바뀔 때마다 앞서 보낸 글자와 비교해, 다른 만큼 Backspace로 지우고 새 글자를 키 입력으로 보냅니다.
+//   (Backspace는 EditControl.lua에서 한글 한 글자를 통째로 지우게 고쳐 둠: korean_tooltips.py의 EDIT_PATCHES)
+// - 영어 등 조합 없는 키는 지금처럼 숨긴 입력칸에서 PoB 화면으로 그대로 전달됩니다.
+function addDirectKoreanInput(container: HTMLElement): void {
+  const ours = new WeakSet<Event>();
+  const wrapper = document.createElement("span");
+  wrapper.contentEditable = "false";
+  wrapper.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";
+  const sink = document.createElement("textarea");
+  sink.tabIndex = -1;
+  sink.spellcheck = false;
+  sink.autocomplete = "off";
+  sink.setAttribute("autocorrect", "off");
+  sink.setAttribute("autocapitalize", "off");
+  sink.setAttribute("aria-hidden", "true");
+  sink.style.cssText = "width:1px;height:1px;padding:0;margin:0;border:0;resize:none;outline:none;";
+  wrapper.appendChild(sink);
+
+  const MODE_KEYS = new Set(["HangulMode", "HanjaMode", "KanaMode", "Alphanumeric", "Convert", "NonConvert"]);
+  const INPUT_KEYS: Record<string, string> = {
+    insertParagraph: "Enter",
+    insertLineBreak: "Enter",
+    deleteContentBackward: "Backspace",
+    deleteContentForward: "Delete",
+  };
+  const composing = (e: KeyboardEvent) => e.isComposing || e.key === "Process" || e.keyCode === 229;
+
+  const press = (key: string) => {
+    for (const kind of ["keydown", "keyup"]) {
+      const event = new KeyboardEvent(kind, { key, bubbles: true, cancelable: true });
+      ours.add(event);
+      sink.dispatchEvent(event);
+    }
+  };
+  const type = (text: string) => {
+    for (const char of text) press(char);
+  };
+
+  // PoB 화면에 포커스가 오면 숨긴 입력칸으로 옮깁니다.
+  container.addEventListener("focus", () => {
+    if (wrapper.parentNode !== container) container.appendChild(wrapper);
+    sink.focus({ preventScroll: true });
+  });
+
+  // 입력기가 쓰는 키는 PoB 화면까지 가지 않게 막습니다 (PoB 화면이 키를 막으면 조합이 깨집니다).
+  // 조합 전에 눌려 있던 키는 PoB에 눌린 채로 남지 않게 떼어 줍니다.
+  const held = new Map<string, string>();
+  for (const kind of ["keydown", "keyup"] as const) {
+    document.addEventListener(kind, (e) => {
+      if (ours.has(e) || e.target !== sink) return;
+      if (composing(e) || MODE_KEYS.has(e.key)) {
+        e.stopImmediatePropagation();
+        if (kind === "keyup" && held.has(e.code)) {
+          const release = new KeyboardEvent("keyup", { key: held.get(e.code), code: e.code, bubbles: true, cancelable: true });
+          ours.add(release);
+          held.delete(e.code);
+          sink.dispatchEvent(release);
+        }
+      } else if (e.code) {
+        if (kind === "keydown") held.set(e.code, e.key);
+        else held.delete(e.code);
+      }
+    }, true);
+  }
+
+  // 조합 중인 글자를 PoB 입력칸에 바로 보여 줍니다.
+  let shown: string[] = [];
+  let active = false;
+  const show = (text: string) => {
+    const chars = [...text];
+    let same = 0;
+    while (same < shown.length && same < chars.length && shown[same] === chars[same]) same++;
+    for (let i = same; i < shown.length; i++) press("Backspace");
+    type(chars.slice(same).join(""));
+    shown = chars;
+  };
+  sink.addEventListener("compositionstart", () => {
+    active = true;
+    shown = [];
+  });
+  sink.addEventListener("compositionupdate", (e) => show(e.data ?? ""));
+  sink.addEventListener("compositionend", (e) => {
+    show(e.data ?? "");
+    shown = [];
+    active = false;
+    setTimeout(() => {
+      if (!active) sink.value = "";
+    });
+  });
+
+  // 조합 없이 입력칸에 바로 들어오려는 글자(입력기 직접 입력 등)도 키 입력으로 바꿔 보냅니다.
+  sink.addEventListener("beforeinput", (e) => {
+    if (e.isComposing || active) return;
+    if (e.inputType === "insertText" && e.data) {
+      e.preventDefault();
+      type(e.data);
+    } else if (INPUT_KEYS[e.inputType]) {
+      e.preventDefault();
+      press(INPUT_KEYS[e.inputType]);
+    }
+  });
+
+  // 붙일 때 이미 PoB 화면에 포커스가 있으면 바로 옮깁니다.
+  if (document.activeElement === container) {
+    container.appendChild(wrapper);
+    sink.focus({ preventScroll: true });
+  }
+}
+
 function buildCodeFromHash(): string | undefined {
   const hash = window.location.hash;
   const code = hash.startsWith("#build=") ? hash.slice("#build=".length) : undefined;
@@ -260,7 +374,10 @@ async function main(): Promise<void> {
   stopLoadingView();
   status.hidden = true;
   await driver.attachToDOM(document.querySelector("#window") as HTMLElement);
-  addKoreanInput();
+  // PC는 PoB 입력칸에 한글을 바로 치고, 터치 기기는 지금처럼 "한글 입력" 창을 씁니다.
+  const pobScreen = document.querySelector<HTMLElement>("#window [tabindex]");
+  if (pobScreen && matchMedia("(pointer: fine)").matches) addDirectKoreanInput(pobScreen);
+  else addKoreanInput();
 }
 
 void main().catch((error) => {

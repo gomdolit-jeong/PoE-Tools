@@ -48,3 +48,11 @@
 - **핵심 결론 및 설계 방향:** Mobalytics `https://mobalytics.gg/api/poe-2/v1/graphql/query`에 PoE 1과 같은 문서 쿼리를 쓰되 루트 필드 `poe2`, 입력 타입 `Poe2StructDocumentInputBySlug`, slug `starter-builds`로 받는다 (직접 호출로 확인). 빌드 주소는 `https://mobalytics.gg/poe-2/profile/{user}/builds/{slug}` (브라우저로 확인).
 - **적용 근거/주의사항:** poe.ninja `poe2/api/data/build-index-state`는 전직 순위만 주고 전직+스킬은 protobuf(`/poe2/api/builds/{version}/search`)라 쓰지 않는다. PoE 2는 정규·이벤트 리그가 동시에 status 0이라 패치 태그 머리글자로 고른다. 2026-12-11 1.0 출시(새 리그) 뒤 태그 형식이 바뀌면 첫 리그로 폴백된다(agy 조사, 미검증). Mobalytics 페이지 자체는 봇에 403이고 API는 열려 있다.
 
+
+### [2026-12-04] PoE 2 군단 주얼 패시브 한글 이름·설명 출처 (poe2db kr)
+- **핵심 결론 및 설계 방향:** 군단 패시브 한글은 poe2db(kr) `Heroic_Tragedy`·`Undying_Hate` 문서의 "무궁한 주얼 Passive" 탭(카드 안 `a.AlternatePassiveSkills` 이름 + `*Mod` 줄)에서 뽑아 `tools/poe2/korean_legion.json`(영어 이름 → 한글)에 둔다. 트리 노드는 기존 `tools/poe2/korean_tree.json`(노드 번호)을 쓴다.
+- **적용 근거/주의사항:** 주얼 문서 목록에 `Buried Animosity`(묻힌 적개심)가 빠져 있어 개별 문서에서 보충했다. 능력치 노드 공물(+3)은 따로 없어서 작은 공물(+5) 문장의 숫자만 바꾼다. 영어 이름은 영문·숫자만 남겨 비교(작은따옴표 차이 흡수).
+
+### [2026-12-04] PoB 입력칸 한글 바로 입력 (pob-web 7f25457, pob.co.kr 방식 참고)
+- **핵심 결론 및 설계 방향:** PC에서는 PoB 화면(`#window [tabindex]`, contenteditable) 안에 1px 숨긴 textarea를 두고 포커스를 옮겨 입력기를 켠다. 조합 중인 키(isComposing·Process·229·한/영)는 문서 캡처 단계에서 막아 PoB로 안 보내고, compositionupdate마다 앞서 보낸 글자와 비교해 Backspace + 새 글자를 가짜 keydown으로 보낸다 (`tools/pob/pob-run.ts`의 addDirectKoreanInput). 터치 기기는 기존 "한글 입력" 창을 쓴다.
+- **적용 근거/주의사항:** pob-web KeyboardHandler가 컨테이너에서 모든 keydown을 preventDefault해서 그대로 두면 조합이 깨진다. pob.co.kr은 지우기에 U+E000을 쓰지만(Lua 쪽 처리로 추정, 미확인) 여기서는 EditControl의 한글 한 글자 Backspace 패치를 쓴다. 마우스 클릭·휠 때 드라이버가 컨테이너에 focus()를 다시 걸면 focus 이벤트에서 숨긴 칸으로 되돌린다.
