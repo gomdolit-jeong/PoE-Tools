@@ -347,6 +347,14 @@ function gachaKoreanBreakdown(text)
 		-- "+15 base", "21% more" 같은 값
 		local num, kind = body:match("^([%+%-]?[%d%.]+%%?) (%a+)$")
 		if num and words["#" .. kind] then return color .. num .. " " .. words["#" .. kind] end
+		-- "3 Power Charges" 같은 개수 + 이름 → "권능 충전 3"
+		local count, counted = body:match("^(%d+) (.+)$")
+		local countedKorean = counted and lookup(counted)
+		if countedKorean then return color .. countedKorean .. " " .. count end
+		-- "Despair (3 stacks)" 같은 저주 중첩
+		local named, stacks = body:match("^(.+) %((%d+) stacks?%)$")
+		local namedKorean = named and lookup(named)
+		if namedKorean then return color .. namedKorean .. " (" .. stacks .. " " .. words["stack"] .. ")" end
 		-- "Condition: X", "Skill type: Not X" 같은 비고
 		local head, rest = body:match("^([%a ]+): (.+)$")
 		if head and words[head .. ":"] then
@@ -364,6 +372,18 @@ function gachaKoreanBreakdown(text)
 		parts[#parts + 1] = one(part)
 	end
 	return table.concat(parts, ", ")
+end
+
+-- 자세히 보기의 계산식 줄: 괄호 안 설명("(damage from crits)" 등)만 한글로 바꿉니다. 숫자와 식은 그대로 둡니다.
+function gachaKoreanBreakdownLine(line)
+	if type(line) ~= "string" or not line:find("(", 1, true) then return line end
+	gachaKoreanBreakdown("Value")
+	local words = gachaKoreanBreakdownWords
+	if not words then return line end
+	return (line:gsub("%(([^()]+)%)", function(note)
+		local korean = words[note]
+		return korean and ("(" .. korean .. ")") or nil
+	end))
 end
 
 """
@@ -392,7 +412,21 @@ BREAKDOWN_PATCHES = [
     # 출처 칸에 마우스를 올렸을 때 툴팁 제목
     ('tooltip:AddLine(16, "Total from "..sourceType..":")',
      'tooltip:AddLine(16, gachaKoreanBreakdown(sourceType).." 합계:")', 1),
+    # 계산식 줄 (폭 계산 두 곳, 그리기 한 곳)
+    ('DrawStringWidth(section.textSize, "VAR", line)',
+     'DrawStringWidth(section.textSize, "VAR", gachaKoreanBreakdownLine(line))', 2),
+    ('DrawString(x + 4, lineY, "LEFT", section.textSize, "VAR", formatNumSep(line))',
+     'DrawString(x + 4, lineY, "LEFT", section.textSize, "VAR", formatNumSep(gachaKoreanBreakdownLine(line)))', 1),
 ]
+
+# 계산 탭 칸 글자(오라·버프 목록, 전투 버프, 저주 등): 칸 값을 그릴 때 같은 번역 함수를 거칩니다. 숫자는 그대로 나옵니다.
+CALC_CELL_PATCHES = [
+    ("Classes/CalcSectionControl.lua",
+     '"^7"..formatCalcStr(colData.format, actor, colData)',
+     '"^7"..gachaKoreanBreakdown(formatCalcStr(colData.format, actor, colData))'),
+]
+# 계산 방식 목록(유효 DPS 등): label은 영어로 두고 koreanLabel을 붙입니다.
+CALC_MODES = ["Unbuffed", "Buffed", "In Combat", "Effective DPS"]
 
 
 def patch_breakdown(src: Path) -> None:
@@ -416,6 +450,23 @@ def patch_breakdown(src: Path) -> None:
     print(f"한글 화면 글자: 계산 탭 자세히 보기 {len(words)}개, 바꾼 곳 {done}/{len(BREAKDOWN_PATCHES)}")
     if missing:
         print(f"경고: CalcBreakdownControl.lua에서 찾지 못해 영어로 둔 곳: {missing}")
+    for rel, old, new in CALC_CELL_PATCHES:
+        path = src / rel
+        text = path.read_text(encoding="utf-8")
+        if text.count(old) == 1:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            print(f"한글 화면 글자: 계산 탭 칸 글자 ({rel})")
+        else:
+            print(f"경고: {rel}에서 칸 글자 자리를 찾지 못해 영어로 둡니다.")
+    path = src / "Classes" / "CalcsTab.lua"
+    text = path.read_text(encoding="utf-8")
+    modes = 0
+    for en in CALC_MODES:
+        pattern = re.compile(r'(label = ' + re.escape(lua_string(en)) + r')(\s*,\s*buffMode)')
+        text, n = pattern.subn(lambda m: f"{m.group(1)}, koreanLabel = {lua_string(words[en])}{m.group(2)}", text)
+        modes += n
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 계산 방식 목록 {modes}/{len(CALC_MODES)}")
 
 
 def cluster_names(korean_stats: Path) -> dict[str, str]:
