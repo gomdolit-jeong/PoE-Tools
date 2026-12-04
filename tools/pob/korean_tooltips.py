@@ -442,14 +442,16 @@ function gachaKoreanBreakdown(text)
 		if limit then return color .. "최대 " .. name(limit) end
 		return part
 	end
-	local whole = one(text)
-	if whole ~= text or not text:find(", ", 1, true) then return whole end
-	-- "Attack, Hit"나 "Buff, Condition: X"처럼 쉼표로 이은 글자는 하나씩 바꿉니다.
+	if not text:find(", ", 1, true) then return one(text) end
+	-- "Attack, Hit"나 "+25% of Life Cost, If X >= Y"처럼 쉼표로 이은 글자는 먼저 하나씩 바꿉니다.
+	-- 하나도 안 바뀌면("Armala, the Widow" 같은 이름) 통째로 찾습니다.
 	local parts = { }
 	for part in (text .. ", "):gmatch("(.-), ") do
 		parts[#parts + 1] = one(part)
 	end
-	return table.concat(parts, ", ")
+	local joined = table.concat(parts, ", ")
+	if joined ~= text then return joined end
+	return one(text)
 end
 
 -- 자세히 보기의 계산식 줄: 줄 앞 이름표("Min:", "^8Total:" 등)와 괄호 안 설명("(damage from crits)" 등)만
@@ -458,7 +460,7 @@ function gachaKoreanBreakdownLine(line)
 	if type(line) ~= "string" then return line end
 	-- "8351 to 8351" 같은 범위는 "8351 ~ 8351"로 씁니다.
 	line = line:gsub("(%d) to (%-?%d)", "%1 ~ %2")
-	if not line:find("[(:]") then return line end
+	if not line:find("%a") then return line end
 	gachaKoreanBreakdown("Value")
 	local words = gachaKoreanBreakdownWords
 	if not words then return line end
@@ -467,6 +469,17 @@ function gachaKoreanBreakdownLine(line)
 	if not prefix then prefix, label, rest = "", line:match("^(%a[%w '/%-]*):(.*)$") end
 	local korean = label and words["line:" .. label .. ":"]
 	if korean then line = prefix .. korean .. ":" .. rest end
+	-- 숫자 뒤 이름: "\t29 ^x..Minion Life", "818.5 incoming damage", "x 0.237 damage mult"
+	local lead, nameColor, tailName = line:match("^(%s*[x=/%+%-]? ?%-?[%d%.,]+%%?) (%^x%x%x%x%x%x%x)(.+)$")
+	if not lead then
+		nameColor = ""
+		lead, tailName = line:match("^(%s*[x=/%+%-]? ?%-?[%d%.,]+%%?) (%a[%a '%-]*)$")
+	end
+	if lead and tailName then
+		line = lead .. " " .. nameColor .. gachaKoreanBreakdown(tailName)
+	end
+	local over = line:match("^Crit is overcapped by (.*)$")
+	if over then line = "치명타 확률 초과분 " .. over end
 	if not line:find("(", 1, true) then return line end
 	return (line:gsub("%(([^()]+)%)", function(note)
 		local korean = words[note]
@@ -722,6 +735,75 @@ def patch_config_tooltips(src: Path) -> None:
     print(f"한글 화면 글자: 설정 탭 판테온·지도 옵션 툴팁 {done}/{len(CONFIG_PATCHES)}, 지도 옵션 목록 {labels}/{len(MAP_MOD_LABELS)}")
     if missing:
         print(f"경고: ConfigOptions.lua에서 찾지 못해 영어로 둔 곳: {missing}")
+    patch_config_tips(src)
+
+
+# 설정 탭 옵션 설명 툴팁(ConfigOptions.lua의 tooltip). 영어 설명 전체를 키로 한글 설명을 찾습니다.
+# 숫자가 바뀌는 설명("~" 키)은 숫자 자리를 #으로 둔 틀로 찾습니다. 색 코드(^7, ^xE05030)의 숫자는 그대로 둡니다.
+CONFIG_TIP_HELPER = r"""-- PoE Tools: 설정 탭 옵션 설명의 한글 (tools/pob/korean_tooltips.py). 번역이 없으면 영어 그대로 둡니다.
+function gachaKoreanConfigTip(text)
+	if type(text) ~= "string" then return text end
+	if gachaKoreanConfigTips == nil then
+		local ok, tips = pcall(LoadModule, "Data/KoreanConfigTips")
+		gachaKoreanConfigTips = ok and type(tips) == "table" and tips or false
+	end
+	local tips = gachaKoreanConfigTips
+	if not tips then return text end
+	if tips[text] then return tips[text] end
+	local numbers = { }
+	local template = (" " .. text):gsub("([^%^%w])(%d+%.?%d*)", function(before, number)
+		numbers[#numbers + 1] = number
+		return before .. "#"
+	end):sub(2)
+	local found = #numbers > 0 and tips["~" .. template]
+	if not found then return text end
+	local index = 0
+	return (found:gsub("#", function()
+		index = index + 1
+		return numbers[index] or "#"
+	end))
+end
+
+"""
+
+CONFIG_TAB_PATCHES = [
+    ("t_insert(tooltipFuncs, varData.tooltip)",
+     "t_insert(tooltipFuncs, type(varData.tooltip) == \"function\" and function(...) return gachaKoreanConfigTip(varData.tooltip(...)) end or gachaKoreanConfigTip(varData.tooltip))"),
+    ("return \"This option is specific to '\"..self.build.spec.nodes[ifOption].dn..\"'.\"",
+     "return \"'\"..gachaKoreanBreakdown(self.build.spec.nodes[ifOption].dn)..\"' 전용 옵션입니다.\""),
+    ('colorCodes.NEGATIVE.."This config option is conditional with missing source and is invalid."',
+     'colorCodes.NEGATIVE.."이 설정 옵션은 조건의 출처가 없어 적용되지 않습니다."'),
+]
+
+
+def config_tip_key(english: str) -> str:
+    # Lua의 gachaKoreanConfigTip과 같은 규칙: ^나 글자·숫자 뒤가 아닌 숫자를 #으로 바꿉니다.
+    return re.sub(r"(?<=[^\^A-Za-z0-9])(\d+\.?\d*)", "#", " " + english)[1:]
+
+
+def patch_config_tips(src: Path) -> None:
+    tips = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))["config_tips"]
+    path = src / "Classes" / "ConfigTab.lua"
+    if not path.exists():
+        return
+    lines = ["-- PoE Tools: 설정 탭 옵션 설명의 한글 (tools/pob/korean_screens.json의 config_tips)", "return {"]
+    for en, ko in sorted(tips.items()):
+        key = "~" + config_tip_key(en[1:]) if en.startswith("~") else en
+        lines.append(f"\t[{lua_string(key)}] = {lua_string(ko)},")
+    lines.append("}")
+    (src / "Data" / "KoreanConfigTips.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    text = path.read_text(encoding="utf-8")
+    done, missing = 0, []
+    for old, new in CONFIG_TAB_PATCHES:
+        if text.count(old) == 1:
+            text = text.replace(old, new)
+            done += 1
+        else:
+            missing.append(old[:40])
+    path.write_text(CONFIG_TIP_HELPER + text, encoding="utf-8")
+    print(f"한글 화면 글자: 설정 탭 옵션 설명 {len(tips)}개, 바꾼 곳 {done}/{len(CONFIG_TAB_PATCHES)}")
+    if missing:
+        print(f"경고: ConfigTab.lua에서 찾지 못해 영어로 둔 곳: {missing}")
 
 
 def patch_affix_dropdown(src: Path) -> None:
