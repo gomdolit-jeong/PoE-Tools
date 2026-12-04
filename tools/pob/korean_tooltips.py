@@ -634,6 +634,96 @@ def patch_cluster_tooltip(src: Path) -> None:
     print(f"한글 툴팁: 클러스터 주얼 패시브 ({done}/4곳)")
 
 
+# 설정 탭의 판테온·지도 옵션 툴팁: 옵션 줄은 게임 번역(KoreanMods)으로, 이름은 자세히 보기 표의 한글로 바꿉니다.
+CONFIG_HELPER = """-- PoE Tools: 설정 탭 툴팁의 옵션 줄 한글 (tools/pob/korean_tooltips.py). 번역이 없으면 영어 그대로 둡니다.
+local function gachaKoreanConfigLine(line)
+	if gachaKoreanModLine == nil then
+		local ok, translate = pcall(LoadModule, "Data/KoreanMods")
+		gachaKoreanModLine = ok and type(translate) == "function" and translate or false
+	end
+	return gachaKoreanModLine and gachaKoreanModLine(line) or line
+end
+
+"""
+
+# (원본 글자, 바꿀 글자, 원본에 있어야 하는 횟수)
+CONFIG_PATCHES = [
+    # 판테온: 영혼 이름과 옵션 줄
+    ("tooltip:AddLine(20, '^8'..name)", "tooltip:AddLine(20, '^8'..gachaKoreanBreakdown(name))", 1),
+    ("table.insert(lines, mod.line)", "table.insert(lines, gachaKoreanConfigLine(mod.line))", 1),
+    # 지도 옵션: 옵션 줄과 등급 이름
+    ("tooltip:AddLine(14, '^7'..line)", "tooltip:AddLine(14, '^7'..gachaKoreanConfigLine(line))", 1),
+    ("tooltip:AddLine(14, '   ^7'..line)", "tooltip:AddLine(14, '   ^7'..gachaKoreanConfigLine(line))", 2),
+    ("tooltip:AddLine(14, '   ^7'..s_format(line, modValue))", "tooltip:AddLine(14, '   ^7'..gachaKoreanConfigLine(s_format(line, modValue)))", 1),
+    ("tooltip:AddLine(14, '   ^7'..s_format(line, modValue[1], modValue[2]))",
+     "tooltip:AddLine(14, '   ^7'..gachaKoreanConfigLine(s_format(line, modValue[1], modValue[2])))", 1),
+    ('for i, tier in ipairs({"Low", "Med", "High"}) do', 'for i, tier in ipairs({"하급", "중급", "상급"}) do', 2),
+]
+
+# 지도 옵션 목록(Data/ModMap.lua의 Prefix·Suffix) 항목의 한글 이름. label은 검색에 쓰여서 두고 koreanLabel을 붙입니다.
+MAP_MOD_LABELS = {
+    "Armoured": "적 물리 피해 감소",
+    "Hexproof": "적 저주 면역",
+    "Hexwarded": "적에게 거는 저주 효과 감소",
+    "Resistant": "적 원소·카오스 저항",
+    "Unstoppable": "적 감속 불가",
+    "Impervious": "적 중독·출혈 회피",
+    "Savage": "적 피해 증가",
+    "Burning": "적 물리 피해 일부를 화염 피해로 추가",
+    "Freezing": "적 물리 피해 일부를 냉기 피해로 추가",
+    "Shocking": "적 물리 피해 일부를 번개 피해로 추가",
+    "Profane": "적 물리 피해 일부를 카오스 피해로 추가·위축",
+    "Fleet": "적 이동·공격·시전 속도 증가",
+    "Impaling": "적 공격 시 꿰뚫기",
+    "Conflagrating": "적 타격 시 항상 점화",
+    "Empowered": "적 타격 시 원소 상태 이상",
+    "Overlord's": "보스 피해·공격·시전 속도 증가",
+    "of Congealment": "생명력·마나 흡수 불가",
+    "of Drought": "플라스크 충전 획득 감소",
+    "of Exposure": "최대 저항 감소",
+    "of Impotence": "효과 범위 감소",
+    "of Insulation": "적 원소 상태 이상 회피",
+    "of Miring": "적 정확도 증가·주문 피해 억제 감소",
+    "of Rust": "막기 확률·방어도 감소",
+    "of Smothering": "생명력·에너지 보호막 회복 속도 감소",
+    "of Stasis": "생명력·마나·에너지 보호막 재생 불가",
+    "of Toughness": "적이 받는 추가 치명타 피해 감소",
+    "of Fatigue": "재사용 대기시간 회복 속도 감소",
+    "of Doubt": "오라 효과 감소",
+    "of Imprecision": "정확도 감소",
+    "of Venom": "적 타격 시 중독",
+    "of Deadliness": "적 치명타 확률·배율 증가",
+}
+
+
+def patch_config_tooltips(src: Path) -> None:
+    path = src / "Modules" / "ConfigOptions.lua"
+    if not path.exists() or not (src / "Data" / "ModMap.lua").exists():
+        # PoE 2 PoB처럼 판테온·지도 옵션 파일이 다르면 건너뜁니다.
+        print("한글 화면 글자: 설정 탭 판테온·지도 옵션 파일이 없어 건너뜁니다.")
+        return
+    text = path.read_text(encoding="utf-8")
+    done, missing = 0, []
+    for old, new, count in CONFIG_PATCHES:
+        if text.count(old) == count:
+            text = text.replace(old, new)
+            done += 1
+        else:
+            missing.append(old[:40])
+    path.write_text(CONFIG_HELPER + text, encoding="utf-8")
+    path = src / "Data" / "ModMap.lua"
+    text = path.read_text(encoding="utf-8")
+    labels = 0
+    for val, ko in MAP_MOD_LABELS.items():
+        pattern = re.compile(r'(\{ val = ' + re.escape(lua_string(val)) + r',)')
+        text, n = pattern.subn(lambda m: f"{m.group(1)} koreanLabel = {lua_string(ko)},", text)
+        labels += n
+    path.write_text(text, encoding="utf-8")
+    print(f"한글 화면 글자: 설정 탭 판테온·지도 옵션 툴팁 {done}/{len(CONFIG_PATCHES)}, 지도 옵션 목록 {labels}/{len(MAP_MOD_LABELS)}")
+    if missing:
+        print(f"경고: ConfigOptions.lua에서 찾지 못해 영어로 둔 곳: {missing}")
+
+
 def patch_affix_dropdown(src: Path) -> None:
     if not patch(src / "Classes" / "ItemsTab.lua", AFFIX_ANCHOR, AFFIX_BLOCK, "제작 옵션 목록 한글"):
         return
@@ -1176,6 +1266,7 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
             patch_gem_names(src)
             patch_breakdown(src)
             patch_cluster_tooltip(src)
+            patch_config_tooltips(src)
 
 
 if __name__ == "__main__":
