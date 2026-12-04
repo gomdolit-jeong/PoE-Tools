@@ -35,3 +35,7 @@
 ### [2026-12-04] 분열의 오브 규칙 (PoE 3.30)
 - **핵심 결론 및 설계 방향:** 옵션 4개 이상 레어에서 명시 옵션 하나를 균등 무작위로 균열(작업대 옵션 포함, 메타 옵션 무시). 계산기는 "목표 하나만 맞춘 옵션 4개 레어 → 분열(1/4) → 균열 베이스에서 나머지"를 어려운 목표 2개까지 비교함.
 - **적용 근거/주의사항:** agy 조사(1회). 영향력·이미 균열·타락·합성 아이템에는 못 씀. 균열 아이템은 일반으로 못 되돌려서 비명 미만 에센스는 못 쓰고, 정제하면 균열 옵션 1개짜리는 매직이 됨. 3.20 이후 동작 변경 없음, 한글 이름 "분열의 오브".
+
+### [2026-12-04] PoE 2 군단 주얼 시드 데이터 공개 여부 (PathOfBuilding-PoE2 v0.23.1 / dev)
+- **핵심 결론 및 설계 방향:** PoE 2 시드→주요 패시브 변환표는 공개된 곳이 없음 (PoB-PoE2에 LUT 파일 없음, PassiveSpec.lua의 정복 처리도 `todo: update once we get seed data`로 막혀 있음). 그래서 /timeless2는 시드 계산 없이 반경 안 노드 수·정복자별 핵심 패시브(확정)·죽지 않는 증오 공물 합계·후보 목록만 보여 줌.
+- **적용 근거/주의사항:** poe2db에 PoE 1에 없는 숨은 값 `local unique jewel alternate tree internal revision`이 있고, poe2ref·timelessjewelcalculator.online(Phase 1 미리보기)도 시드 계산 불가로 안내. 반경은 PoB-PoE2 Data.lua 기준 매우 넓은 반경 1500 × PassiveTreeJewelDistanceMultiplier 1.2 = 1800. 데이터는 tools/build_timeless2_tree.py로 tree.json·LegionPassives.lua에서 만들고, 후보별 확률(가중치)은 PoB 데이터에 없어 넣지 않음.

@@ -718,3 +718,28 @@ a.back { display: inline-block; text-decoration: none; }
 /* 원하는 결과로 바뀐 고른 노드: 확대 그림에서 금색 굵은 테두리 */
 .tj-znode.want circle { stroke: #f3d98a; stroke-width: 34; stroke-dasharray: none; filter: drop-shadow(0 0 40px #e0b955); }
 .tj-finder-side .pob-actions { grid-template-columns: 1fr; }
+
+/* ===== PoE 2 군단 주얼 미리보기 (Pages/Timeless2.razor) ===== */
+.tj-grid.tj-grid2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 480px) { .tj-grid.tj-grid2 { grid-template-columns: 1fr; } }
+.tj2-notice {
+    margin-top: 16px; padding: 10px 14px; border: 1px solid #6a5226; border-left: 3px solid var(--gold);
+    border-radius: 6px; background: #1a140b;
+}
+.tj2-notice b { color: var(--gold); }
+.tj2-notice p { margin: 4px 0 0; color: #cfc3ad; font-size: .86rem; line-height: 1.6; }
+.tj2-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+@media (max-width: 560px) { .tj2-summary { grid-template-columns: 1fr; } }
+.tj2-stat {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px 12px; background: #0f0c0a; border: 1px solid var(--line); border-radius: 6px;
+}
+.tj2-stat span { color: var(--muted); font-size: .8rem; }
+.tj2-stat b { font-size: 1.6rem; color: color-mix(in srgb, var(--faction) 45%, #ffffff); }
+.tj2-stat.gold b { color: #f3d98a; }
+.tj2-stat small { color: #cfc3ad; font-size: .78rem; }
+.tj2-pool { cursor: default; }
+.tj2-pool:hover { border-color: var(--line); background: #0f0c0a; }
+/* 시드에 따라 바뀌는 노드 (결과는 모름): 세력 색 점선 테두리 */
+.tj-znode.maybe circle { stroke: var(--faction); stroke-dasharray: 16 10; fill: color-mix(in srgb, var(--faction) 22%, #1a1410); }
+.tj-znode.maybe.small circle { stroke-width: 12; }
