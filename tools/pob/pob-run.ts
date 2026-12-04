@@ -1,11 +1,14 @@
 // PoE Tools 전용 PoB 시작 코드입니다. pob-web의 packages/driver/src/js/run.ts 대신 씁니다.
 // 주소 #build=<PoB 코드> 가 있으면 그 빌드를 연 상태로 시작합니다.
-import { gameData } from "pob-game";
+import { gameData, isGame } from "pob-game";
 import { Driver } from "./driver.ts";
 
 declare const __RUN_VERSION__: string;
+declare const __RUN_GAME__: string;
 
-const game = "poe1";
+// 빌드할 때 정한 게임 (build.sh의 세 번째 인자 → vite.config.ts의 POB_GAME)
+if (!isGame(__RUN_GAME__)) throw new Error(`알 수 없는 게임: ${__RUN_GAME__}`);
+const game = __RUN_GAME__;
 const status = document.querySelector("#status") as HTMLElement;
 
 function show(message: string) {

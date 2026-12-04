@@ -13,6 +13,8 @@ const rootDir = path.resolve(packageDir, "../..");
 const base = Deno.env.get("POB_BASE") ?? "/pob/";
 const pobVersion = Deno.env.get("POB_TAG");
 if (!pobVersion) throw new Error("POB_TAG가 필요합니다");
+// poe1 또는 poe2 (pob-game의 gameData 키)
+const pobGame = Deno.env.get("POB_GAME") ?? "poe1";
 
 export default defineConfig({
   base,
@@ -26,6 +28,7 @@ export default defineConfig({
     __BPTC_SUPPORT_OVERRIDE__: "undefined",
     __MAX_RENDERING_DIMENSION_OVERRIDE__: "undefined",
     __RUN_VERSION__: JSON.stringify(pobVersion),
+    __RUN_GAME__: JSON.stringify(pobGame),
   },
   build: {
     outDir: "dist-gacha",

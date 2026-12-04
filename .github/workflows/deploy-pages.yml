@@ -85,6 +85,13 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/pob/
         run: bash tools/pob/build.sh publish/wwwroot/pob "$BASE_PATH"
 
+      # PoE 2용 PoB (같은 build.sh, 게임만 poe2). 사이트의 pob2/에 올리고, 실패해도 배포는 계속합니다.
+      - name: Build Path of Building (PoE 2)
+        continue-on-error: true
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/pob2/
+        run: bash tools/pob/build.sh publish/wwwroot/pob2 "$BASE_PATH" poe2
+
       # 군단 주얼 페이지 데이터: 트리 지도(tools/build_timeless_tree.py)와 시드별 변환표(tools/build_timeless_luts.py, 약 33MB).
       # PoB 원본에서 만들고, PoB·트리 버전과 스크립트·한글 데이터가 같으면 캐시를 다시 씁니다.
       - name: Read PoB and tree versions

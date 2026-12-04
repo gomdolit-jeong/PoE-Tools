@@ -2,21 +2,38 @@
 # 브라우저에서 돌아가는 Path of Building을 빌드합니다.
 # pob-web (https://github.com/atty303/pob-web, MIT)의 드라이버로 PoB Community 원본을 그대로 실행합니다.
 #
-# 사용법: tools/pob/build.sh <출력 폴더> <사이트 기준 경로, 예: /PoE-Tools/pob/>
+# 사용법: tools/pob/build.sh <출력 폴더> <사이트 기준 경로, 예: /PoE-Tools/pob/> [게임: poe1(기본) | poe2]
 # 필요한 도구(deno, emsdk, cmake, ninja)는 pob-web의 mise.toml 버전을 mise로 설치합니다.
 #
-# 결과: <출력 폴더>/index.html 과 PoB 데이터(<출력 폴더>/data/games/poe1/versions/<POB_TAG>/)
+# 결과: <출력 폴더>/index.html 과 PoB 데이터(<출력 폴더>/data/games/<게임>/versions/<POB_TAG>/)
 set -euo pipefail
 
 # 검증한 버전에 고정합니다. 올릴 때는 PobCode.cs의 트리 버전도 같이 확인합니다.
 # PoB를 올릴 때는 pob-web의 version.json에서 그 버전이 "tested"인 커밋을 고릅니다
 # (PoB 새 버전이 pob-web의 Lua 실행기 수정을 요구하기도 합니다. 예: v2.68).
 POB_WEB_COMMIT="${POB_WEB_COMMIT:-7f25457763b0452bf4f024e9a305442418c26601}"
-POB_TAG="${POB_TAG:-v2.68.1}"
 COI_VERSION="0.1.7"
-# 이 패시브 트리 버전만 올립니다 (최신 정규 리그 2개 + 최신 프레시아). 나머지는 용량 때문에 뺍니다.
-# PobCode.cs의 TreeVersion·PhreciaTreeVersion이 이 안에 있어야 합니다.
-KEEP_TREES="3_30 3_29 3_28_alternate"
+GAME="${3:-poe1}"
+case "$GAME" in
+  poe1)
+    POB_REPO_URL="https://github.com/PathOfBuildingCommunity/PathOfBuilding.git"
+    POB_TAG="${POB_TAG:-v2.68.1}"
+    # 이 패시브 트리 버전만 올립니다 (최신 정규 리그 2개 + 최신 프레시아). 나머지는 용량 때문에 뺍니다.
+    # PobCode.cs의 TreeVersion·PhreciaTreeVersion이 이 안에 있어야 합니다.
+    KEEP_TREES="3_30 3_29 3_28_alternate"
+    ;;
+  poe2)
+    # PoE 2용 PoB (PathOfBuilding-PoE2). pob-web의 version.json에 아직 "tested" 표시가 없는 버전이라
+    # 올릴 때는 배포된 pob2/에서 빌드를 열고 계산까지 되는지 직접 확인합니다.
+    POB_REPO_URL="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git"
+    POB_TAG="${POB2_TAG:-v0.23.1}"
+    KEEP_TREES="0_5 0_4"
+    ;;
+  *)
+    echo "알 수 없는 게임입니다: $GAME (poe1 또는 poe2)" >&2
+    exit 1
+    ;;
+esac
 
 OUT="$(realpath -m "$1")"
 BASE="$2"
@@ -47,14 +64,17 @@ if [ ! -f packages/driver/dist/release/driver.wasm ] || [ "$(cat "$DRIVER_MARK" 
 fi
 
 # 2) PoB 원본(Lua 코드와 데이터)을 받아서 안 쓰는 트리 버전을 지우고 묶기
-POB_REPO="packages/packer/build/poe1/$POB_TAG/repo"
-rm -rf "packages/packer/build/poe1/$POB_TAG"
-git clone -q --depth 1 --branch "$POB_TAG" https://github.com/PathOfBuildingCommunity/PathOfBuilding.git "$POB_REPO"
+POB_REPO="packages/packer/build/$GAME/$POB_TAG/repo"
+rm -rf "packages/packer/build/$GAME/$POB_TAG"
+git clone -q --depth 1 --branch "$POB_TAG" "$POB_REPO_URL" "$POB_REPO"
 # shellcheck disable=SC2086
 python3 "$HERE/trim_pob.py" "$POB_REPO" $KEEP_TREES
 # 패시브·아이템 툴팁에 한글을 덧붙입니다 (계산용 영어 문장은 그대로). 넣을 자리가 없으면 경고만 합니다.
-python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$HERE/../timeless_korean.json" "$HERE/../korean_stats.json" || echo "경고: 한글 툴팁을 넣지 못했습니다 (PoB는 영어로 빌드)"
-(cd packages/packer && deno task pack "$POB_TAG" poe1)
+# 한글 데이터는 PoE 1 기준이라 PoE 2는 아직 영어로 빌드합니다.
+if [ "$GAME" = poe1 ]; then
+  python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$HERE/../timeless_korean.json" "$HERE/../korean_stats.json" || echo "경고: 한글 툴팁을 넣지 못했습니다 (PoB는 영어로 빌드)"
+fi
+(cd packages/packer && deno task pack "$POB_TAG" "$GAME")
 
 # 3) 이 사이트용 시작 페이지로 바꾸고, 사이트 루트(/)를 가정한 경로를 하위 경로로 고치기
 cp "$HERE/index.html" packages/driver/index.html
@@ -69,7 +89,7 @@ grep -q 'import.meta.env.BASE_URL + "texture2ddecoder/' packages/driver/src/js/b
 curl -fsSL "https://cdn.jsdelivr.net/npm/coi-serviceworker@${COI_VERSION}/coi-serviceworker.min.js" \
   -o packages/driver/public/coi-serviceworker.min.js
 
-(cd packages/driver && POB_BASE="$BASE" POB_TAG="$POB_TAG" deno run -A npm:vite build --config vite.gacha.config.ts)
+(cd packages/driver && POB_BASE="$BASE" POB_TAG="$POB_TAG" POB_GAME="$GAME" deno run -A npm:vite build --config vite.gacha.config.ts)
 
 # 4) 결과 모으기
 rm -rf "$OUT"
@@ -78,9 +98,9 @@ cp -r packages/driver/dist-gacha/. "$OUT/"
 # 디버그용 wasm 부속 파일은 올리지 않습니다.
 find "$OUT" -name '*.debug.wasm' -delete
 
-DATA="$OUT/data/games/poe1/versions/$POB_TAG"
+DATA="$OUT/data/games/$GAME/versions/$POB_TAG"
 mkdir -p "$DATA"
-cp -r "packages/packer/r2/games/poe1/versions/$POB_TAG/." "$DATA/"
+cp -r "packages/packer/r2/games/$GAME/versions/$POB_TAG/." "$DATA/"
 rm -f "$DATA/.pack-input.sha256"
 
 du -sh "$OUT" "$DATA/root.zip"
