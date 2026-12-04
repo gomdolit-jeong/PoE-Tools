@@ -6,11 +6,10 @@ namespace PoETools.Web.Core;
 /// <summary>
 /// PoE 2 군단 주얼의 정복자. KeystoneId는 PoB-PoE2 LegionPassives.lua의 "{세력}_keystone_{번호}" 번호입니다.
 /// 정복자와 핵심 패시브 짝은 poe2wiki(Heroic Tragedy·Undying Hate 문서) 기준입니다.
+/// 한글 이름: 정복자는 게임 번역(tools/poe2/korean_items.json의 "메드베드의 영웅담"·"울라만의 응시" 같은 아이템 이름과
+/// poe2db(kr) 주얼 문구), 핵심 패시브는 poe2db(kr) 무궁한 주얼 문서 표기입니다.
 /// </summary>
-public sealed record Conqueror2(string Name, string? Korean, string KeystoneId)
-{
-    public string Display => Korean is null ? Name : $"{Korean} ({Name})";
-}
+public sealed record Conqueror2(string Name, string Korean, string KeystoneId, string KeystoneKorean);
 
 /// <summary>
 /// PoE 2 군단 주얼 한 종류. 시드 범위·문구는 poe2wiki, 한글 이름은 poe2db(kr) 기준입니다.
@@ -37,9 +36,10 @@ public static class TimelessJewels2
     public static readonly TimelessJewel2[] All =
     [
         new("Heroic Tragedy", "영웅적인 비극", "kalguur", 100, 8000, "ExpeditionJewel", false,
-            [new("Vorana", "보라나", "1"), new("Medved", null, "2"), new("Olroth", null, "3")]),
+            [new("Vorana", "보라나", "1", "검은 낫의 교육"), new("Medved", "메드베드", "2", "원의 가르침"), new("Olroth", "올로스", "3", "기사의 신조")]),
         new("Undying Hate", "죽지 않는 증오", "abyss", 79, 30977, "Uniques/UndyingHatred", true,
-            [new("Amanamu", "아마나무", "1"), new("Kulemak", null, "2"), new("Kurgal", null, "3"), new("Tecrod", null, "4"), new("Ulaman", null, "5")]),
+            [new("Amanamu", "아마나무", "1", "육체의 희생"), new("Kulemak", "쿨레막", "2", "충성의 희생"), new("Kurgal", "쿠르갈", "3", "정신의 희생"),
+             new("Tecrod", "테크로드", "4", "피의 희생"), new("Ulaman", "울라만", "5", "시야의 희생")]),
     ];
 }
 

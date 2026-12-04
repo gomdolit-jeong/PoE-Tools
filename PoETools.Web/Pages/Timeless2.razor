@@ -37,8 +37,8 @@
             @foreach (var c in jewel.Conquerors)
             {
                 <button type="button" class="tj-choice @(c == conqueror ? "on" : "")" @onclick="() => conqueror = c">
-                    <b>@c.Display</b>
-                    <small>@(Keystone(c)?.N)</small>
+                    <b>@c.Korean</b>
+                    <small>@c.Name · @c.KeystoneKorean</small>
                 </button>
             }
         </div>
@@ -137,7 +137,7 @@
     {
         <section class="panel">
             <h2>3. 반경 안에서 바뀌는 것</h2>
-            <p class="tj-help">@jewel.Korean (@conqueror.Display) · 반경 안 핵심 @(keystones.Length)개 · 주요 @(notables.Length)개 · 작은 @(smalls.Length)개 (능력치 @(attributes)개)</p>
+            <p class="tj-help">@jewel.Korean (@conqueror.Korean) · 반경 안 핵심 @(keystones.Length)개 · 주요 @(notables.Length)개 · 작은 @(smalls.Length)개 (능력치 @(attributes)개)</p>
 
             <div class="tj2-summary">
                 <div class="tj2-stat">
@@ -177,7 +177,8 @@
                         {
                             <button type="button" class="tj-change key @(k == selectedNode ? "on" : "")" @onclick="() => selectedNode = k">
                                 <span class="tj-from">@k.Display</span>
-                                <span class="tj-arrow">→ <b>@key.N</b></span>
+                                <span class="tj-arrow">→ <b>@conqueror.KeystoneKorean</b></span>
+                                <small>@key.N</small>
                                 @foreach (var line in key.S)
                                 {
                                     <small>@line</small>
@@ -188,7 +189,7 @@
                 }
                 else
                 {
-                    <p class="tj-help">이 소켓 반경에는 핵심 패시브가 없어서 @(conqueror.Name)의 핵심 패시브(@key.N)는 생기지 않아요.</p>
+                    <p class="tj-help">이 소켓 반경에는 핵심 패시브가 없어서 @(conqueror.Korean)의 핵심 패시브(@conqueror.KeystoneKorean)는 생기지 않아요.</p>
                 }
             }
 
@@ -315,7 +316,7 @@
     IEnumerable<string> AfterLines(Tree2Node n)
     {
         if (!inRadius.Contains(n.I)) return ["반경 밖이라 그대로예요"];
-        if (n.IsKeystone && Keystone(conqueror) is { } key) return [$"→ {key.N}", .. key.S];
+        if (n.IsKeystone && Keystone(conqueror) is { } key) return [$"→ {conqueror.KeystoneKorean} ({key.N})", .. key.S];
         if (n.IsNotable) return [$"시드에 따라 후보 {Faction.Notables.Length}개 중 하나로 바뀌어요"];
         if (!jewel.ChangesSmall) return ["그대로예요 (영웅적인 비극은 작은 패시브를 바꾸지 않음)"];
         if (n.IsAttribute && Faction.Attribute is { } attr) return [.. n.S ?? ["+5 to any Attribute"], .. attr.S.Select(s => "+ " + s)];
@@ -357,7 +358,7 @@
             n == selectedNode ? "sel" : "");
     }
 
-    string Label(Tree2Node n) => n.IsKeystone && Keystone(conqueror) is { } key ? key.N : n.Display;
+    string Label(Tree2Node n) => n.IsKeystone && Keystone(conqueror) is not null ? conqueror.KeystoneKorean : n.Display;
 
     string NodeTooltip(Tree2Node n) => $"{n.Display}\n{string.Join("\n", AfterLines(n))}";
 
