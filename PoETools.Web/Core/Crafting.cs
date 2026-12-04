@@ -1063,6 +1063,13 @@ public static partial class CraftHelpers
             list.Add(new CraftModType(g.Key.Type, g.Key.Prefix, Template(tiers[0].Text), tiers, false, 0, FossilOnly: true));
         }
 
+        // 베일드 옵션: 일반·에센스로 안 나오는 종류만. 작업대 옵션과 종류가 같으면(예: 이동 속도 + 맹공) 수치가 더 높은 베일드 쪽으로 둡니다.
+        foreach (var g in pool.Veiled.GroupBy(m => (m.Type, m.Prefix)))
+        {
+            if (list.Any(t => t.Type == g.Key.Type && t.Prefix == g.Key.Prefix)) continue;
+            var tiers = g.OrderByDescending(m => m.Level).ToArray();
+            list.Add(new CraftModType(g.Key.Type, g.Key.Prefix, Template(tiers[0].Text), tiers, false, 0, Veiled: true));
+        }
         // 작업대 전용 옵션: 일반·에센스로 안 나오고 작업대로만 붙는 종류 (예: 2배 피해)
         var benchMods = data.Bench
             .Where(b => Array.IndexOf(b.Classes, pool.Base.Class) >= 0)
@@ -1076,13 +1083,6 @@ public static partial class CraftHelpers
             list.Add(new CraftModType(g.Key.Type, g.Key.Prefix, Template(tiers[0].Text), tiers, false, 0, BenchOnly: true));
         }
 
-        // 베일드 옵션: 일반·에센스로 안 나오는 종류만
-        foreach (var g in pool.Veiled.GroupBy(m => (m.Type, m.Prefix)))
-        {
-            if (list.Any(t => t.Type == g.Key.Type && t.Prefix == g.Key.Prefix)) continue;
-            var tiers = g.OrderByDescending(m => m.Level).ToArray();
-            list.Add(new CraftModType(g.Key.Type, g.Key.Prefix, Template(tiers[0].Text), tiers, false, 0, Veiled: true));
-        }
         return list.OrderBy(t => t.Prefix ? 0 : 1).ThenByDescending(t => t.Weight).ToList();
     }
 }
@@ -1103,7 +1103,17 @@ public static partial class CraftItemText
     [GeneratedRegex(@"^(?:아이템 레벨|Item Level):\s*(\d+)", RegexOptions.Multiline)]
     private static partial Regex ItemLevelLine();
 
-    static readonly string[] FracturedMarks = ["(fractured)", "(균열)", "(균열됨)"];
+    static readonly string[] FracturedMarks = ["(fractured)", "(균열)", "(균열됨)", "(분열)", "(분열됨)"];
+
+    /// <summary>에센스 옵션처럼 수치가 없는 줄 끝에 붙는 표시</summary>
+    static readonly string[] UnscalableMarks = ["— Unscalable Value", "— 변경이 불가능한 값"];
+
+    /// <summary>옵션이 아닌 아이템 표시 줄 (맨 아래 부분)</summary>
+    static readonly HashSet<string> ItemMarks =
+    [
+        "Fractured Item", "Mirrored", "Corrupted", "Split", "Synthesised Item", "Searing Exarch Item", "Eater of Worlds Item",
+        "분열된 아이템", "균열된 아이템", "복제됨", "타락", "분할됨", "작열의 총주교 아이템", "세계 포식자 아이템",
+    ];
 
     static readonly (string Tag, string[] Words)[] InfluenceWords =
     [
@@ -1138,16 +1148,34 @@ public static partial class CraftItemText
         var level = ItemLevelLine().Match(text) is { Success: true } m ? int.Parse(m.Groups[1].Value) : (int?)null;
         var influences = InfluenceWords.Where(x => x.Words.Any(w => lines.Contains(w))).Select(x => x.Tag).ToList();
 
-        // 옵션 줄: 이름 부분과 {…} 설명 줄, 작업대·고정·인챈트 표시가 붙은 줄은 뺍니다.
-        var modLines = lines.Skip(header.Length)
-            .Where(l => !l.StartsWith("----") && !l.StartsWith('{') && !l.Contains(':'))
+        // Ctrl+Alt+C는 옵션마다 "{ 접두어 속성 부여 … }" 같은 설명 줄을 붙입니다. 설명 줄로 그 아래 옵션이
+        // 고정 속성(작열의 총주교·세계 포식자 고정 속성 포함)인지, 분열된(균열) 옵션인지 알 수 있습니다.
+        var fractured = new HashSet<string>();
+        var picked = new List<string>();
+        var section = "";
+        foreach (var l in lines.Skip(header.Length))
+        {
+            if (l.StartsWith("----")) { section = ""; continue; }
+            if (l.StartsWith('{')) { section = l; continue; }
+            if (section.Contains("고정 속성") || section.Contains("Implicit Modifier")) continue;
+            // 설명 줄: ("맹공"은 …) 같은 괄호로 감싼 줄
+            if (l.StartsWith('(') && l.EndsWith(')')) continue;
+            var line = l;
+            foreach (var mark in UnscalableMarks)
+                if (line.EndsWith(mark)) line = line[..^mark.Length].Trim();
+            picked.Add(line);
+            if (section.Contains("분열된") || section.Contains("Fractured")) fractured.Add(line);
+        }
+
+        // 옵션 줄: 작업대·고정·인챈트 표시가 붙은 줄과 "키: 값" 줄, 아이템 표시 줄은 뺍니다.
+        var modLines = picked
+            .Where(l => !l.Contains(':'))
             .Where(l => !InfluenceWords.Any(x => x.Words.Contains(l)))
             .Where(l => !l.EndsWith("(implicit)") && !l.EndsWith("(enchant)"))
             .Select(l => l.EndsWith("(crafted)") ? l[..^"(crafted)".Length].Trim() : l)
-            .Where(l => l is not ("Fractured Item" or "Mirrored" or "Corrupted" or "Searing Exarch Item" or "Eater of Worlds Item" or "균열된 아이템" or "복제됨" or "타락"))
+            .Where(l => !ItemMarks.Contains(l))
             .ToList();
         // 균열 옵션: 게임 복사는 "(fractured)", PoB는 {fractured} 표시 (FromPathOfBuilding에서 " (fractured)"로 바꿔 둠)
-        var fractured = new HashSet<string>();
         for (var i = 0; i < modLines.Count; i++)
         {
             foreach (var mark in FracturedMarks)
