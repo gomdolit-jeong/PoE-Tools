@@ -48,6 +48,12 @@
     - `tools/build_timeless_luts.py` → `wwwroot/data/timeless/`: PoB 변환표를 소켓별로 자른 것 (약 33MB라 저장소에 넣지 않음. 로컬에서 볼 때는 PoB 소스 폴더를 주고 직접 실행)
   - PoB 버전(`POB_TAG`)이나 `PobCode.TreeVersion`을 올리면 다음 배포에서 위 데이터가 그 버전으로 다시 만들어집니다.
 
+- 첫 화면의 **지도 정규식 만들기**(`/maps`)에서 창고·상점 검색창에 붙여 넣을 지도 정규식을 만듭니다.
+  - 지도 옵션마다 피하기(있으면 빼기)·원하기(있어야 표시)를 고르고, 아틀라스 획득물·아이템 희귀도·무리 규모 등 머리 줄 최소 수치를 넣습니다. 한글(카카오)·영문 클라이언트 중 고릅니다.
+  - 고른 조건은 브라우저(localStorage)에 저장됩니다. 250자를 넘으면 경고합니다.
+  - 정규식 규칙은 PoE 거래소 앱(PoE_TradeSearch)의 지도 탐색기와 같습니다 (`Core/MapRegex.cs`).
+  - 옵션 목록 `wwwroot/data/map-mods.json`은 `tools/build_map_mods.py`가 거래소 옵션 데이터(영문·카카오)와 `tools/map_explorer.json`으로 만듭니다. 공식 사이트 `/api/`는 robots.txt에서 자동 수집을 금지하므로 배포 때 다시 만들지 않고, 리그가 바뀌면 거래소 앱이 받아 둔 파일로 직접 다시 만들어 넣습니다.
+
 ## 실행
 
 ```bash

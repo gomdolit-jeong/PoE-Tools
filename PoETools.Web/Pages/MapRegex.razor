@@ -1,0 +1,291 @@
+@page "/maps"
+@using System.Text.Json
+@using PoETools.Web.Core
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<PageTitle>지도 정규식 - PoE Tools</PageTitle>
+
+<main class="shell wide">
+    <header class="hero">
+        <h1>Map Regex</h1>
+        <p class="tagline">피하고 싶은 지도 옵션을 고르면 창고·상점 검색창에 붙여 넣을 정규식을 만들어 드려요</p>
+    </header>
+
+    <section class="panel mr-result">
+        <a class="back" href="./">← 처음으로</a>
+        <div class="mr-langs tj-mode">
+            <span>게임 클라이언트</span>
+            <button type="button" class="@(language == MapLanguage.Korean ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.Korean)">한글 (카카오)</button>
+            <button type="button" class="@(language == MapLanguage.English ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.English)">영문</button>
+        </div>
+
+        <div class="mr-output">
+            <input class="tj-filter mr-regex @(result?.TooLong == true ? "bad" : "")" readonly value="@(result?.Regex ?? "")"
+                   placeholder="아래에서 옵션을 고르면 여기에 정규식이 나와요" />
+            <button type="button" class="pob-copy mr-copy" @onclick="Copy" disabled="@(string.IsNullOrEmpty(result?.Regex))">
+                <b>@(copied ? "복사했어요" : "복사")</b>
+            </button>
+        </div>
+        @if (result is not null)
+        {
+            <p class="tj-help @(result.TooLong ? "bad" : "")">
+                @(result.Length)/@(MapRegexResult.GameLimit)자 · 피할 옵션 @(avoid.Count)개 · 원하는 옵션 @(want.Count)개
+                @if (result.TooLong)
+                {
+                    <span> · 게임 검색창 글자 수를 넘었어요. 옵션을 줄여 주세요</span>
+                }
+                @if (result.Skipped.Count > 0)
+                {
+                    <span> · 이 언어 글자를 몰라 뺀 조건: @string.Join(", ", result.Skipped)</span>
+                }
+            </p>
+        }
+        <p class="tj-help">게임에서 창고나 상점 검색창에 붙여 넣으면 조건에 맞는 지도가 밝게 표시돼요. 따옴표 묶음끼리는 "그리고", 묶음 안의 |는 "또는", 앞의 !는 "없는 것"이에요.</p>
+    </section>
+
+    @if (catalog is null)
+    {
+        <section class="panel">
+            <p class="tj-help">@(loadFailed ? "지도 옵션 목록을 받지 못했어요. 새로고침해 주세요." : "지도 옵션 목록을 불러오는 중이에요…")</p>
+        </section>
+    }
+    else
+    {
+        <section class="panel">
+            <h2>머리 줄 최소 수치</h2>
+            <div class="mr-headers">
+                @foreach (var h in catalog.Headers)
+                {
+                    var usable = !string.IsNullOrWhiteSpace(language == MapLanguage.Korean ? h.Ko : h.En);
+                    <label class="mr-header @(usable ? "" : "off")" title="@h.Hint">
+                        <span>@h.Label</span>
+                        <input type="number" min="0" max="999" class="tj-weight" disabled="@(!usable)"
+                               value="@(mins.TryGetValue(h.Id, out var v) ? v.ToString() : "")"
+                               @onchange="e => SetMin(h.Id, e.Value?.ToString())" />
+                        <small>% 이상</small>
+                    </label>
+                }
+            </div>
+            <div class="tj-mode">
+                <span>여러 개 입력하면</span>
+                <button type="button" class="@(headerAny ? "" : "on")" @onclick="() => SetHeaderAny(false)">모두 맞아야</button>
+                <button type="button" class="@(headerAny ? "on" : "")" @onclick="() => SetHeaderAny(true)">하나라도 맞으면</button>
+            </div>
+            @if (language == MapLanguage.Korean)
+            {
+                <p class="tj-help">한글 클라이언트의 점술 카드 머리 줄 이름은 아직 확인하지 못해서 한글 정규식에서는 빠져요.</p>
+            }
+        </section>
+
+        <section class="panel">
+            <h2>지도 옵션</h2>
+            <div class="tj-finder-bar">
+                <input class="tj-filter" placeholder="옵션 찾기 (한글·영문, 띄어쓰기로 여러 말)" @bind="filter" @bind:event="oninput" />
+                <div class="tj-mode" style="margin-top:0">
+                    <span>원하는 옵션</span>
+                    <button type="button" class="@(wantAll ? "" : "on")" @onclick="() => SetWantAll(false)">하나라도</button>
+                    <button type="button" class="@(wantAll ? "on" : "")" @onclick="() => SetWantAll(true)">모두</button>
+                    <button type="button" class="tj-clear" @onclick="Clear" disabled="@(avoid.Count + want.Count == 0)">선택 지우기</button>
+                </div>
+            </div>
+            <p class="tj-help">옵션마다 <b class="mr-avoid-text">피하기</b>(있으면 빼기) 또는 <b class="mr-want-text">원하기</b>(있어야 표시)를 누르세요. 한 번 더 누르면 풀려요.</p>
+            @if (avoid.Count + want.Count > 0)
+            {
+                <div class="mr-chips">
+                    @foreach (var mod in catalog.Mods.Where(m => avoid.Contains(m.English) || want.Contains(m.English)))
+                    {
+                        var isAvoid = avoid.Contains(mod.English);
+                        <button type="button" class="mr-chip @(isAvoid ? "avoid" : "want")" title="눌러서 풀기"
+                                @onclick="() => Toggle(mod, isAvoid ? avoid : want, isAvoid ? want : avoid)">
+                            @mod.DisplayText ✕
+                        </button>
+                    }
+                </div>
+            }
+
+            <ul class="mr-mods">
+                @foreach (var mod in VisibleMods())
+                {
+                    var state = avoid.Contains(mod.English) ? "avoid" : want.Contains(mod.English) ? "want" : "";
+                    @* 클라이언트 언어와 상관없이 한글 문구를 위에, 영문 문구를 아래에 보여 줍니다. *@
+                    <li class="mr-mod @state">
+                        <span class="mr-mod-text">
+                            <span>@mod.DisplayText</span>
+                            @if (mod.Korean is not null)
+                            {
+                                <small>@mod.English</small>
+                            }
+                        </span>
+                        <button type="button" class="mr-btn avoid @(state == "avoid" ? "on" : "")" @onclick="() => Toggle(mod, avoid, want)">피하기</button>
+                        <button type="button" class="mr-btn want @(state == "want" ? "on" : "")" @onclick="() => Toggle(mod, want, avoid)">원하기</button>
+                    </li>
+                }
+            </ul>
+            <p class="tj-help">
+                옵션 문구는 거래소 데이터(3.30)의 카카오 공식 한글 문구예요. 영문 클라이언트를 골라도 목록은 한글로 보이고, 정규식만 영문으로 만들어져요. 다른 옵션 글자 안에 통째로 들어 있는 몇몇 옵션은 정확히 구분하지 못할 수 있어요.
+            </p>
+        </section>
+    }
+</main>
+
+@code {
+    const string StorageKey = "map-regex";
+
+    MapModCatalog? catalog;
+    bool loadFailed;
+    MapLanguage language = MapLanguage.Korean;
+    readonly HashSet<string> avoid = [];
+    readonly HashSet<string> want = [];
+    readonly Dictionary<string, int> mins = [];
+    bool wantAll;
+    bool headerAny;
+    string filter = "";
+    MapRegexResult? result;
+    bool copied;
+
+    sealed record Saved(string? Language, List<string>? Avoid, List<string>? Want, Dictionary<string, int>? Mins, bool WantAll, bool HeaderAny);
+
+    static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var data = await Http.GetFromJsonAsync<MapModData>("data/map-mods.json", Options);
+            catalog = data is null ? null : new MapModCatalog(data);
+            loadFailed = catalog is null;
+        }
+        catch
+        {
+            loadFailed = true;
+        }
+        await LoadSaved();
+        Rebuild();
+    }
+
+    async Task LoadSaved()
+    {
+        try
+        {
+            var json = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+            if (string.IsNullOrEmpty(json) || JsonSerializer.Deserialize<Saved>(json, Options) is not { } s)
+                return;
+            language = s.Language == "en" ? MapLanguage.English : MapLanguage.Korean;
+            // 목록에서 사라진 옵션(리그가 바뀌어 문구가 바뀐 것)은 버립니다.
+            var known = catalog?.Mods.Select(m => m.English).ToHashSet() ?? [];
+            avoid.UnionWith((s.Avoid ?? []).Where(known.Contains));
+            want.UnionWith((s.Want ?? []).Where(known.Contains));
+            foreach (var (id, min) in s.Mins ?? [])
+                mins[id] = min;
+            wantAll = s.WantAll;
+            headerAny = s.HeaderAny;
+        }
+        catch
+        {
+            // 저장된 값이 깨졌으면 처음 상태로 둡니다.
+        }
+    }
+
+    async Task Save()
+    {
+        var saved = new Saved(language == MapLanguage.English ? "en" : "ko", [.. avoid], [.. want], mins, wantAll, headerAny);
+        try
+        {
+            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey, JsonSerializer.Serialize(saved, Options));
+        }
+        catch
+        {
+            // 저장 못 해도 화면은 그대로 씁니다.
+        }
+    }
+
+    async Task Changed()
+    {
+        copied = false;
+        Rebuild();
+        await Save();
+    }
+
+    void Rebuild()
+    {
+        if (catalog is null)
+            return;
+        var request = new MapRegexRequest { WantAll = wantAll, HeaderAny = headerAny };
+        // 목록 순서대로 넣어서 고른 순서와 상관없이 같은 정규식이 나오게 합니다.
+        request.Avoid.AddRange(catalog.Mods.Where(m => avoid.Contains(m.English)));
+        request.Want.AddRange(catalog.Mods.Where(m => want.Contains(m.English)));
+        foreach (var (id, min) in mins)
+            request.HeaderMins[id] = min;
+        result = MapRegexBuilder.Build(request, language, catalog, catalog.Headers);
+    }
+
+    IEnumerable<MapModEntry> VisibleMods()
+    {
+        if (catalog is null)
+            return [];
+        var words = filter.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return catalog.Mods
+            .Where(m => words.All(w => m.English.Contains(w, StringComparison.OrdinalIgnoreCase)
+                                       || (m.Korean?.Contains(w, StringComparison.OrdinalIgnoreCase) ?? false)));
+    }
+
+    async Task Toggle(MapModEntry mod, HashSet<string> set, HashSet<string> other)
+    {
+        if (!set.Remove(mod.English))
+        {
+            set.Add(mod.English);
+            other.Remove(mod.English);
+        }
+        await Changed();
+    }
+
+    async Task SetLanguage(MapLanguage value)
+    {
+        language = value;
+        await Changed();
+    }
+
+    async Task SetWantAll(bool value)
+    {
+        wantAll = value;
+        await Changed();
+    }
+
+    async Task SetHeaderAny(bool value)
+    {
+        headerAny = value;
+        await Changed();
+    }
+
+    async Task SetMin(string id, string? text)
+    {
+        if (int.TryParse(text, out var min) && min > 0)
+            mins[id] = Math.Min(min, 999);
+        else
+            mins.Remove(id);
+        await Changed();
+    }
+
+    async Task Clear()
+    {
+        avoid.Clear();
+        want.Clear();
+        await Changed();
+    }
+
+    async Task Copy()
+    {
+        if (string.IsNullOrEmpty(result?.Regex))
+            return;
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", result.Regex);
+            copied = true;
+        }
+        catch
+        {
+            copied = false;
+        }
+    }
+}

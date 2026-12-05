@@ -56,3 +56,8 @@
 ### [2026-12-04] PoB 입력칸 한글 바로 입력 (pob-web 7f25457, pob.co.kr 방식 참고)
 - **핵심 결론 및 설계 방향:** PC에서는 PoB 화면(`#window [tabindex]`, contenteditable) 안에 1px 숨긴 textarea를 두고 포커스를 옮겨 입력기를 켠다. 조합 중인 키(isComposing·Process·229·한/영)는 문서 캡처 단계에서 막아 PoB로 안 보내고, compositionupdate마다 앞서 보낸 글자와 비교해 Backspace + 새 글자를 가짜 keydown으로 보낸다 (`tools/pob/pob-run.ts`의 addDirectKoreanInput). 터치 기기는 기존 "한글 입력" 창을 쓴다.
 - **적용 근거/주의사항:** pob-web KeyboardHandler가 컨테이너에서 모든 keydown을 preventDefault해서 그대로 두면 조합이 깨진다. pob.co.kr은 지우기에 U+E000을 쓰지만(Lua 쪽 처리로 추정, 미확인) 여기서는 EditControl의 한글 한 글자 Backspace 패치를 쓴다. 마우스 클릭·휠 때 드라이버가 컨테이너에 focus()를 다시 걸면 focus 이벤트에서 숨긴 칸으로 되돌린다.
+
+### [2026-12-06] 웹 지도 정규식 페이지 (PoE_TradeSearch MapRegexBuilder 이식, 3.30)
+- **핵심 결론 및 설계 방향:** 거래소 앱의 `MapRegexBuilder`를 그대로 `Core/MapRegex.cs`로 옮기고, 옵션 목록(`MapModCatalog.Build`)은 `tools/build_map_mods.py`가 미리 만든 `data/map-mods.json`(옵션 384개, 목록 밖 지도 줄 영문 76·한글 75)을 읽는다.
+- **적용 근거/주의사항:** RePoE `mods.json`의 3.30 지도 옵션 text에는 "increased Atlas Drops in this Area" 줄이 붙어 있지만 거래소 문구에는 없다(머리 줄로 합쳐 보이는 것으로 추정). 그래서 게임 화면 글자와 같은 거래소 문구를 쓴다. 공식 `/api/`는 robots.txt 금지라 CI에서 받지 않고 거래소 앱 캐시로 직접 만든다. 게임 안 동작은 앱과 같이 미검증.
+- **추가 (점술 카드 머리 줄 한글):** 지도 옵션 384개는 모두 카카오 거래소 공식 한글 문구가 있어 목록은 클라이언트 언어와 상관없이 한글 위주로 보인다. "More Divination Cards" 머리 줄의 한글 문구는 RePoE(stat_translations에 없음, ClientStrings 미제공)·poedb에서 찾지 못했고 agy도 형제 줄 패턴으로 "점술 카드 더 많음"을 추정만 함(1회차 응답 없음, 2회차 추정). 확인 전까지 한글 정규식에서는 계속 뺀다.
