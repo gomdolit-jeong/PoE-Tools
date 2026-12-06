@@ -1,0 +1,428 @@
+@page "/act-guide"
+@using System.Text.Json
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<PageTitle>액트 가이드 - PoE Tools</PageTitle>
+
+<main class="shell wide">
+    <header class="hero">
+        <h1>Act Guide</h1>
+        <p class="tagline">깨는 순서대로 지역·보스·퀘스트(필수·선택)와 보상을 체크하며 따라가요</p>
+    </header>
+
+    <section class="panel">
+        <a class="back" href="./">← 처음으로</a>
+
+        @if (data is null)
+        {
+            <p class="tj-help">@(loadFailed ? "가이드를 받지 못했어요. 새로고침해 주세요." : "가이드를 불러오는 중이에요…")</p>
+        }
+        else
+        {
+            <div class="tj-mode ag-games">
+                @foreach (var g in data.Games)
+                {
+                    var id = g.Id;
+                    <button type="button" class="@(id == gameId ? "on" : "")" @onclick="() => SelectGame(id)">@g.Name</button>
+                }
+            </div>
+            <div class="tabs ag-acts" role="tablist">
+                @foreach (var a in Game!.Acts)
+                {
+                    var id = a.Id;
+                    var (got, total) = Progress(a);
+                    <button type="button" role="tab" class="tab @(id == actId ? "active" : "")" @onclick="() => SelectAct(id)">
+                        @a.Title <small class="ag-count">@got/@total</small>
+                    </button>
+                }
+            </div>
+
+            var act = Act!;
+            var (doneCount, totalCount) = Progress(act);
+            <div class="ag-summary">
+                <div class="ag-progress">
+                    <span>진행 @doneCount/@totalCount</span>
+                    <progress max="@totalCount" value="@doneCount"></progress>
+                </div>
+                <div class="tj-mode">
+                    <button type="button" class="@(hideOptional ? "on" : "")" @onclick="ToggleOptional">선택·리그 퀘스트 숨기기</button>
+                    <button type="button" class="@(hideDone ? "on" : "")" @onclick="ToggleHideDone">끝낸 단계 숨기기</button>
+                    <button type="button" class="tj-clear" @onclick="Reset">이 액트 초기화</button>
+                </div>
+            </div>
+
+            var perms = PermItems(act).ToList();
+            @if (perms.Count > 0)
+            {
+                <h2 class="ag-sub">이 액트의 영구 보상 <small>@perms.Count(p => done.Contains(p.Key))/@perms.Count · 놓치기 쉬워요</small></h2>
+                <div class="ag-perms">
+                    @foreach (var p in perms)
+                    {
+                        var key = p.Key;
+                        <label class="ag-perm @(done.Contains(key) ? "done" : "")">
+                            <input type="checkbox" checked="@done.Contains(key)" @onchange="() => Toggle(key)" />
+                            <span><b>@p.Reward</b><small>@(p.Step is null ? "경로 밖" : $"{p.Step}단계") · @p.Where · @p.Source</small></span>
+                        </label>
+                    }
+                </div>
+            }
+        }
+    </section>
+
+    @if (Act is { } cur)
+    {
+        <ol class="ag-route">
+            @{ string? group = null; }
+            @foreach (var (s, i) in cur.Steps.Select((s, i) => (s, i)))
+            {
+                var stepKey = StepKey(cur, i);
+                var finished = done.Contains(stepKey);
+                if (s.Group is not null && s.Group != group)
+                {
+                    group = s.Group;
+                    <li class="ag-group">@group</li>
+                }
+                if (hideDone && finished) continue;
+                var quests = s.Quests.Where(q => !hideOptional || !IsExtra(q.Kind)).ToList();
+                <li class="ag-stop @(finished ? "done" : "") @(s.Town ? "town" : "")">
+                    <div class="ag-head">
+                        <label class="ag-num" title="이 단계를 끝냈으면 체크 (안의 항목도 함께 체크돼요)">
+                            <input type="checkbox" checked="@finished" @onchange="() => ToggleStep(cur, i)" />
+                            <span>@(i + 1)</span>
+                        </label>
+                        <div class="ag-title">
+                            <h3>@s.Ko@if (s.Revisit) { <em class="ag-again">다시</em> } <small>@s.En</small></h3>
+                            <div class="ag-badges">
+                                @if (s.Town) { <span class="ag-badge town">마을</span> }
+                                else if (!string.IsNullOrEmpty(s.Level)) { <span class="ag-badge">Lv @s.Level</span> }
+                                @if (s.Waypoint) { <span class="ag-badge wp">웨이포인트</span> }
+                                else { <span class="ag-badge nowp">웨이포인트 없음</span> }
+                            </div>
+                        </div>
+                    </div>
+                    @if (s.Bosses.Count > 0)
+                    {
+                        <div class="ag-bosses">
+                            <span class="ag-label">처치</span>
+                            @foreach (var b in s.Bosses)
+                            {
+                                <span class="ag-boss @(b.Act ? "act" : "")">@b.Ko@if (b.Act) { <em>액트 보스</em> }@if (b.Optional) { <em class="opt">선택</em> }</span>
+                            }
+                        </div>
+                    }
+                    @if (s.Notes.Count > 0)
+                    {
+                        <p class="ag-points">@string.Join(" · ", s.Notes)</p>
+                    }
+                    @if (quests.Count > 0 || s.Rewards.Count > 0)
+                    {
+                        <ul class="ag-tasks">
+                            @foreach (var q in quests)
+                            {
+                                var key = QuestKey(cur, q);
+                                <li>@QuestRow(q, key)</li>
+                            }
+                            @foreach (var r in s.Rewards)
+                            {
+                                var key = RewardKey(cur, s.Zone, r);
+                                <li>
+                                    <label class="ag-task @(done.Contains(key) ? "done" : "")">
+                                        <input type="checkbox" checked="@done.Contains(key)" @onchange="() => Toggle(key)" />
+                                        <span>
+                                            <span class="ag-line">@r.Source <em class="ag-tag perm">영구 보상</em></span>
+                                            <small class="perm">@(r.Choice ? "하나 고르기: " : "")@r.Text</small>
+                                        </span>
+                                    </label>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    @if (s.Points.Count > 0)
+                    {
+                        <p class="ag-points">볼거리: @string.Join(", ", s.Points)</p>
+                    }
+                    @if (s.Tip is not null)
+                    {
+                        <p class="ag-tip">@s.Tip</p>
+                    }
+                </li>
+            }
+        </ol>
+
+        var extraQuests = cur.ExtraQuests.Where(q => !hideOptional || !IsExtra(q.Kind)).ToList();
+        @if (cur.ExtraZones.Count > 0 || extraQuests.Count > 0)
+        {
+            <section class="panel ag-extra">
+                <h2>경로 밖 <small>깨는 순서 자료에 없는 지역·퀘스트예요. 필요하면 들르세요</small></h2>
+                @if (cur.ExtraZones.Count > 0)
+                {
+                    <div class="ag-extra-zones">
+                        @foreach (var z in cur.ExtraZones)
+                        {
+                            var zq = z.Quests.Where(q => !hideOptional || !IsExtra(q.Kind)).ToList();
+                            <div class="ag-extra-zone">
+                                <h3>@z.Ko <small>@z.En@(string.IsNullOrEmpty(z.Level) ? "" : $" · Lv {z.Level}")</small></h3>
+                                @if (z.Bosses.Count > 0) { <p class="ag-points">보스: @string.Join(", ", z.Bosses.Select(b => b.Ko))</p> }
+                                <ul class="ag-tasks">
+                                    @foreach (var q in zq)
+                                    {
+                                        var key = QuestKey(cur, q);
+                                        <li>@QuestRow(q, key)</li>
+                                    }
+                                    @foreach (var r in z.Rewards)
+                                    {
+                                        var key = RewardKey(cur, z.Zone, r);
+                                        <li>
+                                            <label class="ag-task @(done.Contains(key) ? "done" : "")">
+                                                <input type="checkbox" checked="@done.Contains(key)" @onchange="() => Toggle(key)" />
+                                                <span><span class="ag-line">@r.Source <em class="ag-tag perm">영구 보상</em></span><small class="perm">@(r.Choice ? "하나 고르기: " : "")@r.Text</small></span>
+                                            </label>
+                                        </li>
+                                    }
+                                </ul>
+                                @if (z.Tip is not null) { <p class="ag-tip">@z.Tip</p> }
+                            </div>
+                        }
+                    </div>
+                }
+                @if (extraQuests.Count > 0)
+                {
+                    <h3 class="ag-kind">어디서 하는지 자료에 없는 퀘스트</h3>
+                    <ul class="ag-tasks ag-cols">
+                        @foreach (var q in extraQuests)
+                        {
+                            var key = QuestKey(cur, q);
+                            <li>@QuestRow(q, key)</li>
+                        }
+                    </ul>
+                }
+            </section>
+        }
+        <p class="tj-help">자료: @data!.Source. 순서는 리그 시작 기준 한 가지 경로예요. 퀘스트 설명은 게임 문구이고, 공략 팁은 직접 쓴 거예요. 체크 상태는 이 브라우저에만 저장돼요.</p>
+    }
+</main>
+
+@code {
+    const string StorageKey = "act-guide-v3";
+
+    static readonly (string Kind, string Label)[] Kinds = [("required", "필수"), ("optional", "선택"), ("ascend", "전직 시험"), ("league", "리그 콘텐츠")];
+    static string KindLabel(string kind) => Kinds.FirstOrDefault(k => k.Kind == kind).Label ?? kind;
+
+    // 선택·리그 퀘스트는 "선택·리그 퀘스트 숨기기"로 함께 숨깁니다.
+    static bool IsExtra(string kind) => kind is "optional" or "league";
+
+    sealed record Boss(string Ko, bool Optional, bool Act);
+    sealed record Reward(string Source, string Text, bool Choice);
+    sealed record Quest(string Slug, string Ko, string Kind, string? Reward, string? Desc, bool Perm);
+    sealed class Step
+    {
+        public string Zone { get; set; } = "";
+        public string Ko { get; set; } = "";
+        public string En { get; set; } = "";
+        public string Level { get; set; } = "";
+        public bool Town { get; set; }
+        public bool Waypoint { get; set; }
+        public bool Revisit { get; set; }
+        public string? Group { get; set; }
+        public string? Tip { get; set; }
+        public List<Boss> Bosses { get; set; } = [];
+        public List<Quest> Quests { get; set; } = [];
+        public List<Reward> Rewards { get; set; } = [];
+        public List<string> Notes { get; set; } = [];
+        public List<string> Points { get; set; } = [];
+    }
+    sealed record ActData(string Id, string Title, List<Step> Steps, List<Step> ExtraZones, List<Quest> ExtraQuests);
+    sealed record GameData(string Id, string Name, List<ActData> Acts);
+    sealed record GuideData(string Source, List<GameData> Games);
+    sealed record Saved(List<string>? Done, bool HideOptional, bool HideDone, string? Game, string? Act);
+    sealed record PermItem(string Key, string Reward, string Source, string Where, int? Step);
+
+    static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
+
+    [SupplyParameterFromQuery(Name = "game")] public string? GameQuery { get; set; }
+
+    GuideData? data;
+    bool loadFailed;
+    string gameId = "poe2";
+    string actId = "a1";
+    readonly HashSet<string> done = [];
+    bool hideOptional;
+    bool hideDone;
+
+    GameData? Game => data?.Games.FirstOrDefault(g => g.Id == gameId) ?? data?.Games.FirstOrDefault();
+    ActData? Act => Game?.Acts.FirstOrDefault(a => a.Id == actId) ?? Game?.Acts.FirstOrDefault();
+
+    string Prefix(ActData act) => $"{Game!.Id}/{act.Id}/";
+    string QuestKey(ActData act, Quest q) => $"{Prefix(act)}q/{q.Slug}";
+    string RewardKey(ActData act, string zone, Reward r) => $"{Prefix(act)}z/{zone}/{r.Source}";
+
+    // 단계 체크 키: 같은 지역을 몇 번째로 가는지로 정해서 자료 순서가 조금 바뀌어도 덜 흔들리게 합니다.
+    string StepKey(ActData act, int index)
+    {
+        var zone = act.Steps[index].Zone;
+        var nth = act.Steps.Take(index).Count(s => s.Zone == zone);
+        return $"{Prefix(act)}s/{zone}#{nth}";
+    }
+
+    RenderFragment QuestRow(Quest q, string key) => __builder =>
+    {
+        <label class="ag-task @(done.Contains(key) ? "done" : "")">
+            <input type="checkbox" checked="@done.Contains(key)" @onchange="() => Toggle(key)" />
+            <span>
+                <span class="ag-line"><b>@q.Ko</b> <em class="ag-tag @q.Kind">@KindLabel(q.Kind)</em></span>
+                @if (q.Reward is not null) { <small class="@(q.Perm ? "perm" : "rew")">보상: @q.Reward</small> }
+                else { <small>보상 없음 (이어지는 퀘스트)</small> }
+                @if (q.Desc is not null) { <small class="ag-desc">@q.Desc</small> }
+            </span>
+        </label>
+    };
+
+    // 영구 보상: 지역 표의 보상 + 영구 능력치를 주는 퀘스트, 경로 순서대로
+    IEnumerable<PermItem> PermItems(ActData act)
+    {
+        for (int i = 0; i < act.Steps.Count; i++)
+        {
+            var s = act.Steps[i];
+            foreach (var r in s.Rewards)
+                yield return new PermItem(RewardKey(act, s.Zone, r), r.Text, r.Source, s.Ko, i + 1);
+            foreach (var q in s.Quests.Where(q => q.Perm && q.Reward is not null && (!hideOptional || !IsExtra(q.Kind))))
+                yield return new PermItem(QuestKey(act, q), q.Reward!, $"{KindLabel(q.Kind)} 퀘스트 {q.Ko}", s.Ko, i + 1);
+        }
+        foreach (var z in act.ExtraZones)
+            foreach (var r in z.Rewards)
+                yield return new PermItem(RewardKey(act, z.Zone, r), r.Text, r.Source, z.Ko, null);
+    }
+
+    // 체크할 항목(퀘스트 + 영구 보상) 중 끝낸 수. 선택·리그 퀘스트를 숨기면 셈에서도 뺍니다.
+    (int Done, int Total) Progress(ActData act)
+    {
+        var keys = AllItems(act).ToList();
+        return (keys.Count(done.Contains), keys.Count);
+    }
+
+    IEnumerable<string> AllItems(ActData act)
+    {
+        foreach (var s in act.Steps.Concat(act.ExtraZones))
+        {
+            foreach (var q in s.Quests.Where(q => !hideOptional || !IsExtra(q.Kind)))
+                yield return QuestKey(act, q);
+            foreach (var r in s.Rewards)
+                yield return RewardKey(act, s.Zone, r);
+        }
+        foreach (var q in act.ExtraQuests.Where(q => !hideOptional || !IsExtra(q.Kind)))
+            yield return QuestKey(act, q);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            data = await Http.GetFromJsonAsync<GuideData>("data/act-guide.json", Options);
+            loadFailed = data is null;
+        }
+        catch
+        {
+            loadFailed = true;
+        }
+        try
+        {
+            var json = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+            if (!string.IsNullOrEmpty(json) && JsonSerializer.Deserialize<Saved>(json, Options) is { } s)
+            {
+                done.UnionWith(s.Done ?? []);
+                hideOptional = s.HideOptional;
+                hideDone = s.HideDone;
+                gameId = s.Game ?? gameId;
+                actId = s.Act ?? actId;
+            }
+        }
+        catch
+        {
+            // 저장된 값이 깨졌으면 처음부터 시작합니다.
+        }
+        // 홈의 게임별 링크(?game=poe1)로 오면 그 게임을 먼저 보여 줍니다.
+        if (!string.IsNullOrEmpty(GameQuery) && GameQuery != gameId && data?.Games.Any(g => g.Id == GameQuery) == true)
+        {
+            gameId = GameQuery;
+            actId = "";
+        }
+        // 저장된 게임·액트가 데이터에 없으면 첫 것으로 맞춥니다.
+        if (Game is { } g)
+            gameId = g.Id;
+        if (Act is { } a)
+            actId = a.Id;
+    }
+
+    async Task SelectGame(string id)
+    {
+        gameId = id;
+        actId = Game?.Acts.FirstOrDefault()?.Id ?? "";
+        await Save();
+    }
+
+    async Task SelectAct(string id)
+    {
+        actId = id;
+        await Save();
+    }
+
+    async Task Toggle(string key)
+    {
+        if (!done.Remove(key))
+            done.Add(key);
+        await Save();
+    }
+
+    // 단계를 체크하면 그 단계의 퀘스트·보상도 함께 체크하고, 풀면 함께 풉니다.
+    async Task ToggleStep(ActData act, int index)
+    {
+        var s = act.Steps[index];
+        var keys = s.Quests.Select(q => QuestKey(act, q)).Concat(s.Rewards.Select(r => RewardKey(act, s.Zone, r))).ToList();
+        var key = StepKey(act, index);
+        if (done.Remove(key))
+            done.ExceptWith(keys);
+        else
+        {
+            done.Add(key);
+            done.UnionWith(keys);
+        }
+        await Save();
+    }
+
+    async Task ToggleOptional()
+    {
+        hideOptional = !hideOptional;
+        await Save();
+    }
+
+    async Task ToggleHideDone()
+    {
+        hideDone = !hideDone;
+        await Save();
+    }
+
+    async Task Reset()
+    {
+        if (Game is null || Act is null)
+            return;
+        if (!await JS.InvokeAsync<bool>("confirm", $"{Game.Name} {Act.Title}의 체크를 모두 지울까요?"))
+            return;
+        var prefix = Prefix(Act);
+        done.RemoveWhere(k => k.StartsWith(prefix, StringComparison.Ordinal));
+        await Save();
+    }
+
+    async Task Save()
+    {
+        try
+        {
+            var saved = new Saved(done.ToList(), hideOptional, hideDone, gameId, actId);
+            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey, JsonSerializer.Serialize(saved, Options));
+        }
+        catch
+        {
+            // 사생활 보호 모드 등으로 저장이 막혀도 화면은 그대로 씁니다.
+        }
+    }
+}

@@ -1,0 +1,5588 @@
+{
+ "source": "poe2db.tw·poedb.tw 한국어판 액트 표, 순서는 poe2db 위키 공략 제목·exile-leveling 경로 (2026-12-07)",
+ "games": [
+  {
+   "id": "poe2",
+   "name": "PoE 2",
+   "acts": [
+    {
+     "id": "a1",
+     "title": "액트 1",
+     "steps": [
+      {
+       "zone": "The_Riverbank",
+       "ko": "강둑",
+       "en": "The Riverbank",
+       "level": "1",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Reaching_Clearfell",
+         "ko": "클리어펠을 향해",
+         "kind": "required",
+         "reward": "미가공 스킬 젬 (1레벨)",
+         "desc": "다친 남자가 말하길 수석 방아꾼이 일꾼들 사이에서 돌고 있는 병에 대해 경고하기 위해 클리어펠로 향했다고 합니다. 방아꾼을 찾고 클리어펠에 피신하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Clearfell_Encampment",
+       "ko": "클리어펠 야영지",
+       "en": "Clearfell Encampment",
+       "level": "15",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Clearfell",
+       "ko": "클리어펠",
+       "en": "Clearfell",
+       "level": "2",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "썩은 무리의 베이라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "썩은 무리의 베이라",
+         "text": "냉기 저항 +10%",
+         "choice": false
+        }
+       ],
+       "points": [
+        "수수께끼의 야영지"
+       ]
+      },
+      {
+       "zone": "Mud_Burrow",
+       "ko": "진흙 토굴",
+       "en": "Mud Burrow",
+       "level": "3",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "포식자",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Treacherous_Ground",
+         "ko": "변덕스러운 대지",
+         "kind": "optional",
+         "reward": "100 Gold, 미가공 보조 젬",
+         "desc": "에조미어인들이 다시 안전하게 클리어펠 밖으로 떠날 수 있도록 진흙 토굴에 있는 포식자를 찾아 처치하십시오.",
+         "perm": false
+        }
+       ],
+       "tip": "웨이포인트가 없는 막다른 지역이에요. 보조 젬이 급하지 않으면 건너뛰어도 돼요."
+      },
+      {
+       "zone": "The_Grelwood",
+       "ko": "그렐우드",
+       "en": "The Grelwood",
+       "level": "4",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "가시나무망령",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "잊혀진 마녀 아리아그네",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "points": [
+        "영혼의 나무",
+        "마녀 오두막",
+        "잊혀진 마녀 아리아그네"
+       ],
+       "tip": "마녀 아리아그네는 순간이동·냉기·저주가 잦아서 저레벨에서 어려울 수 있어요. 오두막 가마솥은 처치하지 않아도 열려요."
+      },
+      {
+       "zone": "The_Red_Vale",
+       "ko": "붉은 계곡",
+       "en": "The Red Vale",
+       "level": "5",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "녹왕",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "tip": "녹 오벨리스크 3개를 활성화하면 세 번째에서 녹왕이 나와요. 허리띠 3개를 마을의 렌리에게 가져가세요."
+      },
+      {
+       "zone": "The_Grelwood",
+       "ko": "그렐우드",
+       "en": "The Grelwood",
+       "level": "4",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "가시나무망령",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Secrets_in_the_Dark",
+         "ko": "어둠 속의 비밀",
+         "kind": "required",
+         "reward": "룬 각인 가시",
+         "desc": "클리어펠을 지나 그렐우드로 가서, 백작이 부하들을 이곳으로 데려왔던 밤에 대한 단서를 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Grim_Tangle",
+       "ko": "으스스한 덩굴",
+       "en": "The Grim Tangle",
+       "level": "6",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "썩은 드루이드",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "points": [
+        "노후한 룬석"
+       ]
+      },
+      {
+       "zone": "Cemetery_of_the_Eternals",
+       "ko": "영원한 자의 공동묘지",
+       "en": "Cemetery of the Eternals",
+       "level": "7",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "고대 유적"
+       ],
+       "tip": "능묘와 무덤의 열쇠 조각 2개를 모아 추모의 문을 여세요. 어느 쪽을 먼저 가도 상관없어요."
+      },
+      {
+       "zone": "Tomb_of_the_Consort",
+       "ko": "배우자의 무덤",
+       "en": "Tomb of the Consort",
+       "level": "8",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "집정관의 배우자 아시니아",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "교전 중인 발견물"
+       ]
+      },
+      {
+       "zone": "Mausoleum_of_the_Praetor",
+       "ko": "집정관의 능묘",
+       "en": "Mausoleum of the Praetor",
+       "level": "8",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "영원의 집정관 드레이븐",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "잊혀진 재물"
+       ]
+      },
+      {
+       "zone": "Cemetery_of_the_Eternals",
+       "ko": "영원한 자의 공동묘지",
+       "en": "Cemetery of the Eternals",
+       "level": "7",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "끝없는 한탄의 라클란",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Sorrow_Among_Stones",
+         "ko": "돌들 사이의 슬픔",
+         "kind": "required",
+         "reward": "미가공 보조 젬",
+         "desc": "라클란이 가족을 구하기 위해 추모의 문의 열쇠를 찾아 달라고 했습니다. 배우자의 무덤과 능묘에서 드레이븐과 그의 배우자를 찾으십시오.",
+         "perm": false
+        },
+        {
+         "slug": "The_Mysterious_Shade",
+         "ko": "수수께끼의 그늘",
+         "kind": "required",
+         "desc": "으스스한 덩굴을 지나가는 길을 막고 있는 뿌리를 찾았습니다. 지금은 통과할 수가 없습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Hunting_Grounds",
+       "ko": "사냥터",
+       "en": "Hunting Grounds",
+       "level": "10",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "까마귀종",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Hunt_Begins",
+         "ko": "사냥의 시작",
+         "kind": "optional",
+         "desc": "사냥터에 있는 아즈메리 사냥꾼 델윈과 대화하십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "까마귀종",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "의식 제단",
+        "드라이어드의 의식",
+        "야생 룬석"
+       ],
+       "tip": "몬스터가 강한 지역이에요. 프레이쏜을 오검 농지보다 먼저 들르면 정신력 보상을 일찍 받아요."
+      },
+      {
+       "zone": "Freythorn",
+       "ko": "프레이쏜",
+       "en": "Freythorn",
+       "level": "11",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "연무 속의 왕",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Ominous_Altars",
+         "ko": "불길한 제단",
+         "kind": "optional",
+         "reward": "루비 호신부",
+         "desc": "묘지 너머에 있는 사냥터 위에서 프레이쏜을 찾으십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "연무 속의 왕",
+         "text": "정신력 +30",
+         "choice": false
+        }
+       ],
+       "tip": "작은 의식 제단 3개를 정화한 뒤 큰 제단에서 의식을 시작하세요. 보라색 표식이면 계속 움직이고, 빨간색 표식이면 멈춰 있어야 얼지 않아요."
+      },
+      {
+       "zone": "Ogham_Farmlands",
+       "ko": "오검 농지",
+       "en": "Ogham Farmlands",
+       "level": "12",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Lost_Lute",
+         "ko": "잃어버린 류트",
+         "kind": "optional",
+         "reward": "특화의 서, 패시브 스킬 포인트 2포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "우나가 오검 농지에 있는 집에 두고 온 류트를 찾아 달라고 부탁했습니다. 농지로 가서 류트를 찾아보십시오.",
+         "perm": true
+        }
+       ],
+       "rewards": [
+        {
+         "source": "우나의 오두막",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "우나의 오두막",
+        "수수께끼의 원무늬",
+        "드러난 룬석"
+       ],
+       "tip": "우나의 오두막에서 류트를 찾아 마을의 우나에게 가져가세요."
+      },
+      {
+       "zone": "Ogham_Village",
+       "ko": "오검 마을",
+       "en": "Ogham Village",
+       "level": "13",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "사형 집행자",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Trail_of_Corruption",
+         "ko": "타락의 흔적",
+         "kind": "required",
+         "reward": "미가공 스킬 젬 Level 5",
+         "desc": "우나가 마을로 가려면 사냥터를 통과하라고 했습니다. 묘지로 돌아가서 사냥터에 들어가십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Finding_the_Forge",
+         "ko": "대장간 찾기",
+         "kind": "optional",
+         "desc": "클리어펠 야영지에 있는 렌리와 대화하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "렌리의 작업장",
+        "대장장이 상자"
+       ],
+       "tip": "렌리의 대장장이 도구를 찾아 주세요. 사형 집행자의 내려찍기는 아주 아프니 동작을 보고 구르기로 피하세요."
+      },
+      {
+       "zone": "The_Manor_Ramparts",
+       "ko": "저택 성벽",
+       "en": "The Manor Ramparts",
+       "level": "14",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "교수대"
+       ]
+      },
+      {
+       "zone": "Ogham_Manor",
+       "ko": "오검 저택",
+       "en": "Ogham Manor",
+       "level": "15",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "지오너 백작",
+         "optional": false,
+         "act": true
+        },
+        {
+         "ko": "살아있는 의례 양초덩어리",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Mad_Wolf_of_Ogham",
+         "ko": "오검의 미친 늑대",
+         "kind": "required",
+         "reward": "미가공 보조 젬",
+         "desc": "레이티스가 저택으로 들어가는 길을 찾아서 지오너 백작을 처단해 달라고 부탁했습니다.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "살아있는 의례 양초덩어리",
+         "text": "생명력 최대치 +20",
+         "choice": false
+        }
+       ],
+       "tip": "지오너는 체력 절반 아래에서 안개 속으로 숨었다가 덤벼들어요. 안개 중에 나오는 몬스터로 플라스크를 채우세요."
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "사라진 지하 묘지",
+       "en": "Lost Catacombs",
+       "level": "12",
+       "town": false,
+       "waypoint": false,
+       "zone": "Lost_Catacombs"
+      },
+      {
+       "ko": "뿌리 동혈",
+       "en": "Root Hollow",
+       "level": "15",
+       "town": false,
+       "waypoint": false,
+       "zone": "Root_Hollow",
+       "bosses": [
+        {
+         "ko": "두건 쓴 자의 요청",
+         "optional": true,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "Blank_Runes",
+       "ko": "빈 룬",
+       "kind": "league",
+       "reward": "하위 사막 룬",
+       "perm": false
+      },
+      {
+       "slug": "Cracks_in_the_Earth",
+       "ko": "땅에 생긴 균열",
+       "kind": "league",
+       "reward": "100 Gold, 미가공 보조 젬",
+       "perm": false
+      },
+      {
+       "slug": "Ancient_Beacons",
+       "ko": "고대 등대",
+       "kind": "league",
+       "desc": "몬스터에 에워싸인 고대 등대를 발견했습니다. 몬스터들을 쓰러뜨려 등대에 제물로 바치십시오.",
+       "perm": false
+      },
+      {
+       "slug": "The_Runeseeker",
+       "ko": "룬 탐구자",
+       "kind": "league",
+       "reward": "베리시움 x30",
+       "desc": "남자를 도와주십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Grim_Portents",
+       "ko": "음울한 전조",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Grave_Tidings",
+       "ko": "엄중한 소식",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title": "액트 2",
+     "steps": [
+      {
+       "zone": "Vastiri_Outskirts",
+       "ko": "바스티리 외곽",
+       "en": "Vastiri Outskirts",
+       "level": "16",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "토성파괴자",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Earning_Passage",
+         "ko": "통행의 자격",
+         "kind": "required",
+         "reward": "200 Gold, 미가공 스킬 젬 Level 5",
+         "desc": "두건 쓴 자와 앞으로 해야 할 일에 대해 이야기하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ardura_Caravan",
+       "ko": "아르듀라 카라반",
+       "en": "The Ardura Caravan",
+       "level": "32",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Mawdun_Quarry",
+       "ko": "모둔 채석장",
+       "en": "Mawdun Quarry",
+       "level": "17",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "땜장이의 도구",
+        "파리둔 전쟁 은닉함"
+       ]
+      },
+      {
+       "zone": "Mawdun_Mine",
+       "ko": "모둔 광산",
+       "en": "Mawdun Mine",
+       "level": "18",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "공포의 기술자 룻자",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "에센스"
+       ]
+      },
+      {
+       "zone": "The_Halani_Gates",
+       "ko": "할라니 관문",
+       "en": "The Halani Gates",
+       "level": "20",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "전방 지휘 막사"
+       ]
+      },
+      {
+       "zone": "Traitors_Passage",
+       "ko": "배반자의 통로",
+       "en": "Traitors Passage",
+       "level": "19",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "배반자 발바라",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "points": [
+        "종 상자"
+       ]
+      },
+      {
+       "zone": "The_Halani_Gates",
+       "ko": "할라니 관문",
+       "en": "The Halani Gates",
+       "level": "20",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "일어난 왕 자만라",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "꿰뚫는 자 림",
+         "optional": true,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Mastodon_Badlands",
+       "ko": "마스토돈 불모지",
+       "en": "Mastodon Badlands",
+       "level": "21",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "뼈의 성소",
+        "심연"
+       ]
+      },
+      {
+       "zone": "The_Bone_Pits",
+       "ko": "뼈 구덩이",
+       "en": "The Bone Pits",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "죽음군주 이크탑",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "고대의 군상 에크밥",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "A_Theft_of_Ivory",
+         "ko": "상아 도둑",
+         "kind": "required",
+         "reward": "400 Gold, 미가공 보조 젬",
+         "desc": "사막 지도를 사용해 마스토돈 불모지로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "보존된 증인"
+       ]
+      },
+      {
+       "zone": "Keth",
+       "ko": "케스",
+       "en": "Keth",
+       "level": "21",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "위압자 여왕 카발라",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "위압자 여왕 카발라",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "버려진 성소",
+        "나타나는 팔"
+       ]
+      },
+      {
+       "zone": "The_Lost_City",
+       "ko": "잃어버린 도시",
+       "en": "The Lost City",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "회랑",
+        "황금 무덤"
+       ]
+      },
+      {
+       "zone": "Buried_Shrines",
+       "ko": "묻힌 성소",
+       "en": "Buried Shrines",
+       "level": "23",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "버림받은 아들 아자리안",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_City_of_Seven_Waters",
+         "ko": "일곱 갈래 물의 도시",
+         "kind": "required",
+         "reward": "400 Gold, 미가공 보조 젬",
+         "desc": "사막 지도를 사용해 케스로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "보호받는 석관",
+        "원소 공물"
+       ]
+      },
+      {
+       "zone": "Valley_of_the_Titans",
+       "ko": "거신의 계곡",
+       "en": "Valley of the Titans",
+       "level": "21",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Ancient_Vows",
+         "ko": "고대의 맹세",
+         "kind": "optional",
+         "desc": "제단에 넣을 만한 것을 찾으십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "메달리온",
+         "text": "호신부 충전량 30% 증가, 호신부 슬롯 +1개 / 호신부 효과 지속시간 30% 증가, 호신부 슬롯 +1개",
+         "choice": true
+        }
+       ],
+       "points": [
+        "메달리온",
+        "심연",
+        "에센스"
+       ]
+      },
+      {
+       "zone": "The_Titan_Grotto",
+       "ko": "거신 석굴",
+       "en": "The Titan Grotto",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "거상 잘마라트",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "A_Crown_of_Stone",
+         "ko": "돌의 왕관",
+         "kind": "required",
+         "reward": "400 Gold, 미가공 보조 젬",
+         "desc": "사막 지도를 사용해 거신의 계곡으로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "거신들의 보물",
+        "거신의 몰락"
+       ]
+      },
+      {
+       "zone": "Deshar",
+       "ko": "데샤르",
+       "en": "Deshar",
+       "level": "28",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Traditions_Toll",
+         "ko": "관례의 대가",
+         "kind": "optional",
+         "reward": "특화의 서, 패시브 스킬 포인트 2포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "데샤르로 오는 길에 지나친 버려진 로아를 보면, 마라케스 사람이 이곳에서 곤경에 처한 듯합니다.",
+         "perm": true
+        }
+       ],
+       "rewards": [
+        {
+         "source": "마지막 편지",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "마지막 편지",
+        "감시하는 쌍둥이",
+        "잊혀진 동혈",
+        "수호하는 손"
+       ]
+      },
+      {
+       "zone": "Path_of_Mourning",
+       "ko": "통곡의 길",
+       "en": "Path of Mourning",
+       "level": "29",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "움직이는 화병"
+       ]
+      },
+      {
+       "zone": "The_Spires_of_Deshar",
+       "ko": "데샤르의 첨탑",
+       "en": "The Spires of Deshar",
+       "level": "30",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "모독자 토르 굴",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "가루칸의 자매들",
+         "text": "번개 저항 +10%",
+         "choice": false
+        }
+       ],
+       "points": [
+        "가루칸의 자매들"
+       ]
+      },
+      {
+       "zone": "Dreadnought",
+       "ko": "드레드노트",
+       "en": "Dreadnought",
+       "level": "31",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "흉물 자만라",
+         "optional": false,
+         "act": true
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Trail_of_Corruption",
+         "ko": "타락의 흔적",
+         "kind": "required",
+         "reward": "미가공 스킬 젬 Level 7, 바스티리의 뿔피리",
+         "desc": "아르듀라 카라반을 탑승했습니다. 두건 쓴 자와 대화해서 다음 계획에 대한 정보를 알아보십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "무광의 통로",
+       "en": "Lightless Passage",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "zone": "Lightless_Passage",
+       "bosses": [
+        {
+         "ko": "잊힌 사람들의 돌격병",
+         "optional": true,
+         "act": false
+        }
+       ]
+      },
+      {
+       "ko": "영혼의 우물",
+       "en": "The Well of Souls",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "zone": "The_Well_of_Souls"
+      },
+      {
+       "ko": "세케마의 시련",
+       "en": "Trial of the Sekhemas",
+       "level": "22",
+       "town": false,
+       "waypoint": true,
+       "zone": "Trial_of_the_Sekhemas",
+       "bosses": [
+        {
+         "ko": "전직 시험",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Ascent_to_Power",
+         "ko": "힘의 상승",
+         "kind": "ascend",
+         "reward": "단지 유물, 발바라의 바리야",
+         "desc": "아르듀라 마라케스에게 문제가 생겼습니다. 세케마 아살라를 도와 적과 싸우고 관문을 여십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "ko": "거신의 두개골",
+       "en": "Skull of the Titan",
+       "level": "28",
+       "town": false,
+       "waypoint": true,
+       "zone": "Skull_of_the_Titan"
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Forgotten_Prisoner",
+       "ko": "잊혀진 포로",
+       "kind": "required",
+       "perm": false
+      },
+      {
+       "slug": "Back_in_the_Bottle",
+       "ko": "다시 병 속으로",
+       "kind": "required",
+       "perm": false
+      },
+      {
+       "slug": "The_Well_of_Souls",
+       "ko": "영혼의 우물",
+       "kind": "league",
+       "desc": "심연 균열의 원인을 찾으십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Ancient_Beacons",
+       "ko": "고대 등대",
+       "kind": "league",
+       "desc": "몬스터에 에워싸인 고대 등대를 발견했습니다. 몬스터들을 쓰러뜨려 등대에 제물로 바치십시오.",
+       "perm": false
+      },
+      {
+       "slug": "The_Runeseeker",
+       "ko": "룬 탐구자",
+       "kind": "league",
+       "desc": "지역을 수색해 룬석을 더 찾으십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Desert_Omens",
+       "ko": "사막의 징조",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Ash_and_Bone",
+       "ko": "재와 뼈",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "title": "액트 3",
+     "steps": [
+      {
+       "zone": "Sandswept_Marsh",
+       "ko": "모래에 휩쓸린 습지",
+       "en": "Sandswept Marsh",
+       "level": "33",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "뿌리준설자",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "points": [
+        "매달린 나무",
+        "오로크 모닥불"
+       ]
+      },
+      {
+       "zone": "Ziggurat_Encampment",
+       "ko": "지구라트 야영지",
+       "en": "Ziggurat Encampment",
+       "level": "44",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Jungle_Ruins",
+       "ko": "밀림 유적",
+       "en": "Jungle Ruins",
+       "level": "34",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "강력한 은빛주먹",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "강력한 은빛주먹",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "곤경에 처한 야영지",
+        "바알 등대",
+        "경고"
+       ]
+      },
+      {
+       "zone": "The_Venom_Crypts",
+       "ko": "독액 지하실",
+       "en": "The Venom Crypts",
+       "level": "35",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Slithering_Dead",
+         "ko": "기어가는 망자",
+         "kind": "optional",
+         "reward": "돌의 독액 영약, 숙련공의 오브",
+         "desc": "세르비가 오로크에 대해 이야기해 주었습니다. 그 독의 근원을 찾으십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "독액 영약",
+         "text": "기절 한계치 25% 증가 / 원소 상태 이상 한계치 30% 증가 / 마나 재생 속도 25% 증가",
+         "choice": true
+        }
+       ],
+       "points": [
+        "오로크 독",
+        "독액 영약",
+        "심연",
+        "바알 등대",
+        "유예"
+       ]
+      },
+      {
+       "zone": "Infested_Barrens",
+       "ko": "들끓는 불모지",
+       "en": "Infested Barrens",
+       "level": "35",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "곤경에 처한 야영지",
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "The_Azak_Bog",
+       "ko": "아자크 습지대",
+       "en": "The Azak Bog",
+       "level": "40",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "습지대 마녀 이그나그두크",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Tribal_Vengeance",
+         "ko": "부족의 복수",
+         "kind": "optional",
+         "reward": "해동 호신부",
+         "desc": "세르비가 습지대 마녀 이그나그두크를 쓰러뜨리고 마녀가 훔쳐 간 부족 아이들의 영혼을 해방해 달라고 부탁했습니다. 아자크 마을은 수로 너머에서 찾을 수 있습니다.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "습지대 마녀 이그나그두크",
+         "text": "정신력 +30",
+         "choice": false
+        }
+       ],
+       "points": [
+        "엉터리 흉내"
+       ]
+      },
+      {
+       "zone": "Chimeral_Wetlands",
+       "ko": "키메랄 습지대",
+       "en": "Chimeral Wetlands",
+       "level": "36",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "키메라 자이클루시언",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Trials_of_Chaos",
+         "ko": "혼돈의 시련",
+         "kind": "ascend",
+         "reward": "키메랄 새겨진 결전",
+         "desc": "새겨진 결전을 혼돈의 사원으로 가져가서 혼돈의 시련에 참여하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "황폐한 야영지",
+        "맹독성 꽃",
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "Jiquanis_Machinarium",
+       "ko": "지콰니의 기계실",
+       "en": "Jiquanis Machinarium",
+       "level": "37",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "잔류하는 검은턱",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "잔류하는 검은턱",
+         "text": "화염 저항 +10%",
+         "choice": false
+        }
+       ]
+      },
+      {
+       "zone": "Jiquanis_Sanctum",
+       "ko": "지콰니의 지성소",
+       "en": "Jiquanis Sanctum",
+       "level": "38",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "핵의 간수 지코아틀",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "파콰테의 장치",
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "The_Matlan_Waterways",
+       "ko": "마틀란 수로",
+       "en": "The Matlan Waterways",
+       "level": "39",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "운하 지렛대",
+        "나라그의 오두막",
+        "바알 등대",
+        "엄중한 발견"
+       ]
+      },
+      {
+       "zone": "The_Drowned_City",
+       "ko": "물에 잠긴 도시",
+       "en": "The Drowned City",
+       "level": "40",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Molten_Vault",
+       "ko": "녹아내린 금고",
+       "en": "The Molten Vault",
+       "level": "41",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "제련 장인 메크툴",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Treasures_of_Utzaal",
+         "ko": "웃자알의 보물",
+         "kind": "optional",
+         "reward": "1000 Gold, 미가공 스킬 젬 Level 11, 숙련공의 오브",
+         "desc": "오즈월드가 원숭이 조각상이 있는 건물이 없는지 잘 보라고 했습니다. 녹아내린 금고를 찾아보십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "마그마 흐름",
+        "식은 다리"
+       ]
+      },
+      {
+       "zone": "Apex_of_Filth",
+       "ko": "오물의 정점",
+       "en": "Apex of Filth",
+       "level": "41",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "오물의 여왕",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "부글대는 휴식"
+       ]
+      },
+      {
+       "zone": "Temple_of_Kopec",
+       "ko": "코펙의 사원",
+       "en": "Temple of Kopec",
+       "level": "42",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "태양의 고위 사제 케출리",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Utzaal",
+       "ko": "웃자알",
+       "en": "Utzaal",
+       "level": "43",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "바이퍼 나푸앗지",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "카오스 조각상",
+        "기이한 재물"
+       ]
+      },
+      {
+       "zone": "Aggorat",
+       "ko": "아고라트",
+       "en": "Aggorat",
+       "level": "44",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "rewards": [
+        {
+         "source": "피의 희생",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "피의 희생",
+        "손상되지 않은 핵",
+        "기이한 재물"
+       ]
+      },
+      {
+       "zone": "The_Black_Chambers",
+       "ko": "검은 내실",
+       "en": "The Black Chambers",
+       "level": "45",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "왕실 마석학자 도리아니",
+         "optional": false,
+         "act": true
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Legacy_of_the_Vaal",
+         "ko": "바알의 유산",
+         "kind": "required",
+         "reward": "경로석 (1등급)",
+         "desc": "두건 쓴 자와 앞으로 해야 할 일에 대해 이야기하십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "신비한 피난처",
+       "en": "Mystic Refuge",
+       "level": "35",
+       "town": false,
+       "waypoint": true,
+       "zone": "Mystic_Refuge"
+      },
+      {
+       "ko": "혼돈의 시련 · 혼돈의 사원",
+       "en": "The Trial of Chaos · The Temple of Chaos",
+       "level": "38",
+       "town": false,
+       "waypoint": true,
+       "zone": "The_Trial_of_Chaos"
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "Ancient_Beacons",
+       "ko": "고대 등대",
+       "kind": "league",
+       "desc": "몬스터에 에워싸인 고대 등대를 발견했습니다. 몬스터들을 쓰러뜨려 등대에 제물로 바치십시오.",
+       "perm": false
+      },
+      {
+       "slug": "The_Runeseeker",
+       "ko": "룬 탐구자",
+       "kind": "league",
+       "desc": "지역을 수색해 룬석을 더 찾으십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Savage_Wilds",
+       "ko": "가차 없는 대자연",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Blood_Offerings",
+       "ko": "피의 공물",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "title": "액트 4",
+     "steps": [
+      {
+       "zone": "Kingsmarch",
+       "ko": "킹스마치",
+       "en": "Kingsmarch",
+       "level": "53",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Isle_of_Kin",
+       "ko": "혈족의 섬",
+       "en": "Isle of Kin",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Blind_Beast",
+         "ko": "눈먼 짐승",
+         "kind": "optional",
+         "reward": "아황산염 물약, 미가공 스킬 젬 Level 12",
+         "perm": false
+        }
+       ],
+       "points": [
+        "찢어진 지도 조각",
+        "몰락한 광산",
+        "야수 우리"
+       ]
+      },
+      {
+       "zone": "Volcanic_Warrens",
+       "ko": "화산 땅굴",
+       "en": "Volcanic Warrens",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "혈족의 군주 크루톡",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Land_of_the_Kin",
+         "ko": "혈족의 땅",
+         "kind": "required",
+         "desc": "혈족의 섬 심장부에 뭔가 어두운 것이 있습니다. 섬을 수색해서 답을 찾으십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "마그마 쌍둥이"
+       ]
+      },
+      {
+       "zone": "Kedge_Bay",
+       "ko": "닻의 만",
+       "en": "Kedge Bay",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "points": [
+        "찢어진 지도 조각"
+       ]
+      },
+      {
+       "zone": "Journeys_End",
+       "ko": "여정의 끝",
+       "en": "Journeys End",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "하틀린 선장",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Dark_Mists",
+         "ko": "어둑한 안개",
+         "kind": "league",
+         "reward": "베리시움 가시",
+         "desc": "마코루와 대화하여 닻의 만으로 이동하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Abandoned_Prison",
+       "ko": "버려진 감옥",
+       "en": "Abandoned Prison",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "rewards": [
+        {
+         "source": "정의의 여신",
+         "text": "플라스크로 회복하는 생명력 30% 증가 / 플라스크로 얻는 마나 회복 30% 증가",
+         "choice": true
+        }
+       ],
+       "points": [
+        "병기 창고",
+        "잊혀진 감방",
+        "정의의 여신"
+       ]
+      },
+      {
+       "zone": "Solitary_Confinement",
+       "ko": "독방 감금실",
+       "en": "Solitary Confinement",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "포로",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Abandoned_Prison",
+         "ko": "버려진 감옥",
+         "kind": "optional",
+         "reward": "호박 목걸이, 미가공 스킬 젬 Level 12",
+         "desc": "영원한 제국이 건설한 감옥을 찾았습니다. 안은 매우 수상쩍습니다. 동굴을 탐험하여 답을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Eye_of_Hinekora",
+       "ko": "히네코라의 눈",
+       "en": "Eye of Hinekora",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "rewards": [
+        {
+         "source": "나발리의 휴식처",
+         "text": "최대 마나 5% 증가",
+         "choice": false
+        }
+       ],
+       "points": [
+        "나발리의 휴식처"
+       ]
+      },
+      {
+       "zone": "Halls_of_the_Dead",
+       "ko": "죽음의 전당",
+       "en": "Halls of the Dead",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "하얀 야마",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "하얀 야마",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        },
+        {
+         "source": "선조 문신",
+         "text": "민첩 +5 / 번개 저항 +5% / 지능 +5 / 냉기 저항 +5% / 힘 +5 / 화염 저항 +5%",
+         "choice": true
+        }
+       ],
+       "points": [
+        "선조 문신"
+       ]
+      },
+      {
+       "zone": "Whakapanu_Island",
+       "ko": "와카파누 섬",
+       "en": "Whakapanu Island",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "거대한 백색 괴수",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Tribal_Medicine",
+         "ko": "부족의 의술",
+         "kind": "optional",
+         "reward": "카옴의 가르침",
+         "desc": "응가카누를 탐험하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "공포의 게",
+        "찢어진 지도 조각"
+       ]
+      },
+      {
+       "zone": "Singing_Caverns",
+       "ko": "노래하는 암굴",
+       "en": "Singing Caverns",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "죽음의 노래 디아모라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Whakapanu_Island",
+         "ko": "와카파누 섬",
+         "kind": "optional",
+         "reward": "미가공 스킬 젬 Level 12",
+         "desc": "이 섬은 꽤 푸르러 보입니다. 와카파누 섬을 탐험하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "부르는 조개",
+        "해안선 은신처"
+       ]
+      },
+      {
+       "zone": "Shrike_Island",
+       "ko": "때까치 섬",
+       "en": "Shrike Island",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "하늘의 재앙",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Shrike_Island",
+         "ko": "때까치 섬",
+         "kind": "required",
+         "reward": "루비 반지, 미가공 스킬 젬 Level 12",
+         "desc": "때까치 섬을 탐험하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "찢어진 지도 조각"
+       ]
+      },
+      {
+       "zone": "Arastas",
+       "ko": "아라스타스",
+       "en": "Arastas",
+       "level": "52",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "구원자의 손 토르비안",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Utopia",
+         "ko": "유토피아",
+         "kind": "required",
+         "desc": "아라스타스로 이동하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Excavation",
+       "ko": "발굴터",
+       "en": "The Excavation",
+       "level": "52",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "유토피아의 첫 번째 전령, 베네딕투스",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Ngakanu",
+       "ko": "응가카누",
+       "en": "Ngakanu",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Heart_of_the_Tribe",
+       "ko": "부족의 심장부",
+       "en": "Heart of the Tribe",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "부족장 타바카이",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Search",
+         "ko": "탐색",
+         "kind": "required",
+         "reward": "용선 증서",
+         "desc": "킹스마치에 도착했습니다. 도리아니와 대화하여 당신이 이곳에 온 이유를 알아보십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "회관"
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "선조들의 심판",
+       "en": "Trial of the Ancestors",
+       "level": "51",
+       "town": false,
+       "waypoint": true,
+       "zone": "Trial_of_the_Ancestors",
+       "quests": [
+        {
+         "slug": "Tawhoas_Test",
+         "ko": "타호아의 시험",
+         "kind": "optional",
+         "reward": "타호아의 민첩 문신",
+         "desc": "타호아의 시험을 완료하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Tasalios_Test",
+         "ko": "타살리오의 시험",
+         "kind": "optional",
+         "reward": "타살리오의 지능 문신",
+         "desc": "타살리오의 시험을 완료하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Ngamahus_Test",
+         "ko": "나마후의 시험",
+         "kind": "optional",
+         "reward": "나마후의 힘 문신",
+         "desc": "나마후의 시험을 완료하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "ko": "약탈의 거점",
+       "en": "Plunders Point",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "zone": "Plunders_Point"
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Runeseeker",
+       "ko": "룬 탐구자",
+       "kind": "league",
+       "reward": "베리시움 x300",
+       "desc": "패로우와 대화하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Trial_of_the_Ancestors",
+       "ko": "선조들의 심판",
+       "kind": "league",
+       "reward": "히네코라의 문신",
+       "desc": "근처에 마티키라는 남자가 갇혀 있었습니다. 사이렌을 쓰러뜨리자 그가 풀려났습니다. 마티키와 대화하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Greater_Blank_Runes",
+       "ko": "상위 빈 룬",
+       "kind": "league",
+       "reward": "상위 사막 룬",
+       "perm": false
+      },
+      {
+       "slug": "Siren_Pearl",
+       "ko": "사이렌 진주",
+       "kind": "optional",
+       "reward": "진줏빛 목걸이",
+       "perm": false
+      },
+      {
+       "slug": "Siege_of_Oriath",
+       "ko": "오리아스 공성전",
+       "kind": "league",
+       "reward": "특화의 서",
+       "desc": "킹스마치에서 두건 쓴 자와 대화하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Hostile_Takeover",
+       "ko": "적대적 영역",
+       "kind": "league",
+       "desc": "은신처를 마련하기에 적당한 위치를 찾으십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Fate_of_the_Vaal",
+       "ko": "바알의 운명",
+       "kind": "league",
+       "desc": "도리아니와 알바를 소환하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Blood_in_the_Water",
+       "ko": "물속의 피",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Tidal_Omens",
+       "ko": "파도에 실려 오는 징조",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "interlude",
+     "title": "막간 이야기",
+     "steps": [
+      {
+       "zone": "The_Refuge",
+       "ko": "피난처",
+       "en": "The Refuge",
+       "level": "64",
+       "town": true,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주"
+      },
+      {
+       "zone": "Scorched_Farmlands",
+       "ko": "그을린 농지",
+       "en": "Scorched Farmlands",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "bosses": [
+        {
+         "ko": "하얀 수의의 이졸데",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "검은 화염의 헬드라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "의식"
+       ]
+      },
+      {
+       "zone": "Stones_of_Serle",
+       "ko": "세를의 두름돌",
+       "en": "Stones of Serle",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "bosses": [
+        {
+         "ko": "연무의 칼날 시오라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "탐험",
+        "심연"
+       ]
+      },
+      {
+       "zone": "The_Blackwood",
+       "ko": "검은 숲",
+       "en": "The Blackwood",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "points": [
+        "어두운 징조"
+       ]
+      },
+      {
+       "zone": "Holten",
+       "ko": "홀튼",
+       "en": "Holten",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "bosses": [
+        {
+         "ko": "더럽혀진 서약의 시그버트",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "산산이 조각난 신념의 고드윈",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "points": [
+        "뱃사공",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Wolvenhold",
+       "ko": "울븐홀드",
+       "en": "Wolvenhold",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "bosses": [
+        {
+         "ko": "죽음의 간수 오스윈",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "죽음의 간수 오스윈",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "의식"
+       ]
+      },
+      {
+       "zone": "Holten_Estate",
+       "ko": "홀튼 영지",
+       "en": "Holten Estate",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "홀튼의 저주",
+       "bosses": [
+        {
+         "ko": "테인 울프릭",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "여인 엘스위트",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Recruit_the_Ezomytes",
+         "ko": "에조미어인 모집",
+         "kind": "required",
+         "desc": "두건 쓴 자와 대화하여 오검으로 이동하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Khari_Bazaar",
+       "ko": "카리 장터",
+       "en": "The Khari Bazaar",
+       "level": "64",
+       "town": true,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야"
+      },
+      {
+       "zone": "The_Khari_Crossing",
+       "ko": "카리 교차로",
+       "en": "The Khari Crossing",
+       "level": "54",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "bosses": [
+        {
+         "ko": "마지막 독침 아크티",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "모래벌레 아눈드르",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Clearing_the_Way",
+         "ko": "길 내기",
+         "kind": "optional",
+         "reward": "특화의 서",
+         "desc": "카리 교차로로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "아크티와 아눈드르",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        },
+        {
+         "source": "녹아내린 성소",
+         "text": "최대 생명력 5% 증가",
+         "choice": false
+        }
+       ],
+       "points": [
+        "녹아내린 성소",
+        "유랑 상인",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Pools_of_Khatal",
+       "ko": "카탈의 웅덩이",
+       "en": "Pools of Khatal",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "points": [
+        "탐험"
+       ]
+      },
+      {
+       "zone": "Sel_Khari_Sanctuary_",
+       "ko": "셀 카리 성역",
+       "en": "Sel Khari Sanctuary",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "bosses": [
+        {
+         "ko": "코브라 군주 엘자라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "두 개의 소원",
+        "의식"
+       ]
+      },
+      {
+       "zone": "The_Galai_Gates",
+       "ko": "갈라이 문",
+       "en": "The Galai Gates",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "bosses": [
+        {
+         "ko": "타락한 불길 보르나스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "심연",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Qimah",
+       "ko": "키마",
+       "en": "Qimah",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "rewards": [
+        {
+         "source": "타바나의 기둥",
+         "text": "모든 원소 저항 +5%",
+         "choice": false
+        },
+        {
+         "source": "오발라의 기둥",
+         "text": "이동 속도 3% 증가",
+         "choice": false
+        },
+        {
+         "source": "아켈리의 기둥",
+         "text": "일반 방어도, 회피, 에너지 보호막 15% 증가",
+         "choice": false
+        },
+        {
+         "source": "갈라이의 기둥",
+         "text": "접근 효과 범위 20% 증가",
+         "choice": false
+        },
+        {
+         "source": "할라니의 기둥",
+         "text": "재사용 대기시간 회복 속도 12% 증가",
+         "choice": false
+        },
+        {
+         "source": "코차이의 기둥",
+         "text": "모든 능력치 +5",
+         "choice": false
+        },
+        {
+         "source": "알리마의 기둥",
+         "text": "이동 속도 3% 감소, 능력치 5% 감소, 모든 원소 저항 -5%, 접근 효과 범위 20% 감소, 경험치 획득 5% 증가, 일반 방어도, 회피, 에너지 보호막 15% 감소, 재사용 대기시간 회복 속도 12% 감소",
+         "choice": false
+        }
+       ],
+       "points": [
+        "일곱 기둥",
+        "타바나의 기둥",
+        "오발라의 기둥",
+        "아켈리의 기둥",
+        "갈라이의 기둥",
+        "할라니의 기둥",
+        "코차이의 기둥",
+        "알리마의 기둥"
+       ]
+      },
+      {
+       "zone": "Qimah_Reservoir",
+       "ko": "키마 저수지",
+       "en": "Qimah Reservoir",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도둑맞은 바르야",
+       "bosses": [
+        {
+         "ko": "파리둔 왕자 아즈마디",
+         "optional": false,
+         "act": true
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Recruit_the_Maraketh",
+         "ko": "마라케스인 모집",
+         "kind": "required",
+         "desc": "두건 쓴 자와 대화하여 장터로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "성스러운 우물",
+        "피구정물"
+       ]
+      },
+      {
+       "zone": "The_Glade",
+       "ko": "풀숲",
+       "en": "The Glade",
+       "level": "64",
+       "town": true,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책"
+      },
+      {
+       "zone": "Ashen_Forest",
+       "ko": "잿빛 수림",
+       "en": "Ashen Forest",
+       "level": "54",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "points": [
+        "고대 기념물",
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "Kriar_Village",
+       "ko": "크리아 마을",
+       "en": "Kriar Village",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "bosses": [
+        {
+         "ko": "방황하는 창 라이타라",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "떠도는 도깨비불",
+        "심연",
+        "바알 등대",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Glacial_Tarn",
+       "ko": "빙하 호수",
+       "en": "Glacial Tarn",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "bosses": [
+        {
+         "ko": "얼어붙은 발톱 라카르",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "탐험",
+        "바알 등대",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Howling_Caves",
+       "ko": "울부짖는 동굴",
+       "en": "Howling Caves",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "bosses": [
+        {
+         "ko": "흉물스러운 설인",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Howling_Winds",
+         "ko": "울부짖는 바람",
+         "kind": "optional",
+         "reward": "특화의 서",
+         "desc": "울부짖는 동굴을 찾으십시오.",
+         "perm": false
+        }
+       ],
+       "rewards": [
+        {
+         "source": "흉물스러운 설인",
+         "text": "2 무기 세트 패시브 스킬 포인트",
+         "choice": false
+        }
+       ],
+       "points": [
+        "바알 등대",
+        "의식"
+       ]
+      },
+      {
+       "zone": "Kriar_Peaks",
+       "ko": "크리아 봉우리",
+       "en": "Kriar Peaks",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "points": [
+        "장로 매덕스",
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "Etched_Ravine",
+       "ko": "아로새겨진 심곡",
+       "en": "Etched Ravine",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "bosses": [
+        {
+         "ko": "수호자 폭풍선혈",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "points": [
+        "바알 등대"
+       ]
+      },
+      {
+       "zone": "The_Cuachic_Vault",
+       "ko": "쿠아식 금고실",
+       "en": "The Cuachic Vault",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "group": "도리아니의 비상 대책",
+       "bosses": [
+        {
+         "ko": "피의 여사제 젤리나",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "피의 사제 졸린",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Recruit_the_Vaal",
+         "ko": "바알인 모집",
+         "kind": "required",
+         "desc": "두건 쓴 자와 대화하여 크리아 산으로 이동하십시오.",
+         "perm": false
+        }
+       ],
+       "points": [
+        "고대 보물"
+       ]
+      }
+     ],
+     "extraZones": [],
+     "extraQuests": [
+      {
+       "slug": "Shadow_Over_Ogham",
+       "ko": "오검에 드리운 그림자",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Sands_of_Ruin",
+       "ko": "폐허의 사막",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "Death_in_the_Ranges",
+       "ko": "산맥의 죽음",
+       "kind": "league",
+       "desc": "{0} 지역에서 의식을 완료하십시오.",
+       "perm": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poe1",
+   "name": "PoE 1",
+   "acts": [
+    {
+     "id": "a1",
+     "title": "액트 1",
+     "steps": [
+      {
+       "zone": "The_Twilight_Strand",
+       "ko": "황혼의 해안",
+       "en": "The Twilight Strand",
+       "level": "1",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "힐록",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "13",
+       "town": true,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Enemy_at_the_Gate",
+         "ko": "눈 앞의 적",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "힐록이라는 이름의 거대 좀비가 마을을 공격하고 있습니다. 길을 뚫기 위해 힐록을 처치하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Coast",
+       "ko": "해안 지대",
+       "en": "The Coast",
+       "level": "2",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Mud_Flats",
+       "ko": "갯벌",
+       "en": "The Mud Flats",
+       "level": "4",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Way_Forward",
+         "ko": "나아가는 길",
+         "kind": "required",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "타클레이가 황제의 대로와 거기서 이어지는 내륙의 숲으로 가는 길을 찾아달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Submerged_Passage",
+       "ko": "물에 잠긴 길",
+       "en": "The Submerged Passage",
+       "level": "5",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Tidal_Island",
+       "ko": "물결 섬",
+       "en": "The Tidal Island",
+       "level": "3",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "우박 갈퀴",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "13",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Breaking_Some_Eggs",
+         "ko": "로아 알 깨트리기",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "로아는 빛나는 물건을 모으는 걸 좋아한다고 타클레이가 알려주었습니다. 갯벌에서 로아 둥지를 조사하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Mercy_Mission",
+         "ko": "자비로운 임무",
+         "kind": "required",
+         "reward": "중형 생명력 플라스크, 보조 젬",
+         "desc": "마을의 부상자를 치료하려면 네사에게 약품 상자가 필요합니다. 찾아낼 수 있을지 확인하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Flooded_Depths",
+       "ko": "물에 잠긴 심연",
+       "en": "The Flooded Depths",
+       "level": "6",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "심연의 주인",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ledge",
+       "ko": "바위 턱",
+       "en": "The Ledge",
+       "level": "6",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Climb",
+       "ko": "고개",
+       "en": "The Climb",
+       "level": "7",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Lower_Prison",
+       "ko": "수용소 하층 · 수용소 상층",
+       "en": "The Lower Prison · The Upper Prison",
+       "level": "8~9",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "13",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Dweller_of_the_Deep",
+         "ko": "심연의 주인",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "타클레이가 물에 잠긴 길 아래에 물에 잠긴 심연에 도사리고 있는 거대 게, 심연의 주인을 처치해 달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Lower_Prison",
+       "ko": "수용소 하층 · 수용소 상층",
+       "en": "The Lower Prison · The Upper Prison",
+       "level": "8~9",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "강대한 감독관 브루투스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "13",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Caged_Brute",
+         "ko": "감금된 덩치",
+         "kind": "required",
+         "reward": "스킬 젬, 보조 젬",
+         "desc": "간수 브루투스가 액시옴 수용소를 봉쇄하고 있습니다. 길을 뚫기 위해 브루투스를 처치하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Prisoners_Gate",
+       "ko": "죄수의 문",
+       "en": "Prisoners Gate",
+       "level": "10",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Ship_Graveyard",
+       "ko": "배들의 묘지",
+       "en": "The Ship Graveyard",
+       "level": "11",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "페어그레이브즈 선장",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Cavern_of_Wrath",
+       "ko": "진노의 암굴 · 분노의 암굴",
+       "en": "The Cavern of Wrath · The Cavern of Anger",
+       "level": "12~13",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "13",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Marooned_Mariner",
+         "ko": "조난된 선원",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "페어그레이브즈 선장을 찾기 위해 배들의 묘지를 수색하십시오.",
+         "perm": true
+        },
+        {
+         "slug": "The_Sirens_Cadence",
+         "ko": "사이렌의 마침곡",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "암굴 깊숙한 곳에 있는 머베일의 소굴을 찾아내어 선원과 유배자들을 유혹하고있는 사이렌 머베일을 처치하십시오",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Cavern_of_Wrath",
+       "ko": "진노의 암굴 · 분노의 암굴",
+       "en": "The Cavern of Wrath · The Cavern of Anger",
+       "level": "12~13",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "사이렌 머베일",
+         "optional": false,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "악취 나는 웅덩이",
+       "en": "The Fetid Pool",
+       "level": "5",
+       "town": false,
+       "waypoint": false,
+       "zone": "The_Fetid_Pool",
+       "bosses": [
+        {
+         "ko": "모독자 카다브루스",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "A_Dirty_Job",
+         "ko": "더러운 일",
+         "kind": "optional",
+         "reward": "후회의 서, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "타클레이가 악취 나는 웅덩이에서 모든 언데드와 다른 몬스터들을 처치해 달라고 부탁했습니다. 해안 지대로 이동하여 갯벌에 들어가 악취 나는 웅덩이를 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "ko": "배들의 묘지 동굴",
+       "en": "The Ship Graveyard Cave",
+       "level": "12",
+       "town": false,
+       "waypoint": false,
+       "zone": "The_Ship_Graveyard_Cave",
+       "bosses": [
+        {
+         "ko": "목죄는 유혹",
+         "optional": true,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "군주의 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      },
+      {
+       "slug": "The_Spirit_Flame",
+       "ko": "혼백의 불길",
+       "kind": "league",
+       "reward": "망자의 유황 x100, 산호 반지, 연금술의 오브, 철제 반지, 진화의 오브",
+       "desc": "페어그레이브즈를 물리치고 올플레임을 손에 넣었습니다. 해안 지대의 누군가에게 쓸모가 있을지도 모릅니다.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title": "액트 2",
+     "steps": [
+      {
+       "zone": "The_Southern_Forest",
+       "ko": "남쪽 숲",
+       "en": "The Southern Forest",
+       "level": "13",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Old_Fields",
+       "ko": "버려진 경작지",
+       "en": "The Old Fields",
+       "level": "14",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Den",
+       "ko": "굴",
+       "en": "The Den",
+       "level": "15",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crossroads",
+       "ko": "갈림길",
+       "en": "The Crossroads",
+       "level": "15",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Den",
+       "ko": "굴",
+       "en": "The Den",
+       "level": "15",
+       "town": false,
+       "waypoint": false,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "거대한 백색 야수",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Great_White_Beast",
+         "ko": "거대한 백색 야수",
+         "kind": "optional",
+         "reward": "대용량 생명력 플라스크",
+         "desc": "버려진 경작지의 굴에 있는 거대한 백색 야수를 찾아내십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Chamber_of_Sins_Level_1",
+       "ko": "죄악의 방 1층 · 죄악의 방 2층",
+       "en": "The Chamber of Sins Level 1 · The Chamber of Sins Level 2",
+       "level": "15~16",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "슬퍼하는 피델리타스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Intruders_in_Black",
+         "ko": "검은 침략자",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "죄악의 방을 수색 중인 검은 근위대들을 조사하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Fellshrine_Ruins",
+       "ko": "몰락한 성소 유적",
+       "en": "The Fellshrine Ruins",
+       "level": "16",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crypt_Level_1",
+       "ko": "지하실 1층 · 지하실 2층",
+       "en": "The Crypt Level 1 · The Crypt Level 2",
+       "level": "17~18",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Through_Sacred_Ground",
+         "ko": "성지를 지나",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "이이나가 숲 야영지의 동쪽의 갈림길에서 남쪽으로 내려가면 있는 지하실에 '황금의 손'이 있다며 가져와 달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Riverways",
+       "ko": "강변길",
+       "en": "The Riverways",
+       "level": "15",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Western_Forest",
+       "ko": "서쪽 숲",
+       "en": "The Western Forest",
+       "level": "17",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Weavers_Chambers",
+       "ko": "거미의 방",
+       "en": "The Weavers Chambers",
+       "level": "18",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "직공",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Sharp_and_Cruel",
+         "ko": "예리하고 잔인한",
+         "kind": "required",
+         "reward": "보조 젬",
+         "desc": "헬레나가 죄악의 방에서 잃어버렸던 말리가로의 가시를 찾아달라고 부탁했습니다. 그 위치에 대한 단서를 찾기 위해 마을을 돌아보십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Broken_Bridge",
+       "ko": "부서진 다리",
+       "en": "The Broken Bridge",
+       "level": "16",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "흉터 전달자 크레이틴",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Bandit_Lord_Kraityn",
+         "ko": "도적 두목 크레이틴",
+         "kind": "required",
+         "desc": "크레이틴이 경쟁자인 알리라와 오크의 목걸이를 가져와 달라고 부탁했습니다. 크레이틴이 보상을 해 줄 것입니다.{0}",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Wetlands",
+       "ko": "습지대",
+       "en": "The Wetlands",
+       "level": "19",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "해골 분쇄자 오크",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Western_Forest",
+       "ko": "서쪽 숲",
+       "en": "The Western Forest",
+       "level": "17",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "알리라 다크텅",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "지휘관 아테리",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Bandit_Lord_Alira",
+         "ko": "도적 두목 알리라",
+         "kind": "required",
+         "desc": "알리라가 경쟁자인 크레이틴과 오크의 목걸이를 가져와 달라고 부탁했습니다. 알리라가 보상을 해 줄 것입니다.{0}",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Forest_Encampment",
+       "ko": "숲 야영지",
+       "en": "The Forest Encampment",
+       "level": "23",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Deal_with_the_Bandits",
+         "ko": "도적 처리하기",
+         "kind": "required",
+         "reward": "정점, 패시브 스킬 포인트 1포인트",
+         "desc": "숲 야영지에서 에라미어와 함께 도적들에 관해 대화하기",
+         "perm": true
+        },
+        {
+         "slug": "The_Way_Forward",
+         "ko": "나아가는 길",
+         "kind": "required",
+         "desc": "숲으로 이어지는 길을 확보했습니다. 야영지를 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Wetlands",
+       "ko": "습지대",
+       "en": "The Wetlands",
+       "level": "19",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Bandit_Lord_Oak",
+         "ko": "도적 두목 오크",
+         "kind": "required",
+         "desc": "오크가 경쟁자인 크레이틴과 알리라의 목걸이를 가져와 달라고 부탁했습니다. 오크가 보상을 해 줄 것입니다.{0}",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Vaal_Ruins",
+       "ko": "바알 유적",
+       "en": "The Vaal Ruins",
+       "level": "20",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Root_of_the_Problem",
+         "ko": "문제의 근원",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "거대하게 솟은 나무가 바알 유적으로 들어가는 길을 막고 있습니다. 시간이 흐르면 입구로 들어갈 방법이 생길지도 모릅니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Northern_Forest",
+       "ko": "북쪽 숲",
+       "en": "The Northern Forest",
+       "level": "21",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Caverns",
+       "ko": "암굴 · 고대 피라미드",
+       "en": "The Caverns · The Ancient Pyramid",
+       "level": "22~23",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "바알 신령",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Shadow_of_the_Vaal",
+         "ko": "바알의 그림자",
+         "kind": "required",
+         "desc": "이 땅에 끔찍한 어둠을 불러오고 말았습니다. 이를 몰아낼 방법을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "공포의 잡목림",
+       "en": "The Dread Thicket",
+       "level": "21",
+       "town": false,
+       "waypoint": false,
+       "zone": "The_Dread_Thicket"
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "군주의 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "title": "액트 3",
+     "steps": [
+      {
+       "zone": "The_City_of_Sarn",
+       "ko": "사안 시내",
+       "en": "The City of Sarn",
+       "level": "23",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "33",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Slums",
+       "ko": "빈민가",
+       "en": "The Slums",
+       "level": "24",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crematorium",
+       "ko": "화장터",
+       "en": "The Crematorium",
+       "level": "25",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "파이어티",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "33",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Lost_in_Love",
+         "ko": "떠나보낸 연인",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "화장터에서 파이어티와 파이어티의 병사들을 처치하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Sewers",
+       "ko": "하수도",
+       "en": "The Sewers",
+       "level": "26",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Marketplace",
+       "ko": "장터",
+       "en": "The Marketplace",
+       "level": "26",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Catacombs",
+       "ko": "지하 묘지",
+       "en": "The Catacombs",
+       "level": "27",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "33",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Victarios_Secrets",
+         "ko": "빅타리오의 비밀",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "하수도에서 값비싸 보이는 백금 흉상 하나를 발견했습니다. 하간과 같은 능력 있는 상인이라면 백금 흉상을 갖고 싶어 할지도 모릅니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Battlefront",
+       "ko": "전쟁터",
+       "en": "The Battlefront",
+       "level": "27",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Solaris_Temple_Level_1",
+       "ko": "솔라리스 사원 1층",
+       "en": "The Solaris Temple Level 1",
+       "level": "27",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Solaris_Temple_Level_2",
+       "ko": "솔라리스 사원 2층",
+       "en": "The Solaris Temple Level 2",
+       "level": "28",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Docks",
+       "ko": "항구",
+       "en": "The Docks",
+       "level": "29",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "A_Swig_of_Hope",
+         "ko": "희망 한 모금",
+         "kind": "optional",
+         "reward": "산호 반지",
+         "desc": "치투스의 자두의 용도를 파악해야 합니다. 항구를 수색하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Solaris_Temple_Level_2",
+       "ko": "솔라리스 사원 2층",
+       "en": "The Solaris Temple Level 2",
+       "level": "28",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Ribbon_Spool",
+         "ko": "끈 감개",
+         "kind": "required",
+         "reward": "호박 목걸이",
+         "desc": "칠흑의 군단이 끈 감개를 훔쳐갔습니다. 전쟁터에서 끈 감개를 되찾아 솔라리스 사원에 있는 디알라에게 돌려주십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Fiery_Dust",
+         "ko": "불타는 먼지",
+         "kind": "required",
+         "reward": "지옥불 활석",
+         "desc": "역겨운 산 송장 장애물이 하수도를 가로막고 있습니다. 조만간 장애물을 파괴할 방법을 찾아낼 수 있을 겁니다.",
+         "perm": false
+        },
+        {
+         "slug": "The_Gemling_Queen",
+         "ko": "마석 여왕",
+         "kind": "required",
+         "desc": "솔라리스 사원에서 마석 여왕의 무덤을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ebony_Barracks",
+       "ko": "칠흑의 군단 주둔지",
+       "en": "The Ebony Barracks",
+       "level": "29",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "그라비시우스 장군",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Lunaris_Temple_Level_1",
+       "ko": "루나리스 사원 1층 · 루나리스 사원 2층",
+       "en": "The Lunaris Temple Level 1 · The Lunaris Temple Level 2",
+       "level": "29~30",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "파이어티",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "33",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Pietys_Pets",
+         "ko": "파이어티의 애완동물",
+         "kind": "required",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "파이어티가 루나리스 사원에 실험실을 마련하여 유배자들에게 끔찍한 실험을 자행하고 있는 상황입니다. 이에 그리고어는 실험실을 찾아 파이어티를 처치해 달라고 부탁을 해왔습니다.",
+         "perm": true
+        },
+        {
+         "slug": "Sever_the_Right_Hand",
+         "ko": "오른팔 잘라내기",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "그라비시우스 장군이 사안 야영지 습격을 준비하고 있습니다. 마라모아는 강 건너에 있는 칠흑의 군단 주둔지에서 그를 찾아 암살해 달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Imperial_Gardens",
+       "ko": "황실 정원",
+       "en": "The Imperial Gardens",
+       "level": "30",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Library",
+       "ko": "도서관 · 문서 보관소",
+       "en": "The Library · The Archives",
+       "level": "30~31",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Library",
+       "ko": "도서관 · 문서 보관소",
+       "en": "The Library · The Archives",
+       "level": "30~31",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "A_Fixture_of_Fate",
+         "ko": "운명의 흔적",
+         "kind": "optional",
+         "reward": "보조 젬",
+         "desc": "시오사가 도서관 내부에 숨겨진 문서 보관소에서 흩어진 네 장의 황금 책자를 가져와 달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Sceptre_of_God",
+       "ko": "신의 셉터 · 신의 셉터 상층",
+       "en": "The Sceptre of God · The Upper Sceptre of God",
+       "level": "32~33",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "고위 템플러 도미누스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Sceptre_of_God",
+         "ko": "신의 셉터",
+         "kind": "required",
+         "desc": "파이어티가 죽은 자리에서 묵직하고 화려한 열쇠를 발견했습니다. 그리고어가 열쇠의 용도를 알고 있을지도 모릅니다.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [],
+     "extraQuests": [
+      {
+       "slug": "Shadow_of_the_Vaal",
+       "ko": "바알의 그림자",
+       "kind": "required",
+       "desc": "퀘스트 완료 - 바알 신령을 처치했습니다. 이제 3장으로 넘어갈 수 있습니다.",
+       "perm": false
+      },
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "군주의 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "title": "액트 4",
+     "steps": [
+      {
+       "zone": "The_Aqueduct",
+       "ko": "수로",
+       "en": "The Aqueduct",
+       "level": "33",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "40",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Dried_Lake",
+       "ko": "말라붙은 호수",
+       "en": "The Dried Lake",
+       "level": "34",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "정화의 황제 볼",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "40",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Breaking_the_Seal",
+         "ko": "봉인 해제",
+         "kind": "required",
+         "reward": "스킬 젬",
+         "desc": "말라붙은 호수에서 데쉬렛의 깃발을 찾으십시오. 마을에서 깃발을 사용하면 데쉬렛의 봉인을 풀고 광산으로 들어갈 수 있게 될 것입니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Mines_Level_1",
+       "ko": "광산 1층 · 광산 2층",
+       "en": "The Mines Level 1 · The Mines Level 2",
+       "level": "34~35",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crystal_Veins",
+       "ko": "수정 광맥",
+       "en": "The Crystal Veins",
+       "level": "36",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "40",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "An_Indomitable_Spirit",
+         "ko": "불굴의 혼백",
+         "kind": "optional",
+         "reward": "기술의 서, 스킬 젬, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "타수니가 데쉬렛의 영혼이 부르는 소리가 들려온다며, 데쉬렛을 도와달라고 부탁했습니다. 광산에서 데쉬렛의 영혼을 찾아 해방하십시오.",
+         "perm": true
+        },
+        {
+         "slug": "The_Lords_Labyrinth",
+         "ko": "군주의 미궁",
+         "kind": "ascend",
+         "desc": "군주의 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "군주의 미궁 도전"
+       ]
+      },
+      {
+       "zone": "Daressos_Dream",
+       "ko": "다레소의 꿈",
+       "en": "Daressos Dream",
+       "level": "37",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Grand_Arena",
+       "ko": "대 투기장",
+       "en": "The Grand Arena",
+       "level": "38",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Kaoms_Dream",
+       "ko": "카옴의 꿈",
+       "en": "Kaoms Dream",
+       "level": "37",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "Kaoms_Stronghold",
+       "ko": "카옴의 요새",
+       "en": "Kaoms Stronghold",
+       "level": "38",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "카옴 왕",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Grand_Arena",
+       "ko": "대 투기장",
+       "en": "The Grand Arena",
+       "level": "38",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "검의 제왕 다레소",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Crystal_Veins",
+       "ko": "수정 광맥",
+       "en": "The Crystal Veins",
+       "level": "36",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_King_of_Fury",
+         "ko": "광분의 왕",
+         "kind": "required",
+         "desc": "디알라가 휴거 장치를 작동하기 위해 광분의 눈이 필요하다고 합니다. 현재 카옴 왕이 광분의 눈을 지키고 있는 상황입니다. 카옴 왕에게서 광분의 눈을 획득하여 디알라에게 전하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "The_King_of_Desire",
+         "ko": "갈망의 왕",
+         "kind": "required",
+         "desc": "디알라가 휴거 장치를 작동하기 위해 갈망의 눈이 필요하다고 합니다. 현재 검의 제왕 다레소가 갈망의 눈을 지키고 있는 상황입니다. 다레소에게서 갈망의 눈을 획득하여 디알라에게 전하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Belly_of_the_Beast_Level_1",
+       "ko": "짐승의 소굴 1층 · 짐승의 소굴 2층",
+       "en": "The Belly of the Beast Level 1 · The Belly of the Beast Level 2",
+       "level": "38~39",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "흉물 파이어티",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Harvest",
+       "ko": "수확소",
+       "en": "The Harvest",
+       "level": "40",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "도이드리 다크텅",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "이단심문관 말리가로",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "움브라의 샤브론",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "악몽 같은 자 말라카이",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Corpus_Malachus",
+         "ko": "말라카이의 육신",
+         "kind": "required",
+         "desc": "파이어티가 어둠의 중심부로 길을 열기 위해서는 말라카이의 내장 세 개가 필요하다고 합니다. 수확소에서 내장을 찾아 파이어티에게 전하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "40",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Eternal_Nightmare",
+         "ko": "영원한 악몽",
+         "kind": "required",
+         "reward": "보조 젬",
+         "desc": "디알라가 수로에서 당신을 기다리고 있습니다. 디알라와 대화하여 원하는 것이 무엇인지 파악하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ascent",
+       "ko": "오르막길",
+       "en": "The Ascent",
+       "level": "40",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Return_to_Oriath",
+         "ko": "오리아스로의 귀환",
+         "kind": "required",
+         "desc": "오리아스로 돌아가는 포탈을 찾아야 합니다. 하이게이트 동쪽의 오르막길에 진입하여 베루소 산을 올라가십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [],
+     "extraQuests": []
+    },
+    {
+     "id": "a5",
+     "title": "액트 5",
+     "steps": [
+      {
+       "zone": "The_Slave_Pens",
+       "ko": "노예 감호소",
+       "en": "The Slave Pens",
+       "level": "41",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "간수 크로우",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Overseers_Tower",
+       "ko": "감시탑",
+       "en": "Overseers Tower",
+       "level": "45",
+       "town": true,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "Return_to_Oriath",
+         "ko": "오리아스로의 귀환",
+         "kind": "required",
+         "reward": "토파즈 반지",
+         "desc": "오리아스에 성공적으로 도착했지만 노예 감호소에 갇혀버렸습니다. 탈출할 방법을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Control_Blocks",
+       "ko": "관리 구역",
+       "en": "The Control Blocks",
+       "level": "41",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "카스티쿠스 법관",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Oriath_Square",
+       "ko": "오리아스 광장",
+       "en": "Oriath Square",
+       "level": "42",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Templar_Courts",
+       "ko": "템플러의 법정",
+       "en": "The Templar Courts",
+       "level": "42",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Chamber_of_Innocence",
+       "ko": "결백의 방",
+       "en": "The Chamber of Innocence",
+       "level": "43",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "고위 템플러 아배리우스",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Overseers_Tower",
+       "ko": "감시탑",
+       "en": "Overseers Tower",
+       "level": "45",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Key_to_Freedom",
+         "ko": "자유의 열쇠",
+         "kind": "required",
+         "reward": "루비 플라스크",
+         "desc": "노예 반란을 도와 카스티쿠스 법관을 처치해달라는 부탁을 받았습니다. 법관은 관리 구역 어딘가에 있을 것입니다.",
+         "perm": false
+        },
+        {
+         "slug": "In_Service_to_Science",
+         "ko": "과학에의 맹신",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "바일렌타가 관리 구역에 있는 자신의 실험실에 남겨둔 타락 감지기를 찾아달라고 부탁했습니다.",
+         "perm": true
+        },
+        {
+         "slug": "Death_to_Purity",
+         "ko": "정화를 위한 죽음",
+         "kind": "required",
+         "reward": "진홍색 주얼",
+         "desc": "템플러들의 힘의 원천인 고위 템플러 아배리우스를 처치해 달라는 부탁을 받았습니다. 하지만 먼저 템플러의 법정에 접근해야 합니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Chamber_of_Innocence",
+       "ko": "결백의 방",
+       "en": "The Chamber of Innocence",
+       "level": "43",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Kings_Feast",
+         "ko": "왕의 연회",
+         "kind": "required",
+         "reward": "토마호크",
+         "desc": "이노센스가 사라진 틈을 타 우툴라가 굶주린 신 키타바를 불러내려 합니다. 우툴라를 처치하여 왕의 연회 의식이 완성되는 것을 저지하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Torched_Courts",
+       "ko": "타오르는 법정",
+       "en": "The Torched Courts",
+       "level": "44",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Ruined_Square",
+       "ko": "멸망한 광장",
+       "en": "The Ruined Square",
+       "level": "44",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Ossuary",
+       "ko": "납골당",
+       "en": "The Ossuary",
+       "level": "44",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Reliquary",
+       "ko": "성유물 보관실",
+       "en": "The Reliquary",
+       "level": "44",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Overseers_Tower",
+       "ko": "감시탑",
+       "en": "Overseers Tower",
+       "level": "45",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Kitavas_Torments",
+         "ko": "키타바의 고난",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "성유물 보관실에 신화 속의 카루이 유물 세 개가 있습니다. 라니가 키타바의 고난들을 찾아달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Cathedral_Rooftop",
+       "ko": "대성당 옥상",
+       "en": "The Cathedral Rooftop",
+       "level": "45",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "만족을 모르는 키타바",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Ravenous_God",
+         "ko": "굶주린 신",
+         "kind": "required",
+         "desc": "키타바가 깨어나 오리아스를 파괴하고 있습니다. 템플러의 법정을 지나서 오리아스 광장으로 돌아간 뒤 납골당 입구를 찾으십시오. 납골당으로 진입하여 정화의 징표를 찾아낸 뒤 키타바의 격퇴에 사용하십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "군주의 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a6",
+     "title": "액트 6",
+     "steps": [
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "50",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Twilight_Strand",
+       "ko": "황혼의 해안",
+       "en": "The Twilight Strand",
+       "level": "45",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "50",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Fallen_from_Grace",
+         "ko": "사라진 은총",
+         "kind": "optional",
+         "reward": "후회의 서, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "릴리가 황혼의 해안에서 언데드들을 정리해 달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Coast",
+       "ko": "해안 지대",
+       "en": "The Coast",
+       "level": "45",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Mud_Flats",
+       "ko": "갯벌",
+       "en": "The Mud Flats",
+       "level": "46",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "명예 잃은 여왕",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Karui_Fortress",
+       "ko": "카루이 요새",
+       "en": "The Karui Fortress",
+       "level": "46",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "카루이 전쟁의 신 투코하마",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ridge",
+       "ko": "산등성이",
+       "en": "The Ridge",
+       "level": "46",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Lower_Prison",
+       "ko": "수용소 하층 · 샤브론의 탑",
+       "en": "The Lower Prison · Shavronnes Tower",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "되돌아온 샤브론",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "재조립된 브루투스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "Prisoners_Gate",
+       "ko": "죄수의 문",
+       "en": "Prisoners Gate",
+       "level": "47",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "발굽 달린 아버라스",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "50",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Cloven_One",
+         "ko": "발굽달린 자",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 아버라스의 영혼",
+         "desc": "베스텔이 죄수의 문 지역 화염 흡수자의 계곡에 있는 발굽 달린 신 아버라스를 처치해 달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Western_Forest",
+       "ko": "서쪽 숲",
+       "en": "The Western Forest",
+       "level": "48",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Riverways",
+       "ko": "강변길",
+       "en": "The Riverways",
+       "level": "48",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Wetlands",
+       "ko": "습지대",
+       "en": "The Wetlands",
+       "level": "48",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "꼭두각시 여사 리슬라사",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Lioneyes_Watch",
+       "ko": "라이온아이 초소",
+       "en": "Lioneyes Watch",
+       "level": "50",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Father_of_War",
+         "ko": "전쟁의 아버지",
+         "kind": "required",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 투코하마의 영혼",
+         "desc": "타클레이가 수용소로 이어지는 다른 길을 알고 있습니다. 카루이 요새로 들어가십시오.",
+         "perm": true
+        },
+        {
+         "slug": "Essence_of_Umbra",
+         "ko": "움브라의 정수",
+         "kind": "required",
+         "reward": "공성 투구",
+         "desc": "마을에 있는 씬과 대화하여 앞으로의 일을 논의하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "The_Puppet_Mistress",
+         "ko": "꼭두각시 여사",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 리슬라사의 영혼",
+         "desc": "타클레이가 꼭두각시 여사를 처치해 달라고 부탁했습니다. 습지대 어딘가에 있을 유충 부화장으로 들어가 꼭두각시 여사를 처치하십시오.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Southern_Forest",
+       "ko": "남쪽 숲",
+       "en": "The Southern Forest",
+       "level": "49",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Cavern_of_Anger",
+       "ko": "분노의 암굴",
+       "en": "The Cavern of Anger",
+       "level": "49",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Beacon",
+       "ko": "등대",
+       "en": "The Beacon",
+       "level": "49",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Brine_Kings_Reef",
+       "ko": "염수왕의 암초",
+       "en": "The Brine Kings Reef",
+       "level": "50",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "염수왕 소아고스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "The_Brine_King",
+         "ko": "염수왕",
+         "kind": "required",
+         "reward": "염수왕의 영혼",
+         "desc": "네사가 사라졌습니다. 타클레이가 마지막으로 네사가 갯벌에 들어가는 모습을 보았습니다. 갯벌을 수색해 네사를 찾으십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "물결 섬",
+       "en": "The Tidal Island",
+       "level": "45",
+       "town": false,
+       "waypoint": false,
+       "zone": "The_Tidal_Island",
+       "bosses": [
+        {
+         "ko": "역류",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Bestels_Epic",
+         "ko": "베스텔의 서사시",
+         "kind": "optional",
+         "reward": "소박한 띠",
+         "desc": "해안지대를 지나 물결 섬에 난파된 배에 베스텔의 원고가 남아있습니다. 베스텔이 그 원고를 찾아달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "잔혹한 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a7",
+     "title": "액트 7",
+     "steps": [
+      {
+       "zone": "The_Bridge_Encampment",
+       "ko": "다리 야영지",
+       "en": "The Bridge Encampment",
+       "level": "55",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Broken_Bridge",
+       "ko": "부서진 다리",
+       "en": "The Broken Bridge",
+       "level": "50",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crossroads",
+       "ko": "갈림길",
+       "en": "The Crossroads",
+       "level": "51",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Fellshrine_Ruins",
+       "ko": "몰락한 성소 유적",
+       "en": "The Fellshrine Ruins",
+       "level": "51",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Crypt",
+       "ko": "지하실",
+       "en": "The Crypt",
+       "level": "51",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Chamber_of_Sins_Level_1",
+       "ko": "죄악의 방 1층 · 죄악의 방 2층",
+       "en": "The Chamber of Sins Level 1 · The Chamber of Sins Level 2",
+       "level": "52",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Maligaros_Sanctum",
+       "ko": "말리가로의 지성소",
+       "en": "Maligaros Sanctum",
+       "level": "52",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "예술가 말리가로",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Bridge_Encampment",
+       "ko": "다리 야영지",
+       "en": "The Bridge Encampment",
+       "level": "55",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Essence_of_the_Artist",
+         "ko": "예술가의 정수",
+         "kind": "required",
+         "reward": "거인 각반",
+         "desc": "말리가로에 관해 마을에 있는 씬과 대화하십시오.",
+         "perm": false
+        },
+        {
+         "slug": "The_Silver_Locket",
+         "ko": "은갑 목걸이",
+         "kind": "optional",
+         "reward": "다이아몬드 플라스크",
+         "desc": "웨일럼이 부서진 다리 근처에 묻어둔 은갑 목걸이를 찾아달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Chamber_of_Sins_Level_1",
+       "ko": "죄악의 방 1층 · 죄악의 방 2층",
+       "en": "The Chamber of Sins Level 1 · The Chamber of Sins Level 2",
+       "level": "52",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Web_of_Secrets",
+         "ko": "비밀의 거미줄",
+         "kind": "required",
+         "reward": "흑요석 열쇠",
+         "desc": "실크는 말리가로의 애완 거미인 어둠의 사신에게서 독을 구해달라고 부탁했습니다.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Den",
+       "ko": "굴",
+       "en": "The Den",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Ashen_Fields",
+       "ko": "잿빛 들판",
+       "en": "The Ashen Fields",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "숲의 군주 그루스트",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Northern_Forest",
+       "ko": "북쪽 숲",
+       "en": "The Northern Forest",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Causeway",
+       "ko": "둑길",
+       "en": "The Causeway",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Vaal_City",
+       "ko": "바알 도시",
+       "en": "The Vaal City",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Northern_Forest",
+       "ko": "북쪽 숲",
+       "en": "The Northern Forest",
+       "level": "53",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "In_Memory_of_Greust",
+         "ko": "그루스트를 기리며",
+         "kind": "optional",
+         "reward": "황금 목걸이, 그루스트의 목걸이",
+         "desc": "북쪽 숲에서 아즈메리 성소를 발견했습니다. 마을에 있는 헬레나와 이에 관해 대화하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Dread_Thicket",
+       "ko": "공포의 잡목림",
+       "en": "The Dread Thicket",
+       "level": "53",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "절망의 어머니 그루스컬",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Bridge_Encampment",
+       "ko": "다리 야영지",
+       "en": "The Bridge Encampment",
+       "level": "55",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Master_of_a_Million_Faces",
+         "ko": "천면의 주인",
+         "kind": "required",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 랄라케쉬의 영혼",
+         "desc": "랄라케쉬 신이 그루스트에 빙의해 예전의 숲 야영지를 점령했습니다. 그루스트를 처치하여 랄라케쉬를 물리치십시오.",
+         "perm": true
+        },
+        {
+         "slug": "Queen_of_Despair",
+         "ko": "절망의 여왕",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 그루스컬의 영혼",
+         "desc": "씬이 절망의 어머니 그루스컬을 처치하자고 제안했습니다. 그루스컬은 공포의 잡목림에 있습니다.",
+         "perm": true
+        },
+        {
+         "slug": "Kisharas_Star",
+         "ko": "키샤라의 별",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "웨일럼이 손녀 릴리에게 주고 싶다며 고대 바알의 유물인 키샤라의 별을 찾아달라고 부탁했습니다. 마지막으로 알려진 별의 위치는 둑길입니다.",
+         "perm": true
+        },
+        {
+         "slug": "The_Lords_Labyrinth",
+         "ko": "군주의 미궁",
+         "kind": "ascend",
+         "desc": "잔혹한 미궁에 진입하려면 모든 전직 시험을 통과하십시오.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "잔혹 미궁 도전"
+       ]
+      },
+      {
+       "zone": "The_Vaal_City",
+       "ko": "바알 도시",
+       "en": "The Vaal City",
+       "level": "54",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Lighting_the_Way",
+         "ko": "길을 밝히는 빛",
+         "kind": "required",
+         "desc": "이이나가 부패의 사원 입구를 태워 열기 위해서 반딧불이 일곱 마리가 필요하다고 합니다. 공포의 잡목림에서 반딧불이들을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Temple_of_Decay_Level_1",
+       "ko": "부패의 사원 1층 · 부패의 사원 2층",
+       "en": "The Temple of Decay Level 1 · The Temple of Decay Level 2",
+       "level": "54~55",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "그늘 속의 방적꾼 아라칼리",
+         "optional": false,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [],
+     "extraQuests": [
+      {
+       "slug": "The_Mother_of_Spiders",
+       "ko": "모든 거미의 어머니",
+       "kind": "required",
+       "reward": "아라칼리의 영혼",
+       "desc": "실크가 고대 바알의 여신인 아라칼리와 결혼하려 합니다. 실크를 찾아 아라칼리에게서 구하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a8",
+     "title": "액트 8",
+     "steps": [
+      {
+       "zone": "The_Sarn_Ramparts",
+       "ko": "사안 성벽",
+       "en": "The Sarn Ramparts",
+       "level": "55",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "60",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Toxic_Conduits",
+       "ko": "독성 도관 · 도이드리의 정화조",
+       "en": "The Toxic Conduits · Doedres Cesspool",
+       "level": "56",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "끔찍한 도이드리",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Quay",
+       "ko": "부두",
+       "en": "The Quay",
+       "level": "57",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "톨먼",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Grain_Gate",
+       "ko": "곡물의 문",
+       "en": "The Grain Gate",
+       "level": "57",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Imperial_Fields",
+       "ko": "황실 정원",
+       "en": "The Imperial Fields",
+       "level": "58",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Solaris_Temple_Level_1",
+       "ko": "솔라리스 사원 1층 · 솔라리스 사원 2층",
+       "en": "The Solaris Temple Level 1 · The Solaris Temple Level 2",
+       "level": "59",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "솔라리스의 선구자 여명",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "60",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Essence_of_the_Hag",
+         "ko": "마귀의 정수",
+         "kind": "required",
+         "reward": "쌍보석 반지",
+         "desc": "사안 야영지에서 씬을 찾아 도이드리 다크텅에 관해 대화하기",
+         "perm": false
+        },
+        {
+         "slug": "The_Gemling_Legion",
+         "ko": "마석병 군단",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "마라모아가 곡물의 문에 있는 마석 군단병을 처치해 달라고 부탁했습니다.",
+         "perm": true
+        },
+        {
+         "slug": "Love_is_Dead",
+         "ko": "끝난 사랑",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "클라리사가 톨먼을 살려내고 싶다며, 부두에서 영원의 앙크를 찾아서 자신에게 가져와 달라고 부탁했습니다.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Solaris_Concourse",
+       "ko": "솔라리스 중앙 광장",
+       "en": "The Solaris Concourse",
+       "level": "58",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Harbour_Bridge",
+       "ko": "항구 다리",
+       "en": "The Harbour Bridge",
+       "level": "60",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Lunaris_Concourse",
+       "ko": "루나리스 중앙 광장",
+       "en": "The Lunaris Concourse",
+       "level": "58",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Lunaris_Temple_Level_1",
+       "ko": "루나리스 사원 1층 · 루나리스 사원 2층",
+       "en": "The Lunaris Temple Level 1 · The Lunaris Temple Level 2",
+       "level": "59",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "루나리스의 선구자 황혼",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Harbour_Bridge",
+       "ko": "항구 다리",
+       "en": "The Harbour Bridge",
+       "level": "60",
+       "town": false,
+       "waypoint": false,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "영원한 달 루나리스",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "영원한 태양 솔라리스",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Lunar_Eclipse",
+         "ko": "월식",
+         "kind": "required",
+         "reward": "루나리스의 영혼",
+         "desc": "달의 보주를 찾기 위해 독성 도관을 지나갈 방법을 찾으십시오.",
+         "perm": false
+        },
+        {
+         "slug": "Solar_Eclipse",
+         "ko": "일식",
+         "kind": "required",
+         "reward": "솔라리스의 영혼",
+         "desc": "태양의 보주를 찾기 위해 독성 도관을 지나갈 방법을 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Bath_House",
+       "ko": "목욕탕",
+       "en": "The Bath House",
+       "level": "57",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "The_Wings_of_Vastiri",
+         "ko": "바스티리의 날개",
+         "kind": "optional",
+         "reward": "진홍색 주얼",
+         "desc": "하간이 목욕탕에 있는 산 송장인 헥토르 티투시우스에게서 바스티리의 날개를 되찾아 달라고 부탁했습니다.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_High_Gardens",
+       "ko": "고층 정원",
+       "en": "The High Gardens",
+       "level": "58",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "공포의 반향 유굴",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Sarn_Encampment",
+       "ko": "사안 야영지",
+       "en": "The Sarn Encampment",
+       "level": "60",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Reflection_of_Terror",
+         "ko": "공포의 반향",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 유굴의 영혼",
+         "desc": "씬이 고층 정원에서 공포의 반향 유굴을 처치하자고 제안했습니다.",
+         "perm": true
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "대 산책로",
+       "en": "The Grand Promenade",
+       "level": "56",
+       "town": false,
+       "waypoint": false,
+       "zone": "The_Grand_Promenade",
+       "bosses": [
+        {
+         "ko": "배신자 온다르",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "영체 전술가",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "창백한 사령관",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "산 송장 선교사",
+         "optional": true,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "무자비한 미궁에 진입하기 위하여 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a9",
+     "title": "액트 9",
+     "steps": [
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "67",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Descent",
+       "ko": "비탈",
+       "en": "The Descent",
+       "level": "61",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Vastiri_Desert",
+       "ko": "바스티리 사막",
+       "en": "The Vastiri Desert",
+       "level": "61",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Foothills",
+       "ko": "구릉",
+       "en": "The Foothills",
+       "level": "62",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Boiling_Lake",
+       "ko": "끓어오르는 호수",
+       "en": "The Boiling Lake",
+       "level": "62",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "바실리스크",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "67",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Storm_Blade",
+         "ko": "태풍의 칼",
+         "kind": "optional",
+         "reward": "강탈자 도끼",
+         "desc": "사막에서 태풍의 칼을 찾아서 하이게이트에 있는 페타루스와 반야에게 전하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Oasis",
+       "ko": "오아시스",
+       "en": "The Oasis",
+       "level": "61",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "모래의 여왕 샤카리",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "67",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Queen_of_the_Sands",
+         "ko": "모래의 여왕",
+         "kind": "optional",
+         "reward": "기술의 서, 병에 담긴 태풍, 패시브 스킬 포인트 1포인트, 샤카리의 영혼",
+         "desc": "바스티리 사막에서 오아시스로 이어지는 길을 이상한 모래 폭풍이 가로막고 있습니다. 모래 폭풍을 제거할 방법에 관해 하이게이트에서 씬과 대화하십시오.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Foothills",
+       "ko": "구릉",
+       "en": "The Foothills",
+       "level": "62",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Fastis_Fortuna",
+         "ko": "미래를 암시하는 달력",
+         "kind": "optional",
+         "reward": "후회의 서, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "페타루스와 반야가 구릉 어딘가에 있는 전설적인 마라케스 유물인 행운의 달력을 찾아달라고 부탁했습니다.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Tunnel",
+       "ko": "터널",
+       "en": "The Tunnel",
+       "level": "62",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Quarry",
+       "ko": "채석장",
+       "en": "The Quarry",
+       "level": "63",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "바람의 여왕 가루칸",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Highgate",
+       "ko": "하이게이트",
+       "en": "Highgate",
+       "level": "67",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "The_Ruler_of_Highgate",
+         "ko": "하이게이트의 지도자",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트, 가루칸의 영혼",
+         "desc": "키라가 오연을 납치하였고, 오연을 제물로 바쳐서 마라케스 여신인 가루칸을 불러낼 계획입니다. 터널을 지나 채석장에서 키라를 처치하고 오연을 구하십시오.",
+         "perm": true
+        }
+       ]
+      },
+      {
+       "zone": "The_Refinery",
+       "ko": "제련소",
+       "en": "The Refinery",
+       "level": "63",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "아두스 장군",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Belly_of_the_Beast",
+       "ko": "짐승의 소굴",
+       "en": "The Belly of the Beast",
+       "level": "63",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Rotting_Core",
+       "ko": "썩어가는 중심부",
+       "en": "The Rotting Core",
+       "level": "64",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "검은 영혼 도이드리",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "부서진 말리가로",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "족쇄 풀린 샤브론",
+         "optional": false,
+         "act": false
+        },
+        {
+         "ko": "타락한 삼위일체",
+         "optional": false,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Recurring_Nightmare",
+         "ko": "반복되는 악몽",
+         "kind": "required",
+         "desc": "하이게이트에 있는 씬과 대화하여 짐승과 앞으로의 일에 관해 논의하십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "피의 수로",
+       "en": "The Blood Aqueduct",
+       "level": "61",
+       "town": false,
+       "waypoint": true,
+       "zone": "The_Blood_Aqueduct",
+       "bosses": [
+        {
+         "ko": "죽음의 영액 살점파멸",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "탈출한 원령",
+         "optional": true,
+         "act": false
+        },
+        {
+         "ko": "창백한 사령관",
+         "optional": true,
+         "act": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "The_Lords_Labyrinth",
+       "ko": "군주의 미궁",
+       "kind": "ascend",
+       "desc": "무자비한 미궁에 진입하기 위하여 모든 전직 시험을 통과하십시오.",
+       "perm": false
+      }
+     ]
+    },
+    {
+     "id": "a10",
+     "title": "액트 10",
+     "steps": [
+      {
+       "zone": "Oriath_Docks",
+       "ko": "오리아스 부두",
+       "en": "Oriath Docks",
+       "level": "69",
+       "town": true,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Cathedral_Rooftop",
+       "ko": "대성당 옥상",
+       "en": "The Cathedral Rooftop",
+       "level": "64",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "역병날개",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ravaged_Square",
+       "ko": "파괴된 광장",
+       "en": "The Ravaged Square",
+       "level": "64",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "The_Control_Blocks",
+       "ko": "관리 구역",
+       "en": "The Control Blocks",
+       "level": "66",
+       "town": false,
+       "waypoint": true,
+       "revisit": false
+      },
+      {
+       "zone": "Oriath_Docks",
+       "ko": "오리아스 부두",
+       "en": "Oriath Docks",
+       "level": "69",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Safe_Passage",
+         "ko": "안전한 길",
+         "kind": "required",
+         "reward": "신성한 생명력 플라스크",
+         "desc": "배넌이 키타바의 광신자들 때문에 대성당 옥상에 갇혔습니다. 배넌을 찾아 구하십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Ossuary",
+       "ko": "납골당",
+       "en": "The Ossuary",
+       "level": "67",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "quests": [
+        {
+         "slug": "No_Love_for_Old_Ghosts",
+         "ko": "노귀를 위한 사랑은 없다",
+         "kind": "optional",
+         "reward": "후회의 서, 패시브 스킬 재설계 포인트 2포인트",
+         "desc": "웨일럼이 납골당 내부 뼈 구덩이를 수색하여 앗지리 여왕이 갖고 있었던 매혹의 영액을 찾아달라고 부탁했습니다.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "미궁 시험(Trial of Ascendancy) 장소 찾기"
+       ]
+      },
+      {
+       "zone": "The_Control_Blocks",
+       "ko": "관리 구역",
+       "en": "The Control Blocks",
+       "level": "66",
+       "town": false,
+       "waypoint": true,
+       "revisit": true,
+       "bosses": [
+        {
+         "ko": "바일렌타",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Oriath_Docks",
+       "ko": "오리아스 부두",
+       "en": "Oriath Docks",
+       "level": "69",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Vilentas_Vengeance",
+         "ko": "바일렌타의 복수",
+         "kind": "optional",
+         "reward": "기술의 서, 패시브 스킬 포인트 1포인트",
+         "desc": "라니가 배신자 바일렌타를 찾아내 처치해 달라고 부탁했습니다. 관리 구역을 수색하십시오.",
+         "perm": true
+        },
+        {
+         "slug": "The_Lords_Labyrinth",
+         "ko": "군주의 미궁",
+         "kind": "ascend",
+         "desc": "무자비한 미궁에 진입하기 위하여 모든 전직 시험을 통과하십시오.",
+         "perm": false
+        }
+       ],
+       "notes": [
+        "무자비 미궁 도전"
+       ]
+      },
+      {
+       "zone": "The_Torched_Courts",
+       "ko": "타오르는 법정",
+       "en": "The Torched Courts",
+       "level": "65",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Desecrated_Chambers",
+       "ko": "무너진 방",
+       "en": "The Desecrated Chambers",
+       "level": "65",
+       "town": false,
+       "waypoint": true,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "재조립된 아배리우스",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Oriath_Docks",
+       "ko": "오리아스 부두",
+       "en": "Oriath Docks",
+       "level": "69",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "Death_and_Rebirth",
+         "ko": "죽음과 부활",
+         "kind": "required",
+         "reward": "검투사 판금 갑옷",
+         "desc": "배넌이 키타바의 뿔을 뚫고 키타바를 물리치기 위해서는 아배리우스의 지팡이가 필요하다고 합니다. 무너진 방을 수색하여 지팡이를 찾으십시오.",
+         "perm": false
+        }
+       ]
+      },
+      {
+       "zone": "The_Canals",
+       "ko": "운하",
+       "en": "The Canals",
+       "level": "66",
+       "town": false,
+       "waypoint": false,
+       "revisit": false
+      },
+      {
+       "zone": "The_Feeding_Trough",
+       "ko": "먹이통",
+       "en": "The Feeding Trough",
+       "level": "67",
+       "town": false,
+       "waypoint": false,
+       "revisit": false,
+       "bosses": [
+        {
+         "ko": "만족을 모르는 키타바",
+         "optional": false,
+         "act": false
+        }
+       ]
+      },
+      {
+       "zone": "Oriath_Docks",
+       "ko": "오리아스 부두",
+       "en": "Oriath Docks",
+       "level": "69",
+       "town": true,
+       "waypoint": true,
+       "revisit": true,
+       "quests": [
+        {
+         "slug": "An_End_to_Hunger",
+         "ko": "허기의 끝",
+         "kind": "required",
+         "reward": "기술의 서, 패시브 스킬 포인트 2포인트",
+         "desc": "키타바의 뿔이 키타바가 허기를 채우는 운하로의 길을 가로막고 있습니다. 뿔을 뚫고 지나갈 방법을 찾으십시오. (죽음과 부활 퀘스트 완료 시 다음단계가 진행됩니다.)",
+         "perm": true
+        }
+       ]
+      }
+     ],
+     "extraZones": [
+      {
+       "ko": "성유물 보관실",
+       "en": "The Reliquary",
+       "level": "67",
+       "town": false,
+       "waypoint": true,
+       "zone": "The_Reliquary",
+       "bosses": [
+        {
+         "ko": "음울한 얼굴 시그네우스",
+         "optional": true,
+         "act": false
+        }
+       ],
+       "quests": [
+        {
+         "slug": "Map_to_Tsoatha",
+         "ko": "소아사로의 지도",
+         "kind": "optional",
+         "reward": "소박한 띠",
+         "desc": "릴리가 소아사로의 전설적인 지도인 눈물방울을 찾아달라고 부탁했습니다. 성유물 보관실을 수색하십시오.",
+         "perm": false
+        }
+       ]
+      }
+     ],
+     "extraQuests": [
+      {
+       "slug": "Toward_the_Future",
+       "ko": "미래를 향해",
+       "kind": "required",
+       "desc": "이제 배를 타고 오리아스를 떠날 때입니다. 릴리 로스와 대화하여 에필로그로 가십시오.",
+       "perm": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
