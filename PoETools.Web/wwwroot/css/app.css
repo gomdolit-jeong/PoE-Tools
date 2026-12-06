@@ -798,6 +798,7 @@ a.back { display: inline-block; text-decoration: none; }
 }
 .mr-mod.avoid { border-color: #8a3a2a; }
 .mr-mod.want { border-color: #3f7a3a; }
+.mr-group { font-style: normal; font-size: 0.75em; padding: 1px 6px; margin-right: 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--gold); }
 .mr-mod-text { flex: 1; display: flex; flex-direction: column; gap: 2px; white-space: pre-line; }
 .mr-mod-text small { color: var(--muted); font-size: .78rem; }
 .mr-btn {

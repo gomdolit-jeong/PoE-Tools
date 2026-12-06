@@ -1,23 +1,30 @@
 @page "/maps"
+@page "/maps2"
 @using System.Text.Json
 @using PoETools.Web.Core
 @inject HttpClient Http
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 
 <PageTitle>지도 정규식 - PoE Tools</PageTitle>
 
 <main class="shell wide">
     <header class="hero">
         <h1>Map Regex</h1>
-        <p class="tagline">피하고 싶은 지도 옵션을 고르면 창고·상점 검색창에 붙여 넣을 정규식을 만들어 드려요</p>
+        <p class="tagline">PoE 1 지도, PoE 2 경로석·서판 옵션을 고르면 창고·상점 검색창에 붙여 넣을 정규식을 만들어 드려요</p>
     </header>
 
     <section class="panel mr-result">
         <a class="back" href="./">← 처음으로</a>
+        <div class="tabs mr-kinds" role="tablist">
+            <button type="button" role="tab" class="tab @(kind == Kind.Map ? "active" : "")" @onclick="() => SetKind(Kind.Map)">PoE 1 지도</button>
+            <button type="button" role="tab" class="tab @(kind == Kind.Waystone ? "active" : "")" @onclick="() => SetKind(Kind.Waystone)">PoE 2 경로석</button>
+            <button type="button" role="tab" class="tab @(kind == Kind.Tablet ? "active" : "")" @onclick="() => SetKind(Kind.Tablet)">PoE 2 서판</button>
+        </div>
         <div class="mr-langs tj-mode">
             <span>게임 클라이언트</span>
-            <button type="button" class="@(language == MapLanguage.Korean ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.Korean)">한글 (카카오)</button>
-            <button type="button" class="@(language == MapLanguage.English ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.English)">영문</button>
+            <button type="button" class="@(S.Language == MapLanguage.Korean ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.Korean)">@(kind == Kind.Map ? "한글 (카카오)" : "한글")</button>
+            <button type="button" class="@(S.Language == MapLanguage.English ? "on" : "")" @onclick="() => SetLanguage(MapLanguage.English)">영문</button>
         </div>
 
         <div class="mr-output">
@@ -30,7 +37,7 @@
         @if (result is not null)
         {
             <p class="tj-help @(result.TooLong ? "bad" : "")">
-                @(result.Length)/@(MapRegexResult.GameLimit)자 · 피할 옵션 @(avoid.Count)개 · 원하는 옵션 @(want.Count)개
+                @(result.Length)/@(MapRegexResult.GameLimit)자 · 피할 옵션 @(S.Avoid.Count)개 · 원하는 옵션 @(S.Want.Count)개
                 @if (result.TooLong)
                 {
                     <span> · 게임 검색창 글자 수를 넘었어요. 옵션을 줄여 주세요</span>
@@ -41,63 +48,118 @@
                 }
             </p>
         }
-        <p class="tj-help">게임에서 창고나 상점 검색창에 붙여 넣으면 조건에 맞는 지도가 밝게 표시돼요. 따옴표 묶음끼리는 "그리고", 묶음 안의 |는 "또는", 앞의 !는 "없는 것"이에요.</p>
+        <p class="tj-help">게임에서 창고나 상점 검색창에 붙여 넣으면 조건에 맞는 @(KindName)이 밝게 표시돼요. 따옴표 묶음끼리는 "그리고", 묶음 안의 |는 "또는", 앞의 !는 "없는 것"이에요.</p>
     </section>
 
-    @if (catalog is null)
+    @if (Catalog is null)
     {
         <section class="panel">
-            <p class="tj-help">@(loadFailed ? "지도 옵션 목록을 받지 못했어요. 새로고침해 주세요." : "지도 옵션 목록을 불러오는 중이에요…")</p>
+            <p class="tj-help">@(loadFailed ? "옵션 목록을 받지 못했어요. 새로고침해 주세요." : "옵션 목록을 불러오는 중이에요…")</p>
         </section>
     }
     else
     {
-        <section class="panel">
-            <h2>머리 줄 최소 수치</h2>
-            <div class="mr-headers">
-                @foreach (var h in catalog.Headers)
+        @if (kind == Kind.Waystone)
+        {
+            <section class="panel">
+                <h2>경로석 등급</h2>
+                <div class="tj-mode" style="margin-top:0">
+                    <input type="number" min="1" max="16" class="tj-weight" placeholder="1" value="@(S.TierMin?.ToString() ?? "")"
+                           @onchange="e => SetTier(e.Value?.ToString(), true)" />
+                    <span>~</span>
+                    <input type="number" min="1" max="16" class="tj-weight" placeholder="16" value="@(S.TierMax?.ToString() ?? "")"
+                           @onchange="e => SetTier(e.Value?.ToString(), false)" />
+                    <span>등급 (비우면 상관없음)</span>
+                </div>
+            </section>
+        }
+
+        @if (kind == Kind.Tablet)
+        {
+            <section class="panel">
+                <h2>서판 종류와 잔여 사용 횟수</h2>
+                <div class="tj-mode" style="margin-top:0">
+                    <span>종류 (하나라도)</span>
+                    @for (int i = 0; i < Catalog.Types.Count; i++)
+                    {
+                        var id = Catalog.TypeIds[i];
+                        var type = Catalog.Types[i];
+                        <button type="button" class="@(S.Types.Contains(id) ? "on" : "")" title="@type.DisplayText" @onclick="() => ToggleType(id)">@type.Group</button>
+                    }
+                </div>
+                <div class="tj-mode">
+                    <span>잔여 사용 횟수</span>
+                    <input type="number" min="1" max="99" class="tj-weight" value="@(S.UsesMin?.ToString() ?? "")"
+                           @onchange="e => SetUses(e.Value?.ToString())" />
+                    <span>회 이상 (서판의 "@(S.Language == MapLanguage.Korean ? "잔여 사용 횟수 10회" : "10 uses remaining")" 줄)</span>
+                </div>
+            </section>
+        }
+
+        @if (Catalog.Headers.Count > 0)
+        {
+            <section class="panel">
+                <h2>머리 줄 최소 수치</h2>
+                <div class="mr-headers">
+                    @foreach (var h in Catalog.Headers)
+                    {
+                        var usable = !string.IsNullOrWhiteSpace(S.Language == MapLanguage.Korean ? h.Ko : h.En);
+                        <label class="mr-header @(usable ? "" : "off")" title="@(h.Hint ?? (S.Language == MapLanguage.Korean ? h.Ko : h.En) + ": +30%")">
+                            <span>@h.Label</span>
+                            <input type="number" min="0" max="999" class="tj-weight" disabled="@(!usable)"
+                                   value="@(S.Mins.TryGetValue(h.Id, out var v) ? v.ToString() : "")"
+                                   @onchange="e => SetMin(h.Id, e.Value?.ToString())" />
+                            <small>% 이상</small>
+                        </label>
+                    }
+                </div>
+                <div class="tj-mode">
+                    <span>여러 개 입력하면</span>
+                    <button type="button" class="@(S.HeaderAny ? "" : "on")" @onclick="() => SetHeaderAny(false)">모두 맞아야</button>
+                    <button type="button" class="@(S.HeaderAny ? "on" : "")" @onclick="() => SetHeaderAny(true)">하나라도 맞으면</button>
+                </div>
+                @if (kind == Kind.Map && S.Language == MapLanguage.Korean)
                 {
-                    var usable = !string.IsNullOrWhiteSpace(language == MapLanguage.Korean ? h.Ko : h.En);
-                    <label class="mr-header @(usable ? "" : "off")" title="@h.Hint">
-                        <span>@h.Label</span>
-                        <input type="number" min="0" max="999" class="tj-weight" disabled="@(!usable)"
-                               value="@(mins.TryGetValue(h.Id, out var v) ? v.ToString() : "")"
-                               @onchange="e => SetMin(h.Id, e.Value?.ToString())" />
-                        <small>% 이상</small>
-                    </label>
+                    <p class="tj-help">한글 클라이언트의 점술 카드 머리 줄 이름은 아직 확인하지 못해서 한글 정규식에서는 빠져요.</p>
                 }
-            </div>
-            <div class="tj-mode">
-                <span>여러 개 입력하면</span>
-                <button type="button" class="@(headerAny ? "" : "on")" @onclick="() => SetHeaderAny(false)">모두 맞아야</button>
-                <button type="button" class="@(headerAny ? "on" : "")" @onclick="() => SetHeaderAny(true)">하나라도 맞으면</button>
-            </div>
-            @if (language == MapLanguage.Korean)
-            {
-                <p class="tj-help">한글 클라이언트의 점술 카드 머리 줄 이름은 아직 확인하지 못해서 한글 정규식에서는 빠져요.</p>
-            }
-        </section>
+                @if (kind == Kind.Waystone)
+                {
+                    <p class="tj-help">경로석 옵션의 덤 효과(경로석 더 많음, 희귀도, 무리 규모 등)는 옵션 줄이 아니라 위쪽 머리 줄에 합쳐져 보여요. 그래서 여기서 수치로 골라요.</p>
+                }
+            </section>
+        }
 
         <section class="panel">
-            <h2>지도 옵션</h2>
+            <h2>@(kind == Kind.Map ? "지도" : kind == Kind.Waystone ? "경로석" : "서판") 옵션</h2>
             <div class="tj-finder-bar">
                 <input class="tj-filter" placeholder="옵션 찾기 (한글·영문, 띄어쓰기로 여러 말)" @bind="filter" @bind:event="oninput" />
                 <div class="tj-mode" style="margin-top:0">
                     <span>원하는 옵션</span>
-                    <button type="button" class="@(wantAll ? "" : "on")" @onclick="() => SetWantAll(false)">하나라도</button>
-                    <button type="button" class="@(wantAll ? "on" : "")" @onclick="() => SetWantAll(true)">모두</button>
-                    <button type="button" class="tj-clear" @onclick="Clear" disabled="@(avoid.Count + want.Count == 0)">선택 지우기</button>
+                    <button type="button" class="@(S.WantAll ? "" : "on")" @onclick="() => SetWantAll(false)">하나라도</button>
+                    <button type="button" class="@(S.WantAll ? "on" : "")" @onclick="() => SetWantAll(true)">모두</button>
+                    <button type="button" class="tj-clear" @onclick="Clear" disabled="@(S.Avoid.Count + S.Want.Count == 0)">선택 지우기</button>
                 </div>
             </div>
+            @if (Groups.Count > 1)
+            {
+                <div class="tj-mode">
+                    <span>분류</span>
+                    <button type="button" class="@(group is null ? "on" : "")" @onclick="() => group = null">전체</button>
+                    @foreach (var g in Groups)
+                    {
+                        <button type="button" class="@(group == g ? "on" : "")" @onclick="() => group = g">@g</button>
+                    }
+                </div>
+            }
             <p class="tj-help">옵션마다 <b class="mr-avoid-text">피하기</b>(있으면 빼기) 또는 <b class="mr-want-text">원하기</b>(있어야 표시)를 누르세요. 한 번 더 누르면 풀려요.</p>
-            @if (avoid.Count + want.Count > 0)
+            @if (S.Avoid.Count + S.Want.Count > 0)
             {
                 <div class="mr-chips">
-                    @foreach (var mod in catalog.Mods.Where(m => avoid.Contains(m.English) || want.Contains(m.English)))
+                    @foreach (var mod in Catalog.Mods.Where(m => S.Avoid.Contains(m.English) || S.Want.Contains(m.English)))
                     {
-                        var isAvoid = avoid.Contains(mod.English);
+                        var isAvoid = S.Avoid.Contains(mod.English);
                         <button type="button" class="mr-chip @(isAvoid ? "avoid" : "want")" title="눌러서 풀기"
-                                @onclick="() => Toggle(mod, isAvoid ? avoid : want, isAvoid ? want : avoid)">
+                                @onclick="() => Toggle(mod, isAvoid ? S.Avoid : S.Want, isAvoid ? S.Want : S.Avoid)">
                             @mod.DisplayText ✕
                         </button>
                     }
@@ -107,79 +169,130 @@
             <ul class="mr-mods">
                 @foreach (var mod in VisibleMods())
                 {
-                    var state = avoid.Contains(mod.English) ? "avoid" : want.Contains(mod.English) ? "want" : "";
+                    var state = S.Avoid.Contains(mod.English) ? "avoid" : S.Want.Contains(mod.English) ? "want" : "";
                     @* 클라이언트 언어와 상관없이 한글 문구를 위에, 영문 문구를 아래에 보여 줍니다. *@
                     <li class="mr-mod @state">
                         <span class="mr-mod-text">
-                            <span>@mod.DisplayText</span>
+                            <span>
+                                @if (kind != Kind.Map && mod.Group is not null)
+                                {
+                                    <em class="mr-group">@mod.Group</em>
+                                }
+                                @mod.DisplayText
+                            </span>
                             @if (mod.Korean is not null)
                             {
                                 <small>@mod.English</small>
                             }
                         </span>
-                        <button type="button" class="mr-btn avoid @(state == "avoid" ? "on" : "")" @onclick="() => Toggle(mod, avoid, want)">피하기</button>
-                        <button type="button" class="mr-btn want @(state == "want" ? "on" : "")" @onclick="() => Toggle(mod, want, avoid)">원하기</button>
+                        <button type="button" class="mr-btn avoid @(state == "avoid" ? "on" : "")" @onclick="() => Toggle(mod, S.Avoid, S.Want)">피하기</button>
+                        <button type="button" class="mr-btn want @(state == "want" ? "on" : "")" @onclick="() => Toggle(mod, S.Want, S.Avoid)">원하기</button>
                     </li>
                 }
             </ul>
             <p class="tj-help">
-                옵션 문구는 거래소 데이터(3.30)의 카카오 공식 한글 문구예요. 영문 클라이언트를 골라도 목록은 한글로 보이고, 정규식만 영문으로 만들어져요. 다른 옵션 글자 안에 통째로 들어 있는 몇몇 옵션은 정확히 구분하지 못할 수 있어요.
+                @if (kind == Kind.Map)
+                {
+                    <span>옵션 문구는 거래소 데이터(3.30)의 카카오 공식 한글 문구예요.</span>
+                }
+                else
+                {
+                    <span>옵션 문구는 poe2db의 게임 파일 문구(PoE 2 0.5)예요. 패치로 옵션이 바뀌면 맞지 않을 수 있어요.</span>
+                }
+                영문 클라이언트를 골라도 목록은 한글로 보이고, 정규식만 영문으로 만들어져요. 다른 옵션 글자 안에 통째로 들어 있는 몇몇 옵션은 정확히 구분하지 못할 수 있어요.
             </p>
         </section>
     }
 </main>
 
 @code {
-    const string StorageKey = "map-regex";
+    enum Kind { Map, Waystone, Tablet }
 
-    MapModCatalog? catalog;
-    bool loadFailed;
-    MapLanguage language = MapLanguage.Korean;
-    readonly HashSet<string> avoid = [];
-    readonly HashSet<string> want = [];
-    readonly Dictionary<string, int> mins = [];
-    bool wantAll;
-    bool headerAny;
-    string filter = "";
-    MapRegexResult? result;
-    bool copied;
+    /// <summary>탭 하나의 고른 조건. 탭마다 따로 저장합니다.</summary>
+    sealed class State
+    {
+        public MapLanguage Language = MapLanguage.Korean;
+        public readonly HashSet<string> Avoid = [];
+        public readonly HashSet<string> Want = [];
+        public readonly Dictionary<string, int> Mins = [];
+        public bool WantAll;
+        public bool HeaderAny;
+        public readonly HashSet<string> Types = [];
+        public int? UsesMin;
+        public int? TierMin;
+        public int? TierMax;
+    }
 
-    sealed record Saved(string? Language, List<string>? Avoid, List<string>? Want, Dictionary<string, int>? Mins, bool WantAll, bool HeaderAny);
+    sealed record Saved(string? Language, List<string>? Avoid, List<string>? Want, Dictionary<string, int>? Mins, bool WantAll, bool HeaderAny,
+                        List<string>? Types = null, int? UsesMin = null, int? TierMin = null, int? TierMax = null);
 
     static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
 
+    Kind kind = Kind.Map;
+    readonly Dictionary<Kind, State> states = new() { [Kind.Map] = new(), [Kind.Waystone] = new(), [Kind.Tablet] = new() };
+    readonly Dictionary<Kind, MapModCatalog> catalogs = [];
+    bool loadFailed;
+    string filter = "";
+    string? group;
+    MapRegexResult? result;
+    bool copied;
+
+    State S => states[kind];
+    MapModCatalog? Catalog => catalogs.GetValueOrDefault(kind);
+    string KindName => kind switch { Kind.Map => "지도", Kind.Waystone => "경로석", _ => "서판" };
+
+    // PoE 1 지도는 예전 저장 이름을 그대로 씁니다.
+    static string StorageKey(Kind k) => k switch { Kind.Map => "map-regex", Kind.Waystone => "map-regex-waystone", _ => "map-regex-tablet" };
+
+    List<string> Groups => Catalog?.Mods.Select(m => m.Group).OfType<string>().Distinct().ToList() ?? [];
+
     protected override async Task OnInitializedAsync()
     {
+        if (Nav.Uri.TrimEnd('/').EndsWith("/maps2", StringComparison.OrdinalIgnoreCase))
+            kind = Kind.Waystone;
         try
         {
-            var data = await Http.GetFromJsonAsync<MapModData>("data/map-mods.json", Options);
-            catalog = data is null ? null : new MapModCatalog(data);
-            loadFailed = catalog is null;
+            var map = await Http.GetFromJsonAsync<MapModData>("data/map-mods.json", Options);
+            if (map is not null)
+                catalogs[Kind.Map] = new MapModCatalog(map);
+            var poe2 = await Http.GetFromJsonAsync<Poe2MapData>("data/poe2-map-mods.json", Options);
+            if (poe2?.Waystone is not null)
+                catalogs[Kind.Waystone] = new MapModCatalog(poe2.Waystone, decomposeHangul: true);
+            if (poe2?.Tablet is not null)
+                catalogs[Kind.Tablet] = new MapModCatalog(poe2.Tablet, decomposeHangul: true);
+            loadFailed = catalogs.Count < 3;
         }
         catch
         {
             loadFailed = true;
         }
-        await LoadSaved();
+        foreach (var k in states.Keys)
+            await LoadSaved(k);
         Rebuild();
     }
 
-    async Task LoadSaved()
+    async Task LoadSaved(Kind k)
     {
         try
         {
-            var json = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+            var json = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey(k));
             if (string.IsNullOrEmpty(json) || JsonSerializer.Deserialize<Saved>(json, Options) is not { } s)
                 return;
-            language = s.Language == "en" ? MapLanguage.English : MapLanguage.Korean;
-            // 목록에서 사라진 옵션(리그가 바뀌어 문구가 바뀐 것)은 버립니다.
-            var known = catalog?.Mods.Select(m => m.English).ToHashSet() ?? [];
-            avoid.UnionWith((s.Avoid ?? []).Where(known.Contains));
-            want.UnionWith((s.Want ?? []).Where(known.Contains));
+            var state = states[k];
+            state.Language = s.Language == "en" ? MapLanguage.English : MapLanguage.Korean;
+            // 목록에서 사라진 옵션(리그·패치로 문구가 바뀐 것)은 버립니다.
+            var known = catalogs.GetValueOrDefault(k)?.Mods.Select(m => m.English).ToHashSet() ?? [];
+            state.Avoid.UnionWith((s.Avoid ?? []).Where(known.Contains));
+            state.Want.UnionWith((s.Want ?? []).Where(known.Contains));
             foreach (var (id, min) in s.Mins ?? [])
-                mins[id] = min;
-            wantAll = s.WantAll;
-            headerAny = s.HeaderAny;
+                state.Mins[id] = min;
+            state.WantAll = s.WantAll;
+            state.HeaderAny = s.HeaderAny;
+            var types = catalogs.GetValueOrDefault(k)?.TypeIds.ToHashSet() ?? [];
+            state.Types.UnionWith((s.Types ?? []).Where(types.Contains));
+            state.UsesMin = s.UsesMin;
+            state.TierMin = s.TierMin;
+            state.TierMax = s.TierMax;
         }
         catch
         {
@@ -189,10 +302,12 @@
 
     async Task Save()
     {
-        var saved = new Saved(language == MapLanguage.English ? "en" : "ko", [.. avoid], [.. want], mins, wantAll, headerAny);
+        var s = S;
+        var saved = new Saved(s.Language == MapLanguage.English ? "en" : "ko", [.. s.Avoid], [.. s.Want], s.Mins, s.WantAll, s.HeaderAny,
+                              [.. s.Types], s.UsesMin, s.TierMin, s.TierMax);
         try
         {
-            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey, JsonSerializer.Serialize(saved, Options));
+            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey(kind), JsonSerializer.Serialize(saved, Options));
         }
         catch
         {
@@ -209,25 +324,66 @@
 
     void Rebuild()
     {
-        if (catalog is null)
+        result = null;
+        if (Catalog is not { } catalog)
             return;
-        var request = new MapRegexRequest { WantAll = wantAll, HeaderAny = headerAny };
+        var s = S;
+        var parts = new List<string>();
+        var skipped = new List<string>();
+
+        // 경로석 등급: 기본 아이템 이름 "Waystone (Tier 15)"
+        if (kind == Kind.Waystone && (s.TierMin is not null || s.TierMax is not null))
+        {
+            int min = Math.Clamp(s.TierMin ?? 1, 1, 16), max = Math.Clamp(s.TierMax ?? 16, 1, 16);
+            if (min <= max && !(min == 1 && max == 16))
+                parts.Add(MapRegexBuilder.TierRange(min, max, s.Language));
+        }
+
+        // 서판 종류(하나라도)와 잔여 사용 횟수
+        if (kind == Kind.Tablet)
+        {
+            var chosen = catalog.Types.Where((t, i) => s.Types.Contains(catalog.TypeIds[i])).ToList();
+            if (chosen.Count > 0 && chosen.Count < catalog.Types.Count)
+            {
+                var typeRequest = new MapRegexRequest();
+                typeRequest.Want.AddRange(chosen);
+                var typeResult = MapRegexBuilder.Build(typeRequest, s.Language, catalog.TypeCatalog(), []);
+                parts.Add(typeResult.Regex);
+                skipped.AddRange(typeResult.Skipped);
+            }
+            if (s.UsesMin is > 1)
+                parts.Add(MapRegexBuilder.UsesAtLeast(s.UsesMin.Value, s.Language));
+        }
+
+        var request = new MapRegexRequest { WantAll = s.WantAll, HeaderAny = s.HeaderAny };
         // 목록 순서대로 넣어서 고른 순서와 상관없이 같은 정규식이 나오게 합니다.
-        request.Avoid.AddRange(catalog.Mods.Where(m => avoid.Contains(m.English)));
-        request.Want.AddRange(catalog.Mods.Where(m => want.Contains(m.English)));
-        foreach (var (id, min) in mins)
+        request.Avoid.AddRange(catalog.Mods.Where(m => s.Avoid.Contains(m.English)));
+        request.Want.AddRange(catalog.Mods.Where(m => s.Want.Contains(m.English)));
+        foreach (var (id, min) in s.Mins)
             request.HeaderMins[id] = min;
-        result = MapRegexBuilder.Build(request, language, catalog, catalog.Headers);
+        var main = MapRegexBuilder.Build(request, s.Language, catalog, catalog.Headers);
+        parts.Add(main.Regex);
+        skipped.AddRange(main.Skipped);
+        result = new MapRegexResult(string.Join(" ", parts.Where(p => p.Length > 0)), skipped);
     }
 
     IEnumerable<MapModEntry> VisibleMods()
     {
-        if (catalog is null)
+        if (Catalog is null)
             return [];
         var words = filter.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return catalog.Mods
+        return Catalog.Mods
+            .Where(m => group is null || m.Group == group)
             .Where(m => words.All(w => m.English.Contains(w, StringComparison.OrdinalIgnoreCase)
                                        || (m.Korean?.Contains(w, StringComparison.OrdinalIgnoreCase) ?? false)));
+    }
+
+    void SetKind(Kind value)
+    {
+        kind = value;
+        group = null;
+        copied = false;
+        Rebuild();
     }
 
     async Task Toggle(MapModEntry mod, HashSet<string> set, HashSet<string> other)
@@ -240,37 +396,58 @@
         await Changed();
     }
 
+    async Task ToggleType(string id)
+    {
+        if (!S.Types.Remove(id))
+            S.Types.Add(id);
+        await Changed();
+    }
+
     async Task SetLanguage(MapLanguage value)
     {
-        language = value;
+        S.Language = value;
         await Changed();
     }
 
     async Task SetWantAll(bool value)
     {
-        wantAll = value;
+        S.WantAll = value;
         await Changed();
     }
 
     async Task SetHeaderAny(bool value)
     {
-        headerAny = value;
+        S.HeaderAny = value;
         await Changed();
     }
 
     async Task SetMin(string id, string? text)
     {
         if (int.TryParse(text, out var min) && min > 0)
-            mins[id] = Math.Min(min, 999);
+            S.Mins[id] = Math.Min(min, 999);
         else
-            mins.Remove(id);
+            S.Mins.Remove(id);
+        await Changed();
+    }
+
+    async Task SetUses(string? text)
+    {
+        S.UsesMin = int.TryParse(text, out var n) && n > 0 ? Math.Min(n, 99) : null;
+        await Changed();
+    }
+
+    async Task SetTier(string? text, bool isMin)
+    {
+        int? value = int.TryParse(text, out var n) && n > 0 ? Math.Clamp(n, 1, 16) : null;
+        if (isMin) S.TierMin = value;
+        else S.TierMax = value;
         await Changed();
     }
 
     async Task Clear()
     {
-        avoid.Clear();
-        want.Clear();
+        S.Avoid.Clear();
+        S.Want.Clear();
         await Changed();
     }
 
