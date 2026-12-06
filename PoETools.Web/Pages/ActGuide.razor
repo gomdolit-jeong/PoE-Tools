@@ -21,7 +21,8 @@
         else
         {
             <div class="tj-mode ag-games">
-                @foreach (var g in data.Games)
+                @* PoE 1 → PoE 2 순서 (캐시된 예전 데이터 순서와 상관없이) *@
+                @foreach (var g in data.Games.OrderBy(g => g.Id, StringComparer.Ordinal))
                 {
                     var id = g.Id;
                     <button type="button" class="@(id == gameId ? "on" : "")" @onclick="() => SelectGame(id)">@g.Name</button>

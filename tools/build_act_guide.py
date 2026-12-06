@@ -501,8 +501,8 @@ def main() -> None:
     data = {
         "source": "poe2db.tw·poedb.tw 한국어판 액트 표, 순서는 poe2db 위키 공략 제목·exile-leveling 경로 (" + time.strftime("%Y-%m-%d") + ")",
         "games": [
-            {"id": "poe2", "name": "PoE 2", "acts": poe2()},
             {"id": "poe1", "name": "PoE 1", "acts": poe1()},
+            {"id": "poe2", "name": "PoE 2", "acts": poe2()},
         ],
     }
     for game in data["games"]:
