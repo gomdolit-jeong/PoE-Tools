@@ -12,7 +12,7 @@
 퀘스트는 마지막으로 나오는 곳(끝내거나 보고하는 곳)에, 지역 표의 영구 보상은 그 보스를 잡는 곳(없으면 처음 가는 곳)에 붙입니다.
 경로에 없는 지역·퀘스트는 액트 끝의 "경로 밖" 목록으로 남깁니다.
 
-손으로 쓴 공략 팁은 tools/act_guide_tips.json ("poe2/The_Riverbank": "팁") 에서 처음 가는 곳에 붙입니다.
+손으로 쓴 공략·레이아웃 팁은 tools/act_guide_tips.json ("poe2/The_Riverbank" 또는 액트별 "poe1/a6/The_Coast": "팁") 에서 처음 가는 곳에 붙입니다.
 사용법: python tools/build_act_guide.py
 """
 
@@ -388,6 +388,10 @@ def build_act(act_id: str, title: str, zones: list[dict], quests: list[dict], vi
         else:
             extra_quest_zone.setdefault(target["slug"], []).append(q)
 
+    def tip_for(slug: str) -> str | None:
+        # 같은 지역이 다른 액트에 다시 나오면(PoE 1 액트 1·6 해안 등) "게임/액트/지역" 키가 먼저입니다.
+        return tips.get(f"{game}/{act_id}/{slug}") or tips.get(f"{game}/{slug}")
+
     steps, seen = [], set()
     reward_done: set[tuple[str, str]] = set()
     first_visit = {}
@@ -431,8 +435,8 @@ def build_act(act_id: str, title: str, zones: list[dict], quests: list[dict], vi
         if slug not in seen:
             if zone.get("points"):
                 step["points"] = zone["points"]
-            if tips.get(f"{game}/{slug}"):
-                step["tip"] = tips[f"{game}/{slug}"]
+            if tip_for(slug):
+                step["tip"] = tip_for(slug)
         # 할 일이 없는 다시 방문(지나가기·마을 왕복)은 빼서 깨는 순서만 남깁니다.
         busy = any(k in step for k in ("bosses", "quests", "rewards", "notes"))
         if slug not in seen or busy:
@@ -449,8 +453,8 @@ def build_act(act_id: str, title: str, zones: list[dict], quests: list[dict], vi
             extra["bosses"] = [{"ko": b["ko"], "optional": True, "act": b.get("act", False)} for b in zone["bosses"]]
         if zone.get("rewards"):
             extra["rewards"] = zone["rewards"]
-        if tips.get(f"{game}/{zone['slug']}"):
-            extra["tip"] = tips[f"{game}/{zone['slug']}"]
+        if tip_for(zone["slug"]):
+            extra["tip"] = tip_for(zone["slug"])
         if zone["slug"] in extra_quest_zone:
             extra["quests"] = extra_quest_zone[zone["slug"]]
         extra_zones.append(extra)

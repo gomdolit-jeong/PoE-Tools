@@ -23,7 +23,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "해안을 따라 오른쪽 위로 가면 힐록이 있어요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -51,7 +52,8 @@
        "level": "2",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 벽을 따라가면 갯벌이에요. 물결 섬 입구는 웨이포인트 근처예요."
       },
       {
        "zone": "The_Mud_Flats",
@@ -70,7 +72,8 @@
          "desc": "타클레이가 황제의 대로와 거기서 이어지는 내륙의 숲으로 가는 길을 찾아달라고 부탁했습니다.",
          "perm": true
         }
-       ]
+       ],
+       "tip": "작은 물줄기들이 퀘스트 물건 3개를 이어 줘요. 물줄기를 따라가세요."
       },
       {
        "zone": "The_Submerged_Passage",
@@ -79,7 +82,8 @@
        "level": "5",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "다리를 찾아 건너면 바위 턱으로 가요."
       },
       {
        "zone": "The_Tidal_Island",
@@ -95,7 +99,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "절벽이 없는 쪽으로 돌아가는 게 가장 짧아요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -147,7 +152,8 @@
        "level": "6",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "웨이포인트 근처에 삼각형으로 놓인 작은 돌들이 출구 방향을 가리켜요."
       },
       {
        "zone": "The_Climb",
@@ -156,7 +162,8 @@
        "level": "7",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "계속 위로 올라가면 돼요. 웨이포인트는 시작 지점 근처 옆쪽이에요."
       },
       {
        "zone": "The_Lower_Prison",
@@ -165,7 +172,8 @@
        "level": "8~9",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "하층은 오른쪽을 먼저, 상층은 왼쪽을 먼저 보세요. 하층 웨이포인트 근처에 전직 시련이 있어요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -231,7 +239,8 @@
        "level": "10",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길 옆에 아래로 내려가는 턱이 있는 쪽(대개 오른쪽)으로 가면 배들의 묘지예요. 길 끝 막다른 출구는 가짜예요."
       },
       {
        "zone": "The_Ship_Graveyard",
@@ -247,7 +256,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "배들의 묘지 동굴은 지역 가운데쯤 부서진 배 근처에 있어요. 진노의 암굴 입구는 벽에 붙어 있어요."
       },
       {
        "zone": "The_Cavern_of_Wrath",
@@ -256,7 +266,8 @@
        "level": "12~13",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "분노의 암굴 출구는 오른쪽 아래일 때가 많아요. 유령을 따라가고, 금화 더미가 보이면 메르베일이 가까워요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -317,6 +328,7 @@
          "act": false
         }
        ],
+       "tip": "선택 지역이에요. 한 바퀴 돌며 다 잡으면 끝나요.",
        "quests": [
         {
          "slug": "A_Dirty_Job",
@@ -341,7 +353,8 @@
          "optional": true,
          "act": false
         }
-       ]
+       ],
+       "tip": "입구에서 곧장 멀어지는 방향으로 가면 스트랭글참이 있어요."
       }
      ],
      "extraQuests": [
@@ -373,7 +386,8 @@
        "level": "13",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 벽을 따라가세요."
       },
       {
        "zone": "The_Forest_Encampment",
@@ -391,7 +405,8 @@
        "level": "14",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가면 갈림길이에요. 굴 입구는 길 옆에 있어요."
       },
       {
        "zone": "The_Den",
@@ -409,7 +424,8 @@
        "level": "15",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라 웨이포인트로 가세요. 북쪽은 죄악의 방, 동쪽은 부서진 다리, 남쪽은 몰락한 성소 유적이에요."
       },
       {
        "zone": "The_Den",
@@ -463,7 +479,8 @@
        ],
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "1층은 가운데로 돌아 들어가면 웨이포인트가 있고, 그 옆 복도가 늘 다음 층으로 이어져요. 2층 보스는 오른쪽 아래, 전직 시련은 왼쪽 위예요."
       },
       {
        "zone": "The_Forest_Encampment",
@@ -491,7 +508,8 @@
        "level": "16",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가면 지하실 입구예요."
       },
       {
        "zone": "The_Crypt_Level_1",
@@ -531,7 +549,8 @@
        "level": "15",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가세요. 습지대 입구는 늘 웨이포인트 근처, 길의 반대편에 있어요."
       },
       {
        "zone": "The_Western_Forest",
@@ -540,7 +559,8 @@
        "level": "17",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "알리라는 웨이포인트 쪽, 길이 끊긴 곳에 있어요. 거미의 방은 알리라 반대편, 거미줄 친 나무가 있는 쪽이에요."
       },
       {
        "zone": "The_Weavers_Chambers",
@@ -556,7 +576,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 길이 열려 있으면 왼쪽으로, 아니면 오른쪽으로 돌아가세요."
       },
       {
        "zone": "The_Forest_Encampment",
@@ -600,7 +621,8 @@
          "desc": "크레이틴이 경쟁자인 알리라와 오크의 목걸이를 가져와 달라고 부탁했습니다. 크레이틴이 보상을 해 줄 것입니다.{0}",
          "perm": false
         }
-       ]
+       ],
+       "tip": "길을 따라 오른쪽으로 가세요."
       },
       {
        "zone": "The_Wetlands",
@@ -616,7 +638,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "오크는 가운데에 있어요. 그다음 왼쪽으로 가면 웨이포인트와 바알 유적 통로가 함께 보여요."
       },
       {
        "zone": "The_Western_Forest",
@@ -709,7 +732,8 @@
          "desc": "거대하게 솟은 나무가 바알 유적으로 들어가는 길을 막고 있습니다. 시간이 흐르면 입구로 들어갈 방법이 생길지도 모릅니다.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "큰 진행 방향을 먼저 잡고 지그재그로 유적을 지나가세요."
       },
       {
        "zone": "The_Northern_Forest",
@@ -718,7 +742,8 @@
        "level": "21",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "물가를 따라 오른쪽 위로 가세요."
       },
       {
        "zone": "The_Caverns",
@@ -743,7 +768,8 @@
          "desc": "이 땅에 끔찍한 어둠을 불러오고 말았습니다. 이를 몰아낼 방법을 찾으십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "출구는 정해진 규칙이 약해요. 고대 피라미드의 출구는 대개 입구의 대각선 방향이에요."
       }
      ],
      "extraZones": [
@@ -795,7 +821,8 @@
        "level": "24",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "하수도 철창을 찾은 뒤 근처 계단으로 내려가고, 올라오는 계단에서 곧장 가면 화장터예요."
       },
       {
        "zone": "The_Crematorium",
@@ -814,7 +841,8 @@
        ],
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "왼쪽으로 가면 찾을 확률이 높아요."
       },
       {
        "zone": "The_Sarn_Encampment",
@@ -842,7 +870,8 @@
        "level": "26",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "웨이포인트 앞에 흉상 하나, 지나서 하나, 오른쪽 위에 마지막 하나가 있어요."
       },
       {
        "zone": "The_Marketplace",
@@ -851,7 +880,8 @@
        "level": "26",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "대개 오른쪽 위로, 조각상이 늘어선 홀을 지나세요. 지하 묘지 근처에 웨이포인트가 있어요. 다시 올 때는 오른쪽 벽을 따라가면 출구예요."
       },
       {
        "zone": "The_Catacombs",
@@ -891,7 +921,8 @@
        "level": "27",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 위에 실패와 황화물이 있고, 오른쪽으로 가면 솔라리스 사원이에요."
       },
       {
        "zone": "The_Solaris_Temple_Level_1",
@@ -900,7 +931,8 @@
        "level": "27",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "카펫을 따라가면 출구예요."
       },
       {
        "zone": "The_Solaris_Temple_Level_2",
@@ -909,7 +941,8 @@
        "level": "28",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "카펫을 따라가되 막다른 길이 있어요."
       },
       {
        "zone": "The_Docks",
@@ -928,7 +961,8 @@
          "desc": "치투스의 자두의 용도를 파악해야 합니다. 항구를 수색하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "황화물은 대개 왼쪽, 계단 아래에 있어요."
       },
       {
        "zone": "The_Solaris_Temple_Level_2",
@@ -978,7 +1012,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "위쪽은 루나리스 사원, 오른쪽은 황실 정원이에요."
       },
       {
        "zone": "The_Lunaris_Temple_Level_1",
@@ -994,7 +1029,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "1층은 카펫을 따라가세요. 2층은 계단을 계속 올라가 넓은 곳에 닿으면, 양쪽 수레 중 하나만 있는 쪽으로 가세요."
       },
       {
        "zone": "The_Sarn_Encampment",
@@ -1033,7 +1069,8 @@
        "revisit": false,
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "길을 끝까지 따라가세요. 도서관은 북쪽이에요."
       },
       {
        "zone": "The_Library",
@@ -1042,7 +1079,8 @@
        "level": "30~31",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "시오사는 지역 가운데 웨이포인트 근처에 있어요. 문서 보관소의 금빛 쪽지는 지역 곳곳에 흩어져 있어요."
       },
       {
        "zone": "The_Library",
@@ -1086,7 +1124,8 @@
          "desc": "파이어티가 죽은 자리에서 묵직하고 화려한 열쇠를 발견했습니다. 그리고어가 열쇠의 용도를 알고 있을지도 모릅니다.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "출구는 아무 모서리에나 나와서 대각선으로 가면 찾기 쉬워요. 상층은 대각선 위로 가다 바리케이드가 보이면 출구예요."
       }
      ],
      "extraZones": [],
@@ -1118,7 +1157,8 @@
        "level": "33",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "물길을 거슬러 올라가고, 길이 끝나면 다리를 건너세요."
       },
       {
        "zone": "Highgate",
@@ -1143,7 +1183,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "볼은 세 군데 중 한 곳에 있어요."
       },
       {
        "zone": "Highgate",
@@ -1171,7 +1212,8 @@
        "level": "34~35",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "1층 출구는 대개 왼쪽 위 모서리예요. 2층은 막다른 길이 많아요."
       },
       {
        "zone": "The_Crystal_Veins",
@@ -1180,7 +1222,8 @@
        "level": "36",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 아래로 돌아 왼쪽 위 출구로 가세요."
       },
       {
        "zone": "Highgate",
@@ -1218,7 +1261,8 @@
        "level": "37",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 위로 가세요. 막다른 길이 좀 있어요."
       },
       {
        "zone": "The_Grand_Arena",
@@ -1227,7 +1271,8 @@
        "level": "38",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "웨이포인트에서 왼쪽 아래로 간 뒤 길을 따라가세요."
       },
       {
        "zone": "Kaoms_Dream",
@@ -1236,7 +1281,8 @@
        "level": "37",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "통로와 다리를 따라가세요."
       },
       {
        "zone": "Kaoms_Stronghold",
@@ -1252,7 +1298,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "계단과 다리를 따라가세요."
       },
       {
        "zone": "The_Grand_Arena",
@@ -1309,7 +1356,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "1·2층 모두 왼쪽 위를 노리세요. 막다른 길이 많아요."
       },
       {
        "zone": "The_Harvest",
@@ -1349,7 +1397,8 @@
          "desc": "파이어티가 어둠의 중심부로 길을 열기 위해서는 말라카이의 내장 세 개가 필요하다고 합니다. 수확소에서 내장을 찾아 파이어티에게 전하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "보스 하나는 늘 오른쪽, 둘은 왼쪽에 있어요."
       },
       {
        "zone": "Highgate",
@@ -1386,7 +1435,8 @@
          "desc": "오리아스로 돌아가는 포탈을 찾아야 합니다. 하이게이트 동쪽의 오르막길에 진입하여 베루소 산을 올라가십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "오른쪽 위로 가서 다리를 건너고, 길을 따라 작은 통로로 가면 출구예요."
       }
      ],
      "extraZones": [],
@@ -1410,7 +1460,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "아래로 끝까지 간 뒤 왼쪽으로 가세요."
       },
       {
        "zone": "Overseers_Tower",
@@ -1445,7 +1496,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 위에 독기 측정기가 있고, 그다음 오른쪽 위로 가면 출구예요."
       },
       {
        "zone": "Oriath_Square",
@@ -1454,7 +1506,8 @@
        "level": "42",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 위로 가서 다리를 건넌 뒤 아래로 가세요."
       },
       {
        "zone": "The_Templar_Courts",
@@ -1463,7 +1516,8 @@
        "level": "42",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "시계 방향으로 돌아가세요."
       },
       {
        "zone": "The_Chamber_of_Innocence",
@@ -1479,7 +1533,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 위로 간 뒤 시계 반대 방향으로 빙 돌아 들어가세요."
       },
       {
        "zone": "Overseers_Tower",
@@ -1542,7 +1597,8 @@
        "level": "44",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "시계 반대 방향으로 돌아가세요."
       },
       {
        "zone": "The_Ruined_Square",
@@ -1551,7 +1607,8 @@
        "level": "44",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "레이아웃이 하나예요. 지그재그로 가면 납골당, 아래로 끝까지(분수 근처) 가면 성유물 보관실, 가운데로 가면 대성당 옥상이에요."
       },
       {
        "zone": "The_Ossuary",
@@ -1560,7 +1617,8 @@
        "level": "44",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "시계 방향으로 돌아가세요."
       },
       {
        "zone": "The_Reliquary",
@@ -1569,7 +1627,8 @@
        "level": "44",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "퀘스트 물건들은 지역 모서리에 있어요."
       },
       {
        "zone": "Overseers_Tower",
@@ -1613,7 +1672,8 @@
          "desc": "키타바가 깨어나 오리아스를 파괴하고 있습니다. 템플러의 법정을 지나서 오리아스 광장으로 돌아간 뒤 납골당 입구를 찾으십시오. 납골당으로 진입하여 정화의 징표를 찾아낸 뒤 키타바의 격퇴에 사용하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "왼쪽 위로 가면 키타바예요."
       }
      ],
      "extraZones": [],
@@ -1675,7 +1735,8 @@
        "level": "45",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽으로 가서 오른쪽 위 모서리로 가세요."
       },
       {
        "zone": "The_Mud_Flats",
@@ -1691,7 +1752,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "오른쪽에서 수치스러운 여왕을 잡아 열쇠를 얻고, 왼쪽 문을 열면 다음 지역이에요."
       },
       {
        "zone": "The_Karui_Fortress",
@@ -1707,7 +1769,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "오른쪽을 따라가면 투코하마(패시브 포인트), 왼쪽을 따라가면 건너뛰고 지나가요."
       },
       {
        "zone": "The_Ridge",
@@ -1716,7 +1779,8 @@
        "level": "46",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가다 오른쪽으로 꺾고, 다시 왼쪽 위로 가는 길이 나오면 따라가세요."
       },
       {
        "zone": "The_Lower_Prison",
@@ -1740,7 +1804,8 @@
        ],
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "출구는 대개 아래나 왼쪽이에요. 샤브론의 탑은 복도와 다리를 따라 작은 구역 4개를 지나요."
       },
       {
        "zone": "Prisoners_Gate",
@@ -1756,7 +1821,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "길을 따라가면 다음 지역이에요. 아베라스를 잡으려면 절벽 쪽으로 내려가세요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -1784,7 +1850,8 @@
        "level": "48",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가면 강변길이에요."
       },
       {
        "zone": "The_Riverways",
@@ -1793,7 +1860,8 @@
        "level": "48",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라가다 야영지에서 오른쪽 아래로 가세요. 리슬라사는 웨이포인트에서 위쪽 길이에요."
       },
       {
        "zone": "The_Wetlands",
@@ -1809,7 +1877,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 벽을 따라가면 산란지 입구예요."
       },
       {
        "zone": "Lioneyes_Watch",
@@ -1853,7 +1922,8 @@
        "level": "49",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 벽을 따라가면 분노의 암굴이에요."
       },
       {
        "zone": "The_Cavern_of_Anger",
@@ -1862,7 +1932,8 @@
        "level": "49",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "아래로 갔다 위로, 다시 오른쪽으로 가세요. 출구는 위나 아래예요. 들어가자마자 검은 깃발을 챙기세요."
       },
       {
        "zone": "The_Beacon",
@@ -1871,7 +1942,8 @@
        "level": "49",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "해안선을 따라가면 등대가 나와요."
       },
       {
        "zone": "The_Brine_Kings_Reef",
@@ -1897,7 +1969,8 @@
          "desc": "네사가 사라졌습니다. 타클레이가 마지막으로 네사가 갯벌에 들어가는 모습을 보았습니다. 갯벌을 수색해 네사를 찾으십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "왼쪽 해안선을 따라가면 염수왕의 투기장이에요."
       }
      ],
      "extraZones": [
@@ -1957,7 +2030,8 @@
        "level": "50",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라 왼쪽으로 가면 출구예요. 로켓을 찾으면 유틸리티 플라스크를 받아요."
       },
       {
        "zone": "The_Crossroads",
@@ -1975,7 +2049,8 @@
        "level": "51",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 따라 오른쪽 아래 끝까지 간 뒤 오른쪽 위로 가세요."
       },
       {
        "zone": "The_Crypt",
@@ -1987,7 +2062,8 @@
        "revisit": false,
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "석관을 열면 2층이에요. 1층과 2층의 레이아웃은 짝을 이뤄요."
       },
       {
        "zone": "The_Chamber_of_Sins_Level_1",
@@ -1996,7 +2072,8 @@
        "level": "52",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "1층은 가운데로 돌아 들어가 웨이포인트를 찍으세요. 2층은 오른쪽 위의 길고 좁은 복도 끝에서 오른쪽으로 가요. 오른쪽 위가 막혀 있으면 오른쪽 벽을 따라가고, 벽을 눌러 출구를 여세요."
       },
       {
        "zone": "Maligaros_Sanctum",
@@ -2012,7 +2089,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "지역 가장자리를 따라 다리를 건너다 보면 말리가로의 작업장이 나와요."
       },
       {
        "zone": "The_Bridge_Encampment",
@@ -2070,7 +2148,8 @@
        "level": "53",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 위나 오른쪽 위로 가면 잿빛 들판 입구예요."
       },
       {
        "zone": "The_Ashen_Fields",
@@ -2086,7 +2165,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "길을 따라 왼쪽으로 가세요."
       },
       {
        "zone": "The_Northern_Forest",
@@ -2095,7 +2175,8 @@
        "level": "53",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 벽을 따라가면 공포의 잡목림, 오른쪽 벽을 따라가면 둑길이에요."
       },
       {
        "zone": "The_Causeway",
@@ -2104,7 +2185,8 @@
        "level": "54",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 위가 출구예요. 출구 근처에서 키샤라의 별을 챙기세요."
       },
       {
        "zone": "The_Vaal_City",
@@ -2113,7 +2195,8 @@
        "level": "54",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "두꺼운 벽을 찾아 따라가면 출구예요."
       },
       {
        "zone": "The_Northern_Forest",
@@ -2148,7 +2231,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "지역을 돌며 반딧불이를 모으세요. 그루스쿨도 여기 있어요."
       },
       {
        "zone": "The_Bridge_Encampment",
@@ -2227,7 +2311,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "여러 층으로 된 긴 지역이에요. 층마다 대각선 방향으로 가면 출구예요."
       }
      ],
      "extraZones": [],
@@ -2253,7 +2338,8 @@
        "level": "55",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 벽을 따라 계단까지 가서 올라간 뒤, 벽을 끝까지 따라가세요."
       },
       {
        "zone": "The_Sarn_Encampment",
@@ -2278,7 +2364,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "들어가자마자 바닥의 검은 칠이 가리키는 방향으로 가세요. 도이드리의 정화조는 막다른 길이 없는 통로가 출구까지 이어지고, 도이드리를 잡은 뒤 왼쪽은 대 산책로, 오른쪽은 부두예요."
       },
       {
        "zone": "The_Quay",
@@ -2294,7 +2381,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "지도 아래쪽 가장자리를 따라가면 퀘스트 물건, 투기장, 출구가 다 나와요."
       },
       {
        "zone": "The_Grain_Gate",
@@ -2303,7 +2391,8 @@
        "level": "57",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "건물이 많아요. 경비병 시체가 옆에 있는 입구로만 드나들면 길이 이어져요."
       },
       {
        "zone": "The_Imperial_Fields",
@@ -2312,7 +2401,8 @@
        "level": "58",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "길을 끝까지 따라간 뒤 같은 방향으로 계속 가세요."
       },
       {
        "zone": "The_Solaris_Temple_Level_1",
@@ -2328,7 +2418,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "1층은 왼쪽 아래로 갔다가 왼쪽 위로 가세요. 웨이포인트는 늘 길 위에 있어요. 2층은 카펫을 따라가세요."
       },
       {
        "zone": "The_Sarn_Encampment",
@@ -2372,7 +2463,8 @@
        "level": "58",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "카펫을 따라가면 항구 다리예요."
       },
       {
        "zone": "The_Harbour_Bridge",
@@ -2381,7 +2473,8 @@
        "level": "60",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "위쪽 가운데로 가면 솔라리스·루나리스 투기장이에요."
       },
       {
        "zone": "The_Lunaris_Concourse",
@@ -2390,7 +2483,8 @@
        "level": "58",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 위에 웨이포인트, 왼쪽 위에 루나리스 사원 입구가 있어요. 두 사원을 끝낸 뒤 오른쪽 아래로 가면 항구 다리예요."
       },
       {
        "zone": "The_Lunaris_Temple_Level_1",
@@ -2406,7 +2500,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "1층은 카펫을 따라가세요. 2층은 계단을 계속 올라가 넓은 곳에 닿으면, 맞은편 벽의 항아리가 하나만 있는 쪽으로 가세요."
       },
       {
        "zone": "The_Harbour_Bridge",
@@ -2467,7 +2562,8 @@
        ],
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "출구는 늘 오른쪽이에요."
       },
       {
        "zone": "The_High_Gardens",
@@ -2483,7 +2579,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "길을 끝까지 따라가면 유굴이 있어요. 호저 몬스터를 잡을 때 조심하세요."
       },
       {
        "zone": "The_Sarn_Encampment",
@@ -2534,7 +2631,8 @@
          "optional": true,
          "act": false
         }
-       ]
+       ],
+       "tip": "오른쪽 벽을 따라가세요."
       }
      ],
      "extraQuests": [
@@ -2567,7 +2665,8 @@
        "level": "61",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 위 승강기, 왼쪽 아래 승강기를 거쳐 다시 오른쪽 위로 가면 바스티리 사막이에요."
       },
       {
        "zone": "The_Vastiri_Desert",
@@ -2576,7 +2675,8 @@
        "level": "61",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽으로 가면 웨이포인트, 왼쪽 위가 구릉이에요. 오아시스는 오른쪽이에요."
       },
       {
        "zone": "The_Foothills",
@@ -2585,7 +2685,8 @@
        "level": "62",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽은 끓어오르는 호수, 위쪽은 터널이에요."
       },
       {
        "zone": "The_Boiling_Lake",
@@ -2601,7 +2702,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "오른쪽 위로 가세요. 석화된 사람들이 보이면 가까워요."
       },
       {
        "zone": "Highgate",
@@ -2636,7 +2738,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "입구에서 위쪽과 아래쪽 중 막힌 쪽을 보고, 반대쪽 벽을 따라가세요."
       },
       {
        "zone": "Highgate",
@@ -2686,7 +2789,8 @@
        "revisit": false,
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "왼쪽 위로 가세요. 오른쪽 길은 웨이포인트를 지나요."
       },
       {
        "zone": "The_Quarry",
@@ -2702,7 +2806,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "가운데에 웨이포인트가 있어요."
       },
       {
        "zone": "Highgate",
@@ -2737,7 +2842,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "수레 선로를 따라 왼쪽 위 건물로 가면 보스예요."
       },
       {
        "zone": "The_Belly_of_the_Beast",
@@ -2746,7 +2852,8 @@
        "level": "63",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "이 지역과 다음 지역 모두 왼쪽 위로 가세요."
       },
       {
        "zone": "The_Rotting_Core",
@@ -2813,7 +2920,8 @@
          "optional": true,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 위로 가고, 막다른 곳에서는 다리를 건너세요."
       }
      ],
      "extraQuests": [
@@ -2853,7 +2961,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "위로 가서 바논을 구하고, 마을에 다녀온 뒤 오른쪽 아래로 가세요."
       },
       {
        "zone": "The_Ravaged_Square",
@@ -2862,7 +2971,8 @@
        "level": "64",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "들어가면 포탈을 남겨 두세요. 왼쪽 벽을 따라가다 두 번째 틈으로 다리를 건너고, 다시 왼쪽 벽을 따라가면 웨이포인트예요."
       },
       {
        "zone": "The_Control_Blocks",
@@ -2871,7 +2981,8 @@
        "level": "66",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "오른쪽 벽을 따라가세요. 울타리는 이동 스킬로 넘을 수 있어요."
       },
       {
        "zone": "Oriath_Docks",
@@ -2912,7 +3023,8 @@
        ],
        "notes": [
         "미궁 시험(Trial of Ascendancy) 장소 찾기"
-       ]
+       ],
+       "tip": "왼쪽 벽을 따라가면 퀘스트 물건과 전직 시련이 나와요. 시련 입구는 벽의 틈에 있고, 퀘스트 물건은 그 근처에서 벽 반대쪽으로 조금 떨어져 있어요."
       },
       {
        "zone": "The_Control_Blocks",
@@ -2966,7 +3078,8 @@
        "level": "65",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 벽을 따라가세요."
       },
       {
        "zone": "The_Desecrated_Chambers",
@@ -2982,7 +3095,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "오른쪽 벽을 따라가다 기둥 4개가 나오면 곧장 위로 가세요."
       },
       {
        "zone": "Oriath_Docks",
@@ -3010,7 +3124,8 @@
        "level": "66",
        "town": false,
        "waypoint": false,
-       "revisit": false
+       "revisit": false,
+       "tip": "왼쪽 위로 가며 길을 따라가고, 다리가 보이면 건너세요."
       },
       {
        "zone": "The_Feeding_Trough",
@@ -3026,7 +3141,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "왼쪽 위로 곧장 가면 끝에 키타바가 있어요."
       },
       {
        "zone": "Oriath_Docks",
@@ -3063,6 +3179,7 @@
          "act": false
         }
        ],
+       "tip": "퀘스트 물건은 늘 가장자리나 모서리, 주로 오른쪽에 있어요.",
        "quests": [
         {
          "slug": "Map_to_Tsoatha",
@@ -3147,7 +3264,8 @@
        ],
        "points": [
         "수수께끼의 야영지"
-       ]
+       ],
+       "tip": "보스(냉기 저항 +10%)는 늘 지역 북쪽 끝에 있어요. 시작 지점 왼쪽·오른쪽에 진흙 토굴 입구(웨이포인트)와 젬 상자가 있는 야영지가 하나씩 있고, 둘의 자리는 바뀔 수 있어요."
       },
       {
        "zone": "Mud_Burrow",
@@ -3201,7 +3319,7 @@
         "마녀 오두막",
         "잊혀진 마녀 아리아그네"
        ],
-       "tip": "마녀 아리아그네는 순간이동·냉기·저주가 잦아서 저레벨에서 어려울 수 있어요. 오두막 가마솥은 처치하지 않아도 열려요."
+       "tip": "관심 지점 4곳(웨이포인트 나무, 브램블가스트, 으스스한 덩굴 입구, 아리아그네 오두막)이 대개 마름모꼴로 놓여요. 강을 따라가면 붉은 계곡, 빛나는 뿌리는 웨이포인트 나무, 주황 버섯은 덩굴 입구로 이어져요. 마녀 아리아그네는 순간이동·냉기·저주가 잦으니 조심하세요."
       },
       {
        "zone": "The_Red_Vale",
@@ -3218,7 +3336,7 @@
          "act": false
         }
        ],
-       "tip": "녹 오벨리스크 3개를 활성화하면 세 번째에서 녹왕이 나와요. 허리띠 3개를 마을의 렌리에게 가져가세요."
+       "tip": "녹 오벨리스크 3개를 활성화하면 세 번째에서 녹왕이 나와요. 오벨리스크는 정해진 규칙이 약해서 지역을 크게 한 바퀴 도는 게 무난해요. 허리띠 3개는 마을의 렌리에게 가져가세요."
       },
       {
        "zone": "The_Grelwood",
@@ -3263,7 +3381,8 @@
        ],
        "points": [
         "노후한 룬석"
-       ]
+       ],
+       "tip": "출구는 대개 입구의 반대쪽 끝(위에서 들어오면 아래)이에요. 지역이 넓어지는 쪽으로 가세요."
       },
       {
        "zone": "Cemetery_of_the_Eternals",
@@ -3276,7 +3395,7 @@
        "points": [
         "고대 유적"
        ],
-       "tip": "능묘와 무덤의 열쇠 조각 2개를 모아 추모의 문을 여세요. 어느 쪽을 먼저 가도 상관없어요."
+       "tip": "능묘와 무덤의 열쇠 조각 2개를 모아 추모의 문을 여세요. 둘 중 하나는 라클란 투기장과 같은 벽을 따라 나올 때가 많아서, 한쪽 벽을 타고 돌아보는 게 좋아요."
       },
       {
        "zone": "Tomb_of_the_Consort",
@@ -3295,7 +3414,8 @@
        ],
        "points": [
         "교전 중인 발견물"
-       ]
+       ],
+       "tip": "보스 방은 대개 지역 위쪽 끝이에요. 가운데 통로를 따라 위로 올라가 보세요."
       },
       {
        "zone": "Mausoleum_of_the_Praetor",
@@ -3314,7 +3434,8 @@
        ],
        "points": [
         "잊혀진 재물"
-       ]
+       ],
+       "tip": "입구에서 지역 가운데의 바퀴 모양 방을 지나 일직선으로 가면 드레이븐이 있을 때가 많아요. 없으면 입구와 나란한 긴 벽 쪽을 보세요. 보스 방은 가장자리가 톱니처럼 울퉁불퉁해서 미니맵에서 알아보기 쉬워요."
       },
       {
        "zone": "Cemetery_of_the_Eternals",
@@ -3385,7 +3506,7 @@
         "드라이어드의 의식",
         "야생 룬석"
        ],
-       "tip": "몬스터가 강한 지역이에요. 프레이쏜을 오검 농지보다 먼저 들르면 정신력 보상을 일찍 받아요."
+       "tip": "관심 지점이 네 모서리 근처에 있어서 가운데보다 가장자리를 도는 게 빨라요. 표지판은 오검 농지, 핏자국은 크로우벨로 이어져요. 몬스터가 강하니 프레이쏜을 먼저 들러 정신력 보상을 받아도 좋아요."
       },
       {
        "zone": "Freythorn",
@@ -3419,7 +3540,7 @@
          "choice": false
         }
        ],
-       "tip": "작은 의식 제단 3개를 정화한 뒤 큰 제단에서 의식을 시작하세요. 보라색 표식이면 계속 움직이고, 빨간색 표식이면 멈춰 있어야 얼지 않아요."
+       "tip": "작은 의식 제단 3개를 정화한 뒤 큰 제단에서 의식을 시작하세요. 의식을 끝내면 메뚜기 떼가 다음 제단 쪽을 가리키고, 보스 투기장은 입구 반대편일 때가 많아요. 보라색 표식이면 계속 움직이고, 빨간색 표식이면 멈춰 있어야 얼지 않아요."
       },
       {
        "zone": "Ogham_Farmlands",
@@ -3451,7 +3572,7 @@
         "수수께끼의 원무늬",
         "드러난 룬석"
        ],
-       "tip": "우나의 오두막에서 류트를 찾아 마을의 우나에게 가져가세요."
+       "tip": "출구는 늘 입구의 반대쪽 벽이에요. 우나의 오두막은 수레로 막힌 긴 집 뒤에 있어서 돌아 들어가야 해요. 류트를 찾아 마을의 우나에게 가져가세요."
       },
       {
        "zone": "Ogham_Village",
@@ -3489,7 +3610,7 @@
         "렌리의 작업장",
         "대장장이 상자"
        ],
-       "tip": "렌리의 대장장이 도구를 찾아 주세요. 사형 집행자의 내려찍기는 아주 아프니 동작을 보고 구르기로 피하세요."
+       "tip": "입구에서 오른쪽 벽을 타고 북쪽으로 가면 사형 집행자 투기장이에요. 렌리의 대장장이 도구는 북쪽 벽 근처 체크포인트 방에 있을 때가 많아요. 사형 집행자의 내려찍기는 아주 아프니 구르기로 피하세요."
       },
       {
        "zone": "The_Manor_Ramparts",
@@ -3501,7 +3622,8 @@
        "revisit": false,
        "points": [
         "교수대"
-       ]
+       ],
+       "tip": "U자 모양 지역이에요. 남서쪽으로 트여 있으면 출구는 북동쪽, 남서쪽이 바로 막혀 있으면 뒤집힌 모양이라 출구는 북서쪽이에요."
       },
       {
        "zone": "Ogham_Manor",
@@ -3540,7 +3662,7 @@
          "choice": false
         }
        ],
-       "tip": "지오너는 체력 절반 아래에서 안개 속으로 숨었다가 덤벼들어요. 안개 중에 나오는 몬스터로 플라스크를 채우세요."
+       "tip": "층마다 들어온 반대 방향으로 다리를 건너가면 다음 층이에요. 1층 캔들매스(화염 저항 +10%)는 북쪽 벽 쪽에 있어요. 지오너는 체력 절반 아래에서 안개 속으로 숨었다가 덤벼드니, 안개 중에 나오는 몬스터로 플라스크를 채우세요."
       }
      ],
      "extraZones": [
@@ -3642,7 +3764,8 @@
          "desc": "두건 쓴 자와 앞으로 해야 할 일에 대해 이야기하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "마을 출구가 기운 쪽(오른쪽 위 또는 왼쪽 위)의 벽을 타고 가면 Z자로 꺾이다 좁은 협곡이 나오고, 그 끝에 보스가 있어요."
       },
       {
        "zone": "The_Ardura_Caravan",
@@ -3664,7 +3787,8 @@
        "points": [
         "땜장이의 도구",
         "파리둔 전쟁 은닉함"
-       ]
+       ],
+       "tip": "위아래로 S자처럼 이어지는 지역이에요. 막다른 다리가 있으니 벽을 타고 다리를 따라가세요."
       },
       {
        "zone": "Mawdun_Mine",
@@ -3683,7 +3807,8 @@
        ],
        "points": [
         "에센스"
-       ]
+       ],
+       "tip": "마름모꼴 지역의 아래쪽 꼭짓점에서 시작해 계속 북쪽으로 가면 보스예요. 보스의 폭탄이 아프니 화염 저항을 올려 두세요."
       },
       {
        "zone": "The_Halani_Gates",
@@ -3695,7 +3820,8 @@
        "revisit": false,
        "points": [
         "전방 지휘 막사"
-       ]
+       ],
+       "tip": "좁은 외길이에요. 들어온 반대 방향으로 다리를 따라가면 보스와 출구가 나와요. 보스의 번개 피해가 크니 번개 저항을 50% 넘게 맞추세요."
       },
       {
        "zone": "Traitors_Passage",
@@ -3714,7 +3840,8 @@
        ],
        "points": [
         "종 상자"
-       ]
+       ],
+       "tip": "중간쯤 책 아이콘이 있는 큰 기둥이 갈림길이에요. 노란 부적이 붙은 벽을 따라가면 발발라(전직용 보스), 반대쪽으로 계속 가면 할라니 관문이에요."
       },
       {
        "zone": "The_Halani_Gates",
@@ -3748,7 +3875,8 @@
        "points": [
         "뼈의 성소",
         "심연"
-       ]
+       ],
+       "tip": "뚜렷한 규칙이 없는 지역이에요. 웨이포인트 반대쪽 벽을 타면 뼈 구덩이가 빨리 나올 때가 많아요."
       },
       {
        "zone": "The_Bone_Pits",
@@ -3782,7 +3910,8 @@
        ],
        "points": [
         "보존된 증인"
-       ]
+       ],
+       "tip": "시작 지점의 뼈 아치를 지나 같은 방향으로 맞은편 벽까지 가면, 그 근처에 보스 방 입구가 있어요."
       },
       {
        "zone": "Keth",
@@ -3809,7 +3938,8 @@
        "points": [
         "버려진 성소",
         "나타나는 팔"
-       ]
+       ],
+       "tip": "지역 가운데에 정사각형을 그리면 그 네 모서리 중 하나에 독사 구덩이(카발라)가 나와요. 출구는 대개 시작 반대편 모서리예요. 바깥쪽을 한 변씩 돌아보세요."
       },
       {
        "zone": "The_Lost_City",
@@ -3822,7 +3952,8 @@
        "points": [
         "회랑",
         "황금 무덤"
-       ]
+       ],
+       "tip": "V자 다리를 경계로 큰 직사각형 두 개로 나뉘어요. 첫 구역의 왼쪽이나 오른쪽 끝에서 다리를 건넌 뒤, 반대편 먼 벽을 따라가면 묻힌 성소 입구(날개 모양 타일)가 나와요."
       },
       {
        "zone": "Buried_Shrines",
@@ -3852,7 +3983,8 @@
        "points": [
         "보호받는 석관",
         "원소 공물"
-       ]
+       ],
+       "tip": "다리 한 쌍으로 나뉜 두 구역이에요. 다리를 남에서 북으로 건넜으면 보스는 맨 북쪽, 북에서 남으로 건넜으면 동쪽에 있어요. 저항 반지를 고를 수 있는 원소 제물 방도 들러 보세요."
       },
       {
        "zone": "Valley_of_the_Titans",
@@ -3882,7 +4014,8 @@
         "메달리온",
         "심연",
         "에센스"
-       ]
+       ],
+       "tip": "입구에서 거의 직진하면 봉인된 거신 석굴 입구예요. 바깥 가장자리를 돌며 고대 봉인 3개를 찾고, 하나가 모자라면 가운데 협곡 둘레를 확인하세요."
       },
       {
        "zone": "The_Titan_Grotto",
@@ -3912,7 +4045,8 @@
        "points": [
         "거신들의 보물",
         "거신의 몰락"
-       ]
+       ],
+       "tip": "좁은 통로가 얽힌 네모난 지역이에요. 지역이 열리는 방향으로 맞은편 벽까지 가면 보스에게 가는 긴 계단이 있어요."
       },
       {
        "zone": "Deshar",
@@ -3944,7 +4078,8 @@
         "감시하는 쌍둥이",
         "잊혀진 동혈",
         "수호하는 손"
-       ]
+       ],
+       "tip": "앞쪽은 빈 사막, 뒤쪽은 건물 구역이에요. 쓰러진 데카라 전사의 시신은 건물 밑동 근처에 있고, 출구는 입구에서 가장 먼 가장자리예요."
       },
       {
        "zone": "Path_of_Mourning",
@@ -3956,7 +4091,8 @@
        "revisit": false,
        "points": [
         "움직이는 화병"
-       ]
+       ],
+       "tip": "다리로 이어진 원형 건물들이 줄지어 있어요. 들어온 반대편 끝으로 계속 가면 출구예요."
       },
       {
        "zone": "The_Spires_of_Deshar",
@@ -3982,7 +4118,8 @@
        ],
        "points": [
         "가루칸의 자매들"
-       ]
+       ],
+       "tip": "보스 토르 굴은 입구 정반대편 일직선에 있어요. 가룩한의 자매(번개 저항)를 누르면 몬스터가 쏟아지니, 보스 체크포인트를 먼저 찍고 나중에 오세요."
       },
       {
        "zone": "Dreadnought",
@@ -4008,7 +4145,8 @@
          "desc": "아르듀라 카라반을 탑승했습니다. 두건 쓴 자와 대화해서 다음 계획에 대한 정보를 알아보십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "행렬처럼 이어진 외길이라 들어온 반대쪽으로 계속 가면 돼요."
       }
      ],
      "extraZones": [
@@ -4141,7 +4279,8 @@
        "points": [
         "매달린 나무",
         "오로크 모닥불"
-       ]
+       ],
+       "tip": "길쭉한 직사각형 지역이에요. 시작 지점을 나서는 방향으로 맞은편 벽까지 가면 지구라트 야영지 입구가 있고, 그 벽을 따라 좌우 근처에 희귀 몬스터 둘이 지키는 아자크 모닥불 상자(확정 화폐)가 있어요."
       },
       {
        "zone": "Ziggurat_Encampment",
@@ -4178,7 +4317,8 @@
         "곤경에 처한 야영지",
         "바알 등대",
         "경고"
-       ]
+       ],
+       "tip": "들끓는 불모지 입구는 입구 맞은편 벽에 있어요. 실버피스트(특화의 서)는 대개 지역 위쪽 3분의 1에 있어요. 가운데로 뛰어들기보다 벽을 따라가세요."
       },
       {
        "zone": "The_Venom_Crypts",
@@ -4224,7 +4364,8 @@
        "points": [
         "곤경에 처한 야영지",
         "바알 등대"
-       ]
+       ],
+       "tip": "키메랄 습지대, 아자크 습지대(긴 다리 끝), 마틀란 수로(웨이포인트 옆) 체크포인트가 모두 바깥 가장자리에 있어요. 테두리를 돌며 먼저 다 찍어 두세요."
       },
       {
        "zone": "The_Azak_Bog",
@@ -4260,7 +4401,8 @@
        ],
        "points": [
         "엉터리 흉내"
-       ]
+       ],
+       "tip": "지역을 네 칸으로 나누면 보스(정신력 보상)는 대개 오른쪽 위 칸에 있어요."
       },
       {
        "zone": "Chimeral_Wetlands",
@@ -4291,7 +4433,8 @@
         "황폐한 야영지",
         "맹독성 꽃",
         "바알 등대"
-       ]
+       ],
+       "tip": "자리는 바뀌어도 지콰니의 기계실 입구(키메랄 투기장)는 늘 서쪽을, 혼돈의 사원 입구는 북쪽을 향해 있어요. 바깥 벽을 따라가세요."
       },
       {
        "zone": "Jiquanis_Machinarium",
@@ -4314,7 +4457,8 @@
          "text": "화염 저항 +10%",
          "choice": false
         }
-       ]
+       ],
+       "tip": "첫 구역은 좌우 곁방 중 한쪽에 작은 영혼 핵이 있어요. 둘째 구역은 들어온 방향으로 쭉 가면 지성소 통로예요. 블랙조(화염 저항)는 지역 왼쪽이나 오른쪽 끝에 나와요."
       },
       {
        "zone": "Jiquanis_Sanctum",
@@ -4334,7 +4478,8 @@
        "points": [
         "파콰테의 장치",
         "바알 등대"
-       ]
+       ],
+       "tip": "거의 좌우 대칭인 두 구역 안쪽 끝에 발전기가 하나씩 있어요. 중간 영혼 핵은 아무 데서나 나오니 오가는 길에 챙기세요."
       },
       {
        "zone": "The_Matlan_Waterways",
@@ -4349,7 +4494,8 @@
         "나라그의 오두막",
         "바알 등대",
         "엄중한 발견"
-       ]
+       ],
+       "tip": "맞는 압력판을 밟아 물을 내리며 나아가는 외길이에요. 화염 저항을 챙기세요."
       },
       {
        "zone": "The_Drowned_City",
@@ -4358,7 +4504,8 @@
        "level": "40",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "두 구역이 매복 지점으로 이어져요. 매복 지점을 지나 왼쪽이나 오른쪽으로 가면 오물의 정점이에요. 녹아내린 금고는 첫 구역 아래 모서리나 둘째 구역 오른쪽에 있어요."
       },
       {
        "zone": "The_Molten_Vault",
@@ -4407,7 +4554,8 @@
        ],
        "points": [
         "부글대는 휴식"
-       ]
+       ],
+       "tip": "웨이포인트에서 가운데 단(책 아이콘)이 향한 방향으로 아치 밑을 지나면 체크포인트가 있어요. 거기서 작은 다리를 건너 위쪽 넓은 구역으로 가면, 위쪽 벽 왼쪽이나 오른쪽 끝에 보스가 있어요."
       },
       {
        "zone": "Temple_of_Kopec",
@@ -4423,7 +4571,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "삼각형 지역이고 다음 층 입구는 세 모서리 중 하나예요. 2층에 건널 수 없는 틈이 보이면, 그 틈 너머 방향이 보스 쪽이에요."
       },
       {
        "zone": "Utzaal",
@@ -4443,7 +4592,8 @@
        "points": [
         "카오스 조각상",
         "기이한 재물"
-       ]
+       ],
+       "tip": "물에 잠긴 도시의 과거 모습이라 길이 같아요. 매복 지점 자리에 비퍼 나푸아치가 있고, 그 뒤 왼쪽이나 오른쪽으로 가면 아고라트 입구예요."
       },
       {
        "zone": "Aggorat",
@@ -4464,7 +4614,8 @@
         "피의 희생",
         "손상되지 않은 핵",
         "기이한 재물"
-       ]
+       ],
+       "tip": "위로 가다 '아트지리'를 외치는 신도들이 모인 긴 단을 찾아 그 방향 그대로 아치를 지나세요. 체크포인트에서 막히지 않은 쪽으로 꺾었다가 다시 원래 방향으로 가면 검은 내실로 가는 계단이 나와요."
       },
       {
        "zone": "The_Black_Chambers",
@@ -4490,7 +4641,8 @@
          "desc": "두건 쓴 자와 앞으로 해야 할 일에 대해 이야기하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "다리로 나뉜 세 구역이고, 도리아니는 입구 맞은편에 있어요. 지역 가운데 줄기를 따라 계속 위로 가세요."
       }
      ],
      "extraZones": [
@@ -4576,7 +4728,8 @@
         "찢어진 지도 조각",
         "몰락한 광산",
         "야수 우리"
-       ]
+       ],
+       "tip": "부두에서 반대 방향으로 가서, 가장 먼 벽을 따라가면 화산 땅굴 입구예요."
       },
       {
        "zone": "Volcanic_Warrens",
@@ -4604,7 +4757,8 @@
        ],
        "points": [
         "마그마 쌍둥이"
-       ]
+       ],
+       "tip": "구불구불하지만 보스는 입구 반대편에 있어요."
       },
       {
        "zone": "Kedge_Bay",
@@ -4616,7 +4770,8 @@
        "revisit": false,
        "points": [
         "찢어진 지도 조각"
-       ]
+       ],
+       "tip": "길을 따라 반대편 끝까지 가면 돼요. 곁의 작은 구역들은 건너뛰어도 돼요."
       },
       {
        "zone": "Journeys_End",
@@ -4642,7 +4797,8 @@
          "desc": "마코루와 대화하여 닻의 만으로 이동하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "구불구불하지만 지형이 입구 반대쪽으로 이끌어 줘요."
       },
       {
        "zone": "Abandoned_Prison",
@@ -4663,7 +4819,8 @@
         "병기 창고",
         "잊혀진 감방",
         "정의의 여신"
-       ]
+       ],
+       "tip": "레이아웃이 4가지인데 간단한 규칙이 없어요. 정의의 여신 방은 몬스터가 떨구는 예배당 열쇠로 열어요."
       },
       {
        "zone": "Solitary_Confinement",
@@ -4689,7 +4846,8 @@
          "desc": "영원한 제국이 건설한 감옥을 찾았습니다. 안은 매우 수상쩍습니다. 동굴을 탐험하여 답을 찾으십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "외길이에요. 파도가 부딪히는 쪽 벽을 따라가세요."
       },
       {
        "zone": "Eye_of_Hinekora",
@@ -4708,7 +4866,8 @@
        ],
        "points": [
         "나발리의 휴식처"
-       ]
+       ],
+       "tip": "헤맬 일이 없는 외길이에요. 세 번째 시련 방 뒤 갈림길의 한쪽은 침묵의 전당(최대 마나 영구 보상), 다른 쪽은 죽음의 전당이에요."
       },
       {
        "zone": "Halls_of_the_Dead",
@@ -4739,7 +4898,8 @@
        ],
        "points": [
         "선조 문신"
-       ]
+       ],
+       "tip": "세로로 긴 직사각형의 모서리마다 히네코라 토템이 있어요. 왼쪽 벽을 계속 타면 토템들과 보스를 차례로 만나요."
       },
       {
        "zone": "Whakapanu_Island",
@@ -4769,7 +4929,8 @@
        "points": [
         "공포의 게",
         "찢어진 지도 조각"
-       ]
+       ],
+       "tip": "출구를 찾는 규칙이 복잡해서 헤매기 쉬워요. 경험치를 번다고 생각하고 둘러보세요."
       },
       {
        "zone": "Singing_Caverns",
@@ -4799,7 +4960,8 @@
        "points": [
         "부르는 조개",
         "해안선 은신처"
-       ]
+       ],
+       "tip": "원형(마름모) 지역이고, 보스는 맞은편의 왼쪽·오른쪽이나 정반대 가운데에 있어요. 손짓하는 조개의 거의 정반대편에 알 동굴이 있어요."
       },
       {
        "zone": "Shrike_Island",
@@ -4828,7 +4990,8 @@
        ],
        "points": [
         "찢어진 지도 조각"
-       ]
+       ],
+       "tip": "외길이라 따라가다 보면 끝에 보스가 있어요."
       },
       {
        "zone": "Arastas",
@@ -4853,7 +5016,8 @@
          "desc": "아라스타스로 이동하십시오.",
          "perm": false
         }
-       ]
+       ],
+       "tip": "시가지를 벗어나자마자 위쪽 벽을 따라가면 화폐를 주는 종이 있고, 그 맞은편 끝에 종이 하나 더 있어요. 가운데 길로 내려가면 토르비안 투기장이에요."
       },
       {
        "zone": "The_Excavation",
@@ -4869,7 +5033,8 @@
          "optional": false,
          "act": false
         }
-       ]
+       ],
+       "tip": "큰 구역 두 개가 가운데 작은 방으로 이어져요. 한쪽 벽을 계속 타면 둘째 구역 가장자리에서 보스를 찾을 수 있어요."
       },
       {
        "zone": "Ngakanu",
@@ -4878,7 +5043,8 @@
        "level": "53",
        "town": false,
        "waypoint": true,
-       "revisit": false
+       "revisit": false,
+       "tip": "배에서 내려 큰 건물과 울타리 문을 지난 뒤, 지역 경계를 따라 위로 쭉 가면 부족의 심장부예요."
       },
       {
        "zone": "Heart_of_the_Tribe",
@@ -4907,7 +5073,8 @@
        ],
        "points": [
         "회관"
-       ]
+       ],
+       "tip": "계속 북쪽으로 가세요. 체크포인트가 보이면 그 반대 방향이 보스 쪽이에요."
       }
      ],
      "extraZones": [
