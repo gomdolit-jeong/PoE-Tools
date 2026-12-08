@@ -9,6 +9,7 @@
 - 한글 틀: {0}·{1} 자리가 남은 한국어 문장
 - 자리 목록: [번호, 영어 줄의 몇 번째 숫자인지, 한국어 표기가 "+#"이면 1]
 tools/korean_items.json: 기본 아이템·고유 아이템·젬의 영어 이름 → 한글 이름 (base_items, uniques, gems)
+tools/korean_gems.json: 젬 설명·태그·레벨별 효과 문장의 영어 → 한글 (gems, gem_tags)
 tools/pob/korean_tooltips.py가 이 표들로 PoB 아이템 툴팁에 한글 줄을 덧붙입니다.
 결과 파일은 저장소에 넣어 두고, 배포할 때마다 GitHub Actions가 다시 받습니다 (실패하면 저장소 파일을 씀).
 사용법: python tools/crawl_korean_stats.py
@@ -17,12 +18,14 @@ tools/pob/korean_tooltips.py가 이 표들로 PoB 아이템 툴팁에 한글 줄
 from __future__ import annotations
 
 import json
+import functools
 import re
 import urllib.request
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "korean_stats.json"
 ITEMS_OUT = Path(__file__).resolve().parent / "korean_items.json"
+GEMS_OUT = Path(__file__).resolve().parent / "korean_gems.json"
 USER_AGENT = "PoE-Tools fan site (https://github.com/gomdolit-jeong/PoE-Tools)"
 BASE = "https://repoe-fork.github.io/"
 
@@ -31,6 +34,8 @@ NUMBER = re.compile(r"[+-]?\d+\.?\d*")
 PLACEHOLDER = re.compile(r"\{(\d+)\}")
 
 
+# 젬 데이터는 이름 표와 젬 문장 표에서 두 번 쓰므로 한 번만 받습니다.
+@functools.lru_cache(maxsize=None)
 def fetch(path: str):
     request = urllib.request.Request(BASE + path, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=120) as response:
@@ -83,6 +88,60 @@ def item_names() -> dict[str, str]:
     return names
 
 
+def gem_texts() -> dict:
+    """젬 설명(영어 → 한글), 태그(영어 → 한글), 레벨별 효과 문장 틀([영어 틀, 한글 틀, 자리 목록])"""
+    english, korean = fetch("gems.min.json"), fetch("Korean/gems.min.json")
+    descriptions: dict[str, str] = {}
+    stats: dict[str, list] = {}
+    for key, en in english.items():
+        ko = korean.get(key) or {}
+        en_skill, ko_skill = en.get("active_skill") or {}, ko.get("active_skill") or {}
+        if en_skill.get("description") and ko_skill.get("description") and en_skill["description"] != ko_skill["description"]:
+            descriptions.setdefault(en_skill["description"], ko_skill["description"])
+        ko_levels = ko.get("per_level") or {}
+        for level, en_level in (en.get("per_level") or {}).items():
+            ko_text = (ko_levels.get(level) or {}).get("stat_text") or {}
+            for stat_ids, en_line in (en_level.get("stat_text") or {}).items():
+                ko_line = ko_text.get(stat_ids)
+                if not ko_line or ko_line == en_line or "\n" in en_line or "\n" in ko_line:
+                    continue
+                row = gem_stat_row(en_line, ko_line)
+                if row:
+                    stats.setdefault(row[0], row)
+    english_tags, korean_tags = fetch("gem_tags.min.json"), fetch("Korean/gem_tags.min.json")
+    tags = {en: korean_tags[tag] for tag, en in english_tags.items() if en and korean_tags.get(tag)}
+    tags["Chaining"] = "연쇄"
+    return {"descriptions": dict(sorted(descriptions.items())), "tags": dict(sorted(tags.items())), "stats": sorted(stats.values())}
+
+
+def gem_stat_row(en_line: str, ko_line: str) -> list | None:
+    """"Deals 6 to 32 Lightning Damage" / "6~32 번개 피해" → ["Deals # to # Lightning Damage", "{0}~{1} 번개 피해", 자리 목록]
+    한글 줄의 숫자를 같은 값의 영어 숫자에 짝짓습니다 (같은 값이 여럿이면 앞에서부터). 짝이 안 맞으면 버립니다."""
+    en_numbers = NUMBER.findall(en_line)
+    ko_numbers = NUMBER.findall(ko_line)
+    if not en_numbers or len(en_numbers) != len(ko_numbers):
+        return None
+    free = list(range(len(en_numbers)))
+    slots, parts, pos = [], [], 0
+    for match in NUMBER.finditer(ko_line):
+        token = match.group()
+        found = next((i for i in free if float(en_numbers[i]) == float(token)), None)
+        if found is None:
+            return None
+        free.remove(found)
+        en_plus, ko_plus = en_numbers[found].startswith("+"), token.startswith("+")
+        # 1: 한글에만 "+"가 있음, 0: 영어에만 있음(빼고 씀), 2: 같음(PoB 줄 그대로)
+        plus = 1 if ko_plus and not en_plus else 0 if en_plus and not ko_plus else 2
+        parts.append(ko_line[pos:match.start()] + f"{{{found}}}")
+        slots.append([found, found, plus])
+        pos = match.end()
+    parts.append(ko_line[pos:])
+    key = NUMBER.sub("#", en_line)
+    if not re.search(r"[A-Za-z]", key):
+        return None
+    return [key, "".join(parts), slots]
+
+
 def main() -> None:
     english = fetch("stat_translations.min.json")
     korean = fetch("Korean/stat_translations.min.json")
@@ -128,6 +187,12 @@ def main() -> None:
         raise SystemExit(f"RePoE에서 읽은 아이템 이름이 너무 적어 기존 파일을 둡니다: {len(names)}개")
     ITEMS_OUT.write_text(json.dumps(dict(sorted(names.items())), ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"{ITEMS_OUT}: 아이템 이름 {len(names)}개, {ITEMS_OUT.stat().st_size // 1024}KB")
+
+    gems = gem_texts()
+    if len(gems["descriptions"]) < 300 or len(gems["stats"]) < 300:
+        raise SystemExit(f"RePoE에서 읽은 젬 문장이 너무 적어 기존 파일을 둡니다: 설명 {len(gems['descriptions'])}개, 효과 {len(gems['stats'])}개")
+    GEMS_OUT.write_text(json.dumps(gems, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"{GEMS_OUT}: 젬 설명 {len(gems['descriptions'])}개, 태그 {len(gems['tags'])}개, 효과 틀 {len(gems['stats'])}개, {GEMS_OUT.stat().st_size // 1024}KB")
 
 
 if __name__ == "__main__":

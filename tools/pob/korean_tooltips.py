@@ -27,6 +27,10 @@
 - src/Classes/ItemsTab.lua·DropDownControl.lua: 아이템 제작의 접두·접미 옵션 목록을 한글로 보여 줍니다.
 - src/Modules/Common.lua·CalcSetup.lua·Build.lua, src/Classes/SkillsTab.lua: 소켓 그룹 목록·주요 스킬 목록·소켓 그룹 툴팁의
   젬 이름을 한글로 보여 줍니다.
+- tools/korean_gems.json이 있으면 src/Data/KoreanGems.lua와 GemTooltip.lua: 젬 태그·설명·효과 줄 아래에 한글 줄을 붙입니다.
+4) 나머지 화면 글자 (korean_screens.json의 ui_text, ui_blocks)
+- 위쪽·아래쪽 버튼 줄, 빌드 목록, 트리·아이템·파티·메모 탭, 옵션 창, 확인 창, 아이템·젬 툴팁의 항목 이름을
+  그리기용 줄에서만 한글로 바꿉니다. 장비 칸 이름(ItemSlotControl.lua)은 그릴 때만 바꿉니다. PoE 1·2가 같은 표를 씁니다.
 
 PoB를 올렸는데 넣을 자리를 못 찾으면 경고만 하고 그 부분은 건너뜁니다 (PoB는 영어로 정상 동작).
 """
@@ -261,7 +265,13 @@ function gachaKoreanGem(name)
 		local ok, names = pcall(LoadModule, "Data/KoreanItems")
 		gachaKoreanItemNames = ok and type(names) == "table" and names or false
 	end
-	return name and gachaKoreanItemNames and gachaKoreanItemNames[name] or name
+	if not name or not gachaKoreanItemNames then return name end
+	local korean = gachaKoreanItemNames[name]
+	-- "Vaal Arc of Oscillating"처럼 PoB가 "Vaal " + 변형 젬 이름으로 만든 이름은 게임 데이터에 따로 없습니다.
+	if not korean and name:sub(1, 5) == "Vaal " and gachaKoreanItemNames[name:sub(6)] then
+		korean = "바알 " .. gachaKoreanItemNames[name:sub(6)]
+	end
+	return korean or name
 end
 
 -- PoE Tools: 아이템 목록에 그릴 이름. item.name("고유 이름, 기본 아이템" 또는 "접두 기본 아이템 접미")에서
@@ -963,6 +973,11 @@ return translate
 
 def write_korean_mods(src: Path, korean_stats: Path) -> int:
     rows = json.loads(korean_stats.read_text(encoding="utf-8"))
+    # 젬 효과 줄(tools/korean_gems.json)도 같은 표로 번역합니다. 아이템 옵션 틀과 겹치면 아이템 쪽을 씁니다.
+    korean_gems = korean_stats.with_name("korean_gems.json")
+    if korean_gems.exists():
+        keys = {row[0] for row in rows}
+        rows += [row for row in json.loads(korean_gems.read_text(encoding="utf-8"))["stats"] if row[0] not in keys]
     lines = ["-- PoE Tools: 아이템 옵션 줄의 한글 (tools/pob/korean_tooltips.py가 RePoE 데이터로 만듦)", "local rows = {}"]
     # 한 함수에 상수가 너무 많아지지 않게 2000줄씩 나눠 채웁니다.
     for start in range(0, len(rows), 2000):
@@ -1344,6 +1359,156 @@ def key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
+# 4) 나머지 화면 글자 (korean_screens.json의 ui_text, ui_blocks)
+# 버튼·안내문·툴팁처럼 그리기에만 쓰는 줄에서만 따옴표 글자를 바꿉니다. 같은 글자가 비교(==, ~=)에 쓰인 곳은 건드리지 않습니다.
+UI_LINE = re.compile(r"Control\(|new\(\"|DrawString|AddLine|tooltipText|Popup\(|ToTooltip\(|label\s*=|\.label\b|title\s*="
+                     # 확인 창 버튼, 아이템 편집 버튼 글자, 여러 줄에 걸친 호출에서 글자 하나만 있는 줄
+                     r"|placeButton\(|\"Add to build\"|^\s*\"(?:[^\"\\]|\\.)*\"\)?,?\s*$")
+# 파일 전체가 툴팁 그리기용이라 줄 모양과 상관없이 바꿔도 되는 파일
+UI_WHOLE_FILES = {"Classes/GemTooltip.lua"}
+
+# 아이템 탭 장비 칸 이름: 칸 이름은 저장·계산에 쓰여서 그릴 때만 한글로 바꿉니다.
+SLOT_HELPER = """-- PoE Tools: 장비 칸 이름을 그릴 때만 한글로 바꿉니다 (tools/pob/korean_tooltips.py)
+local gachaSlotNames = {
+	["Weapon 1"] = "무기 1", ["Weapon 2"] = "무기 2", ["Helmet"] = "투구", ["Body Armour"] = "갑옷",
+	["Gloves"] = "장갑", ["Boots"] = "장화", ["Amulet"] = "목걸이", ["Ring 1"] = "반지 1", ["Ring 2"] = "반지 2",
+	["Ring 3"] = "반지 3", ["Belt"] = "허리띠", ["Head"] = "머리", ["Body"] = "몸통", ["Arm"] = "팔", ["Leg"] = "다리",
+	["Socket"] = "주얼 홈", ["Graft 1"] = "이식 1", ["Graft 2"] = "이식 2", ["Charm 1"] = "부적 1", ["Charm 2"] = "부적 2",
+	["Charm 3"] = "부적 3", ["Quiver"] = "화살통", ["Offhand"] = "보조 무기",
+}
+local function gachaSlotLabel(label)
+	if gachaSlotNames[label] then return gachaSlotNames[label] end
+	local text = label:gsub("^Flask (%d)$", "플라스크 %1"):gsub("^Abyssal #(%d)$", "심연 홈 %1")
+	text = text:gsub("^(.-) Swap$", function(name) return (gachaSlotNames[name] or name) .. " 교체" end)
+	return text
+end
+"""
+SLOT_DRAW = ('"^7"..self.label..":"', '"^7"..gachaSlotLabel(self.label)..":"')
+# 툴팁은 "Equipping…"/"Removing…" 줄에서 비교 묶음을 새로 시작합니다. 한글로 바꾼 머리글("^7이 아이템을 …")도 같이 봅니다.
+TOOLTIP_BLOCK = ('line:match("^.*(Removing)") == "Removing" then',
+                 'line:match("^.*(Removing)") == "Removing" or line:find("^%^7이 아이템을 ") then')
+
+
+# 젬 툴팁의 태그·설명·효과 줄 아래에 한글 줄을 붙입니다 (tools/korean_gems.json → Data/KoreanGems.lua, 효과 줄은 KoreanMods)
+GEM_TEXT_HELPER = """-- PoE Tools: 젬 태그·설명·효과 줄의 한글 (tools/pob/korean_tooltips.py)
+local gachaGemTexts
+local function gachaGemKorean(tooltip, size, kind, text)
+	if not text then return end
+	if gachaGemTexts == nil then
+		local ok, data = pcall(LoadModule, "Data/KoreanGems")
+		gachaGemTexts = ok and type(data) == "table" and data or false
+	end
+	local korean
+	if kind == "tags" then
+		if not gachaGemTexts then return end
+		local parts = { }
+		for tag in text:gmatch("[^,]+") do
+			tag = tag:match("^%s*(.-)%s*$")
+			parts[#parts + 1] = gachaGemTexts.tags[tag] or tag
+		end
+		korean = table.concat(parts, ", ")
+		if korean == text then return end
+	elseif kind == "description" then
+		korean = gachaGemTexts and gachaGemTexts.descriptions[text]
+	else
+		if gachaKoreanModLine == nil then
+			local ok, translate = pcall(LoadModule, "Data/KoreanMods")
+			gachaKoreanModLine = ok and type(translate) == "function" and translate or false
+		end
+		korean = gachaKoreanModLine and gachaKoreanModLine(text)
+	end
+	if korean then
+		tooltip:AddLine(size, "^xBFB39C" .. korean, "FONTIN SC")
+	end
+end
+
+"""
+# (원본 줄, 그 뒤에 붙일 줄): 들여쓰기는 원본 줄을 따릅니다.
+GEM_TEXT_LINES = [
+    ('tooltip:AddLine(fontSizeBig, "^x7F7F7F" .. gemInstance.gemData.tagString, "FONTIN SC")',
+     'gachaGemKorean(tooltip, fontSizeBig, "tags", gemInstance.gemData.tagString)'),
+    ('tooltip:AddLine(fontSizeBig, colorCodes.GEM .. grantedEffect.description, "FONTIN SC")',
+     'gachaGemKorean(tooltip, fontSizeBig, "description", grantedEffect.description)'),
+    ('tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. line, "FONTIN SC")',
+     'gachaGemKorean(tooltip, fontSizeBig, "stat", line)'),
+]
+
+
+def patch_gem_texts(src: Path, gems: dict) -> None:
+    lines = ["-- PoE Tools: 젬 설명·태그의 한글 (tools/pob/korean_tooltips.py가 RePoE 데이터로 만듦)", "return {", "\tdescriptions = {"]
+    lines += [f"\t\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in gems["descriptions"].items()]
+    lines += ["\t},", "\ttags = {"]
+    lines += [f"\t\t[{lua_string(en)}] = {lua_string(ko)}," for en, ko in gems["tags"].items()]
+    lines += ["\t},", "}"]
+    (src / "Data" / "KoreanGems.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path = src / "Classes" / "GemTooltip.lua"
+    text = path.read_text(encoding="utf-8")
+    done = 0
+    for old, new in GEM_TEXT_LINES:
+        pattern = re.compile(r"^([ \t]*)" + re.escape(old) + r"\n", re.M)
+        text, n = pattern.subn(lambda m: m.group(0) + m.group(1) + new + "\n", text)
+        done += n
+    if done:
+        path.write_text(GEM_TEXT_HELPER + text, encoding="utf-8")
+    print(f"한글 툴팁: 젬 설명 {len(gems['descriptions'])}개·태그 {len(gems['tags'])}개, 넣은 곳 {done}곳")
+
+
+def patch_ui_text(src: Path) -> None:
+    screens = json.loads(KOREAN_SCREENS.read_text(encoding="utf-8"))
+    total, missing = 0, []
+    for rel, texts in screens["ui_text"].items():
+        path = src / rel
+        if not path.exists():
+            missing.append(f"{rel} (파일 없음)")
+            continue
+        lines = path.read_text(encoding="utf-8").split("\n")
+        used = dict.fromkeys(texts, 0)
+        for i, line in enumerate(lines):
+            if rel not in UI_WHOLE_FILES and not UI_LINE.search(line):
+                continue
+            for en, ko in texts.items():
+                quoted = f'"{en}"'
+                if quoted not in line:
+                    continue
+                # 비교에 쓰인 글자("..." == x, x ~= "...")는 그대로 둡니다.
+                compare = re.compile(r'(?:==|~=)\s*' + re.escape(quoted) + r'|' + re.escape(quoted) + r'\s*(?:==|~=)')
+                if compare.search(line):
+                    continue
+                line = line.replace(quoted, f'"{ko}"')
+                used[en] += 1
+            lines[i] = line
+        path.write_text("\n".join(lines), encoding="utf-8")
+        total += sum(used.values())
+        missing += [f"{rel}: {en}" for en, n in used.items() if n == 0]
+    blocks = 0
+    for rel, old, new in screens["ui_blocks"]:
+        path = src / rel
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        if text.count(old) == 1:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            blocks += 1
+        else:
+            missing.append(f"{rel}: {old[:40]}")
+    slot = src / "Classes" / "ItemSlotControl.lua"
+    text = slot.read_text(encoding="utf-8")
+    if text.count(SLOT_DRAW[0]) == 1:
+        slot.write_text(SLOT_HELPER + text.replace(*SLOT_DRAW), encoding="utf-8")
+        blocks += 1
+    else:
+        missing.append("ItemSlotControl.lua: 장비 칸 이름")
+    tooltip = src / "Classes" / "Tooltip.lua"
+    text = tooltip.read_text(encoding="utf-8")
+    if text.count(TOOLTIP_BLOCK[0]) == 1:
+        tooltip.write_text(text.replace(*TOOLTIP_BLOCK), encoding="utf-8")
+        blocks += 1
+    else:
+        missing.append("Tooltip.lua: 비교 묶음 머리글")
+    print(f"한글 화면 글자: 버튼·안내문·툴팁 {total}곳, 여러 줄 글자·장비 칸 {blocks}곳")
+    if missing:
+        # 표는 PoE 1·PoE 2가 같이 쓰므로 한쪽에만 있는 글자는 다른 쪽에서 못 찾는 것이 정상입니다.
+        print(f"참고: 이 PoB에 없어서 건너뛴 글자 {len(missing)}개 (예: {missing[:5]})")
+
+
 def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> None:
     src = repo / "src"
     # PoE 2는 주요 패시브 이름 표(timeless_korean.json)가 없어서 korean_tree.json(노드 번호별)만 씁니다.
@@ -1448,6 +1613,12 @@ def main(repo: Path, korean_json: Path, korean_stats: Path | None = None) -> Non
             patch_breakdown(src)
             patch_cluster_tooltip(src)
             patch_config_tooltips(src)
+        korean_gems = korean_stats.with_name("korean_gems.json")
+        if korean_gems.exists():
+            patch_gem_texts(src, json.loads(korean_gems.read_text(encoding="utf-8")))
+
+    # 다른 패치가 영어 글자를 자리로 찾으므로 화면 글자 바꾸기는 맨 마지막에 합니다.
+    patch_ui_text(src)
 
 
 if __name__ == "__main__":
