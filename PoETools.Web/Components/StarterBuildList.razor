@@ -81,10 +81,16 @@
             else
             {
                 var max = ninja.Top.Max(t => t.Percentage);
-                @if (game == 2)
+                @if (game == 2 && view.Season is { } s2 && s2.Name != ninja.League)
                 {
                     <p class="muted">
-                        @(view.Season?.Name == ninja.League ? view.Season.Display : ninja.League) 리그 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 순위예요. (PoE 2는 poe.ninja가 전직 순위만 공개해요)
+                        이번 리그(@SeasonText) 통계가 아직 없어서, 지난 리그(@(view.Received(ninja.League) ?? ninja.League)) 캐릭터 @ninja.Characters.ToString("N0")명의 전직 순위를 보여 드려요.
+                    </p>
+                }
+                else if (game == 2)
+                {
+                    <p class="muted">
+                        @(view.Season?.Display ?? ninja.League) 리그 캐릭터 @ninja.Characters.ToString("N0")명 중 실제로 많이 하는 전직 순위예요. (PoE 2는 poe.ninja가 전직 순위만 공개해요)
                     </p>
                 }
                 else if (IsCurrentLeague(ninja))
@@ -151,9 +157,11 @@
     static readonly (string Name, string Color)[] Poe2Classes =
     [
         ("Warrior", "#c0392b"),
+        ("Duelist", "#e67e22"),
         ("Mercenary", "#d35400"),
         ("Ranger", "#27ae60"),
         ("Huntress", "#16a085"),
+        ("Shadow", "#a04a6b"),
         ("Monk", "#b8a03a"),
         ("Sorceress", "#2980b9"),
         ("Witch", "#8e44ad"),

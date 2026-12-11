@@ -4,7 +4,7 @@
   기본 결과: PoETools.Web/wwwroot/data/timeless2-tree.json
 
 입력 (PathOfBuilding-PoE2, tools/pob/build.sh의 POB2_TAG와 같은 버전을 씁니다)
-- src/TreeData/<버전>/tree.json: 패시브 트리 (GameVersions.lua의 latestTreeVersion)
+- src/TreeData/<버전>/tree.json (1_0부터는 tree.lua): 패시브 트리 (GameVersions.lua의 latestTreeVersion)
 - src/Data/TimelessJewelData/LegionPassives.lua: 칼구르·심연 핵심/주요 패시브
 
 한글 (없으면 영어만 씀)
@@ -133,9 +133,27 @@ def build_legion(legion: dict, korean: dict):
     return out
 
 
+def load_tree(folder: Path) -> dict:
+    """tree.json을 읽습니다. 1_0부터는 tree.lua만 있어서, 없으면 tree.lua를 같은 모양으로 바꿔 읽습니다."""
+    if (folder / "tree.json").exists():
+        return json.loads((folder / "tree.json").read_text(encoding="utf-8"))
+    return like_json(parse_lua_table((folder / "tree.lua").read_text(encoding="utf-8")))
+
+
+def like_json(value):
+    """Lua 표를 tree.json 모양으로: 1..n 번호 표는 목록, 나머지 숫자 키(노드 번호 등)는 글자 키"""
+    if isinstance(value, list):
+        return [like_json(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    if value and all(isinstance(k, int) for k in value) and sorted(value) == list(range(1, len(value) + 1)):
+        return [like_json(value[k]) for k in range(1, len(value) + 1)]
+    return {str(k): like_json(v) for k, v in value.items()}
+
+
 def main(src: Path, out: Path = OUT):
     version = latest_tree_version(src)
-    tree = json.loads((src / "TreeData" / version / "tree.json").read_text(encoding="utf-8"))
+    tree = load_tree(src / "TreeData" / version)
     legion = parse_lua_table((src / "Data" / "TimelessJewelData" / "LegionPassives.lua").read_text(encoding="utf-8"))
     korean_tree = load_korean("korean_tree.json").get("nodes") or {}
     data = {"treeVersion": version, **build_tree(tree, korean_tree),

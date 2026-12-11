@@ -26,8 +26,8 @@ case "$GAME" in
     # PoE 2용 PoB (PathOfBuilding-PoE2). pob-web의 version.json에 아직 "tested" 표시가 없는 버전이라
     # 올릴 때는 배포된 pob2/에서 빌드를 열고 계산까지 되는지 직접 확인합니다.
     POB_REPO_URL="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git"
-    POB_TAG="${POB2_TAG:-v0.23.1}"
-    KEEP_TREES="0_5 0_4"
+    POB_TAG="${POB2_TAG:-v0.25.0}"
+    KEEP_TREES="1_0 0_5"
     ;;
   *)
     echo "알 수 없는 게임입니다: $GAME (poe1 또는 poe2)" >&2

@@ -31,8 +31,6 @@
         </span>
     </a>
     <p class="side-links">
-        <a href="@(release?.Page ?? LatestPage)" target="_blank" rel="noopener">변경 내역</a>
-        ·
         <a href="@Repo" target="_blank" rel="noopener">GitHub</a>
     </p>
 </section>
@@ -42,7 +40,7 @@
     const string LatestPage = Repo + "/releases/latest";
     const string Api = "https://api.github.com/repos/gomdolit-jeong/PoE-TradeSearch/releases/latest";
 
-    sealed record Release(string Tag, DateTimeOffset? Published, string Page, string? Zip);
+    sealed record Release(string Tag, DateTimeOffset? Published, string? Zip);
 
     sealed record ApiAsset([property: JsonPropertyName("name")] string Name,
                            [property: JsonPropertyName("browser_download_url")] string Url);
@@ -64,7 +62,7 @@
             if (r is not null)
             {
                 var zip = r.Assets?.FirstOrDefault(a => a.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))?.Url;
-                release = new Release(r.Tag, r.Published, r.Page, zip);
+                release = new Release(r.Tag, r.Published, zip);
             }
         }
         catch

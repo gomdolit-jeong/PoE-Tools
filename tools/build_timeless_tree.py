@@ -68,6 +68,11 @@ def parse_lua_table(text):
                 key = toks[i + 1][1]
                 i += 4  # [ key ] =
                 keyed[key] = value()
+            elif toks[i][0] == "name" and toks[i + 1] == ("sym", "="):
+                # name = 값 (PoB-PoE2 1_0 tree.lua처럼 ["name"] 대신 이름만 쓴 키)
+                key = toks[i][1]
+                i += 2
+                keyed[key] = value()
             else:
                 items.append(value())
             if toks[i] == ("sym", ","):

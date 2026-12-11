@@ -303,6 +303,16 @@ def crawl_ninja2(patch: tuple[str, str] | None) -> dict:
     }
 
 
+def crawl_poe2db_league(tag_initials: str) -> str:
+    """poe2db 첫 화면의 "<리그>_league"(도전하기) 링크 중 머리글자가 패치 태그(CoW 등)와 같은 리그 이름"""
+    page = get_text(POE2DB_KR)
+    names = {n.replace("_", " ") for n in re.findall(r'href="(?:/kr/)?([A-Za-z_]+)_league"', page)}
+    matched = sorted(n for n in names if initials(n) == tag_initials.lower())
+    if not matched:
+        raise RuntimeError(f"poe2db에서 '{tag_initials}' 리그를 찾지 못했습니다")
+    return matched[0]
+
+
 def crawl_poe2(previous: dict) -> dict:
     """PoE 2 목록. 한쪽이 실패하면 기존 값을 둡니다."""
     data = dict(previous)
@@ -314,15 +324,28 @@ def crawl_poe2(previous: dict) -> dict:
         print("poe2 mobalytics: OK")
     except Exception as e:
         print(f"poe2 mobalytics: 실패 - {e} (기존 데이터 유지)")
+    patch = patch_initials((data.get("mobalytics") or {}).get("builds", []))
     try:
-        ninja = crawl_ninja2(patch_initials((data.get("mobalytics") or {}).get("builds", [])))
+        ninja = crawl_ninja2(patch)
         version = ninja.pop("version")
         data["ninja"] = ninja
-        data["season"] = {"version": version or "", "name": ninja["league"], "source": ninja["source"]}
+        if version:
+            data["season"] = {"version": version, "name": ninja["league"], "source": ninja["source"]}
         ok += 1
         print("poe2 ninja: OK")
     except Exception as e:
         print(f"poe2 ninja: 실패 - {e} (기존 데이터 유지)")
+
+    # 새 리그 첫날처럼 poe.ninja에 아직 이번 리그 통계가 없으면, 리그 이름은 poe2db에서 찾습니다.
+    # (그동안 순위는 지난 리그 것을 두고, 화면에서 지난 리그라고 알려 줍니다.)
+    season = data.get("season") or {}
+    if patch and initials(season.get("name") or "") != patch[1].lower():
+        try:
+            name = crawl_poe2db_league(patch[1])
+            data["season"] = {"version": patch[0], "name": name, "source": POE2DB_KR + name.replace(" ", "_")}
+            print(f"poe2 season: poe2db에서 찾음 - {name}")
+        except Exception as e:
+            print(f"poe2 season: 실패 - {e} (기존 데이터 유지)")
     if ok == 0:
         raise RuntimeError("PoE 2 출처가 모두 실패했습니다")
 

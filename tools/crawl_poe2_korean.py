@@ -27,8 +27,8 @@ from pathlib import Path
 OUT_DIR = Path(__file__).resolve().parent / "poe2"
 USER_AGENT = "PoE-Tools fan site (https://github.com/gomdolit-jeong/PoE-Tools)"
 EE2 = "https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/"
-# poe2db 트리 버전. tools/pob/build.sh의 PoE 2 KEEP_TREES 중 최신(0_5)과 맞춥니다.
-TREE_VERSION = "0.5"
+# poe2db 트리 버전. tools/pob/build.sh의 PoE 2 KEEP_TREES 중 최신(1_0)과 맞춥니다.
+TREE_VERSION = "1.0"
 TREE_URL = f"https://poe2db.tw/data/passive-skill-tree/{TREE_VERSION}/data_kr.json"
 
 # crawl_korean_stats.py·KoreanMods.lua와 같은 숫자 규칙: 부호가 붙을 수 있는 정수·소수
