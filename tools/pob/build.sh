@@ -81,6 +81,10 @@ python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$KOREAN_DIR/timeless_korean.json
 # PoB 새 버전(PoE2 v0.24.0~, PoE1 v2.69.0~)이 쓰는 확장 문법(continue, a?.b, |x| -> 식)을 pob-web의 Lua가 읽게 일반 Lua로 바꿉니다.
 # 바꾸지 못한 파일이 있으면 경고가 나오고, 그 파일을 읽는 순간 PoB가 시작되지 않습니다.
 python3 "$HERE/lua_compat.py" "$POB_REPO"
+# PoE 2 1.0 트리(TreeData/1_0)는 배경·아이콘을 .webp로 씁니다. 묶음 도구는 png/jpg만 그림으로 올려서 트리 그림이 빠지므로
+# .webp도 그림으로 올리게 합니다 (브라우저가 createImageBitmap으로 읽고, 크기는 image-dimensions가 webp도 읽습니다).
+sed -i 's#const isImage = extension === ".png" || extension === ".jpg";#const isImage = extension === ".png" || extension === ".jpg" || extension === ".webp";#' packages/packer/src/pack.ts
+grep -q 'extension === ".webp"' packages/packer/src/pack.ts
 (cd packages/packer && deno task pack "$POB_TAG" "$GAME")
 
 # 3) 이 사이트용 시작 페이지로 바꾸고, 사이트 루트(/)를 가정한 경로를 하위 경로로 고치기
@@ -89,10 +93,12 @@ cp "$HERE/pob-run.ts" packages/driver/src/js/pob-run.ts
 cp "$HERE/vite.config.ts" packages/driver/vite.gacha.config.ts
 # root.zip을 받는 동안 받은 양을 시작 페이지에 알리게 합니다 (못 넣으면 경고만).
 python3 "$HERE/progress_patch.py" packages/driver/src/js/broker.ts
-# root.zip 주소는 같은 버전이면 배포해도 그대로라, 브라우저가 캐시(Cloudflare가 4시간으로 내려줌)에 든 옛 파일을 씁니다.
-# 받을 때마다 서버에 바뀌었는지 물어보게 합니다 (안 바뀌었으면 304라 다시 받지 않습니다).
-sed -i 's#fetch(`${assetPrefix}/root.zip`)#fetch(`${assetPrefix}/root.zip`, { cache: "no-cache" })#' packages/driver/src/js/broker.ts
-grep -q 'root.zip`, { cache: "no-cache" })' packages/driver/src/js/broker.ts
+# root.zip 주소는 같은 PoB 버전이면 배포해도 그대로라, Cloudflare(poe.gomdolit.com)가 4시간 동안 캐시한 옛 파일을
+# 계속 내려줍니다 (한글 패치·문법 변환을 고쳐 다시 배포해도 반영되지 않음). 주소 뒤에 root.zip 내용의 해시를 붙여서
+# 내용이 바뀌면 주소도 바뀌게 합니다. 내용이 같으면 주소가 같아 캐시를 그대로 씁니다.
+ROOT_ZIP_HASH="$(sha256sum "packages/packer/r2/games/$GAME/versions/$POB_TAG/root.zip" | cut -c1-16)"
+sed -i "s#fetch(\`\${assetPrefix}/root.zip\`)#fetch(\`\${assetPrefix}/root.zip?v=$ROOT_ZIP_HASH\`)#" packages/driver/src/js/broker.ts
+grep -q "root.zip?v=$ROOT_ZIP_HASH\`" packages/driver/src/js/broker.ts
 sed -i 's#loadFont("/#loadFont(import.meta.env.BASE_URL + "#' packages/driver/src/js/renderer/text.ts
 sed -i 's#new URL("/texture2ddecoder/#new URL(import.meta.env.BASE_URL + "texture2ddecoder/#' packages/driver/src/js/bc7.ts
 grep -q 'loadFont(import.meta.env.BASE_URL' packages/driver/src/js/renderer/text.ts
