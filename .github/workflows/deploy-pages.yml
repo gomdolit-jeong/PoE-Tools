@@ -147,3 +147,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # 사이트가 커서(PoB 두 개 등 약 430MB) Pages 반영이 기본 대기 한도 10분을 넘기기도 합니다 ("Timeout reached, aborting!").
+          timeout: 1800000
