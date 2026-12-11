@@ -425,7 +425,7 @@ html, body {
 @media (min-width: 1240px) {
     /* 가운데 640px 칸은 그대로 두고 오른쪽으로 즐겨찾기 칸만 넓힙니다. */
     .home-split { grid-template-columns: minmax(0, 1fr) 260px; margin-right: -280px; }
-    .bookmarks { position: sticky; top: 20px; }
+    .home-side { position: sticky; top: 20px; }
 }
 .bookmarks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .bookmark {
@@ -888,3 +888,23 @@ a.back { display: inline-block; text-decoration: none; }
 .ag-extra-zone h3 small { color: var(--muted); font-weight: 400; font-size: .78rem; margin-left: 4px; }
 .ag-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 16px; }
 .ag-tip { margin: 12px 0 0; padding: 8px 10px; border-left: 3px solid #6b5426; background: #15110d; color: #cfc3ad; font-size: .85rem; }
+
+/* ===== 오른쪽 칸: PoE Trade Search 받기 ===== */
+.side-tool h2 { margin-bottom: 8px; }
+.side-desc { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 0 0 12px; }
+.download {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 10px 12px;
+    background: linear-gradient(#5a4520, #3d2f17);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    color: #f3e2b5;
+    text-decoration: none;
+    transition: filter .15s;
+}
+.download:hover { filter: brightness(1.15); }
+.download-title { font-weight: 700; }
+.download-meta { font-size: .78rem; color: #d8c38f; font-variant-numeric: tabular-nums; }
+.side-links { margin: 10px 0 0; text-align: center; font-size: .8rem; color: var(--muted); }
+.side-links a { color: var(--muted); }
+.side-links a:hover { color: var(--gold); }

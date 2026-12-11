@@ -1,0 +1,76 @@
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@inject HttpClient Http
+
+@* PoE Trade Search (github.com/gomdolit-jeong/PoE-TradeSearch) 최신 릴리스 받기.
+   zip 이름에 버전이 들어가서(PoETradeSearch-0.7.28.zip) 주소를 고정할 수 없으므로,
+   열 때마다 GitHub API로 최신 릴리스를 읽어 zip에 바로 연결합니다. 못 읽으면 최신 릴리스 페이지로 보냅니다. *@
+<section class="panel side-tool">
+    <h2>PoE Trade Search</h2>
+    <p class="side-desc">게임에서 단축키 한 번으로 아이템을 거래소에서 찾아 주는 Windows 프로그램</p>
+
+    <a class="download" href="@(release?.Zip ?? LatestPage)" target="_blank" rel="noopener">
+        <span class="download-title">최신 버전 받기</span>
+        <span class="download-meta">
+            @if (release is not null)
+            {
+                @release.Tag
+                @if (release.Published is { } published)
+                {
+                    @($" · {published.ToOffset(TimeSpan.FromHours(9)):yyyy-MM-dd}")
+                }
+                @if (release.Zip is not null)
+                {
+                    @(" · zip")
+                }
+            }
+            else
+            {
+                @(loading ? "버전 확인 중..." : "GitHub 릴리스 페이지")
+            }
+        </span>
+    </a>
+    <p class="side-links">
+        <a href="@(release?.Page ?? LatestPage)" target="_blank" rel="noopener">변경 내역</a>
+        ·
+        <a href="@Repo" target="_blank" rel="noopener">GitHub</a>
+    </p>
+</section>
+
+@code {
+    const string Repo = "https://github.com/gomdolit-jeong/PoE-TradeSearch";
+    const string LatestPage = Repo + "/releases/latest";
+    const string Api = "https://api.github.com/repos/gomdolit-jeong/PoE-TradeSearch/releases/latest";
+
+    sealed record Release(string Tag, DateTimeOffset? Published, string Page, string? Zip);
+
+    sealed record ApiAsset([property: JsonPropertyName("name")] string Name,
+                           [property: JsonPropertyName("browser_download_url")] string Url);
+
+    sealed record ApiRelease([property: JsonPropertyName("tag_name")] string Tag,
+                             [property: JsonPropertyName("published_at")] DateTimeOffset? Published,
+                             [property: JsonPropertyName("html_url")] string Page,
+                             [property: JsonPropertyName("assets")] ApiAsset[]? Assets);
+
+    Release? release;
+    bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // 로그인 없이 IP당 시간당 60회까지라, 막히면 릴리스 페이지 링크로 대신합니다.
+            var r = await Http.GetFromJsonAsync<ApiRelease>(Api);
+            if (r is not null)
+            {
+                var zip = r.Assets?.FirstOrDefault(a => a.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))?.Url;
+                release = new Release(r.Tag, r.Published, r.Page, zip);
+            }
+        }
+        catch
+        {
+            release = null;
+        }
+        loading = false;
+    }
+}
