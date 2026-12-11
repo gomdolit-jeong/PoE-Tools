@@ -8,7 +8,7 @@
         "ascendancy": "Pathfinder",
         "patch": "3.30 CoU",
         "author": "animeprincess",
-        "favorites": 209,
+        "favorites": 210,
         "updatedAt": "2026-11-20T10:56:09Z",
         "url": "https://mobalytics.gg/poe/profile/animeprincess/builds/3-30-pconc-of-bouncing-atanimeprincess"
       },
@@ -18,7 +18,7 @@
         "ascendancy": "Assassin",
         "patch": "3.30 CoU",
         "author": "Ky",
-        "favorites": 791,
+        "favorites": 792,
         "updatedAt": "2026-11-13T01:25:50Z",
         "url": "https://mobalytics.gg/poe/profile/pathofky/builds/ky-s-blade-fall-blade-blast-slinger-coc-assassin-leaguestart-to-endgame"
       },
@@ -114,12 +114,12 @@
       }
     ]
   },
-  "updatedAt": "2026-12-11T13:21:57Z",
+  "updatedAt": "2026-12-11T17:30:33Z",
   "ninja": {
     "source": "https://poe.ninja/poe1/builds/covens",
     "league": "Covens",
     "leagueUrl": "covens",
-    "characters": 124450,
+    "characters": 124452,
     "top": [
       {
         "ascendancy": "Elementalist",
@@ -233,8 +233,8 @@
           "ascendancy": "Infiltrator",
           "patch": "1.0 CoW",
           "author": "Fubgun",
-          "favorites": 1678,
-          "updatedAt": "2026-12-11T07:58:10Z",
+          "favorites": 2138,
+          "updatedAt": "2026-12-11T17:26:07Z",
           "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/1-0-shadow-leveling-guide-by-fubgun"
         },
         {
@@ -243,8 +243,8 @@
           "ascendancy": "Master-at-Arms",
           "patch": "1.0 CoW",
           "author": "Ronarray",
-          "favorites": 1478,
-          "updatedAt": "2026-12-11T13:18:06Z",
+          "favorites": 2065,
+          "updatedAt": "2026-12-11T17:29:01Z",
           "url": "https://mobalytics.gg/poe-2/profile/ronarray/builds/1-0-sword-cyclone-worldcutter-duelist-build-league-starter-to-endgame"
         },
         {
@@ -253,8 +253,8 @@
           "ascendancy": "Assassin",
           "patch": "1.0 CoW",
           "author": "GuyThatDies",
-          "favorites": 1395,
-          "updatedAt": "2026-12-11T09:38:11Z",
+          "favorites": 1714,
+          "updatedAt": "2026-12-11T17:29:43Z",
           "url": "https://mobalytics.gg/poe-2/profile/guythatdies/builds/shadow-campaign-daggers"
         },
         {
@@ -263,19 +263,9 @@
           "ascendancy": "Acolyte of Chayula",
           "patch": "1.0 CoW",
           "author": "CaptainLance9",
-          "favorites": 820,
-          "updatedAt": "2026-12-11T03:32:53Z",
+          "favorites": 974,
+          "updatedAt": "2026-12-11T17:05:49Z",
           "url": "https://mobalytics.gg/poe-2/profile/captainlance/builds/1-0-chaos-dagger-chayula-shade-master"
-        },
-        {
-          "name": "[1.0] Cyclone + Worldcutter Duelist League Starter - Full Guide + Breakdown - WiP",
-          "class": "Duelist",
-          "ascendancy": "Master-at-Arms",
-          "patch": "1.0 CoW",
-          "author": "FGKorbyn21",
-          "favorites": 742,
-          "updatedAt": "2026-12-11T03:46:43Z",
-          "url": "https://mobalytics.gg/poe-2/profile/fgkorbyn21/builds/1-0-cyclone-worldcutter-duelist-league-starter-full-guide-breakdown-wip"
         },
         {
           "name": "[1.0] Chaos Trapper Chayula League Starter",
@@ -283,19 +273,29 @@
           "ascendancy": "Acolyte of Chayula",
           "patch": "1.0 CoW",
           "author": "Jungroan",
-          "favorites": 681,
-          "updatedAt": "2026-12-11T08:06:48Z",
+          "favorites": 980,
+          "updatedAt": "2026-12-11T17:25:21Z",
           "url": "https://mobalytics.gg/poe-2/profile/jungroan/builds/null-trap-chayula"
         },
         {
-          "name": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
-          "class": "Monk",
-          "ascendancy": "Acolyte of Chayula",
+          "name": "[1.0] Cyclone + Worldcutter Duelist League Starter - Full Guide + Breakdown - WiP",
+          "class": "Duelist",
+          "ascendancy": "Master-at-Arms",
           "patch": "1.0 CoW",
-          "author": "MisoxShiru",
-          "favorites": 404,
-          "updatedAt": "2026-12-11T12:09:07Z",
-          "url": "https://mobalytics.gg/poe-2/profile/misoxshiru/builds/1-0-perma-eclipse-shades-acolyte-of-chayula-league-starter"
+          "author": "FGKorbyn21",
+          "favorites": 839,
+          "updatedAt": "2026-12-11T14:57:11Z",
+          "url": "https://mobalytics.gg/poe-2/profile/fgkorbyn21/builds/1-0-cyclone-worldcutter-duelist-league-starter-full-guide-breakdown-wip"
+        },
+        {
+          "name": "[1.0] EDC Blackflame Infernalist League Starter (Level 1 to Endgame)",
+          "class": "Witch",
+          "ascendancy": "Infernalist",
+          "patch": "1.0 CoW",
+          "author": "DEADRABB1T",
+          "favorites": 687,
+          "updatedAt": "2026-12-11T17:22:19Z",
+          "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/1-0-edc-blackflame-infernalist-league-starter-level-1-to-endgame"
         },
         {
           "name": "[1.0] Shadow Eclipse Assassin League Starter",
@@ -303,9 +303,19 @@
           "ascendancy": "Assassin",
           "patch": "1.0 CoW",
           "author": "Lazy Exile",
-          "favorites": 706,
-          "updatedAt": "2026-12-11T12:03:07Z",
+          "favorites": 940,
+          "updatedAt": "2026-12-11T17:29:30Z",
           "url": "https://mobalytics.gg/poe-2/profile/lazy-exile/builds/lazy-exile-shadow-eclipse-assassin-league-starter"
+        },
+        {
+          "name": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
+          "class": "Monk",
+          "ascendancy": "Acolyte of Chayula",
+          "patch": "1.0 CoW",
+          "author": "MisoxShiru",
+          "favorites": 448,
+          "updatedAt": "2026-12-11T12:09:07Z",
+          "url": "https://mobalytics.gg/poe-2/profile/misoxshiru/builds/1-0-perma-eclipse-shades-acolyte-of-chayula-league-starter"
         },
         {
           "name": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
@@ -313,8 +323,8 @@
           "ascendancy": "Smith of Kitava",
           "patch": "1.0 CoW",
           "author": "BlazeworksTV",
-          "favorites": 295,
-          "updatedAt": "2026-12-11T13:20:13Z",
+          "favorites": 378,
+          "updatedAt": "2026-12-11T17:03:21Z",
           "url": "https://mobalytics.gg/poe-2/profile/blazeworkstv/builds/1-0-ssf-fire-spin2win-smith-of-kitava-campaign-and-endgame-build-guide"
         },
         {
@@ -323,7 +333,7 @@
           "ascendancy": "Pathfinder",
           "patch": "1.0 CoW",
           "author": "Ky",
-          "favorites": 221,
+          "favorites": 276,
           "updatedAt": "2026-12-11T09:50:24Z",
           "url": "https://mobalytics.gg/poe-2/profile/pathofky/builds/1-0-poisonous-concotion-pathfinder-level-1-to-endgame"
         },
@@ -333,7 +343,7 @@
           "ascendancy": "Assassin",
           "patch": "1.0 CoW",
           "author": "SiahZ",
-          "favorites": 378,
+          "favorites": 436,
           "updatedAt": "2026-12-11T06:48:47Z",
           "url": "https://mobalytics.gg/poe-2/profile/siahz/builds/siahz-s-perma-eclipse-shadow-league-starter"
         },
@@ -343,19 +353,9 @@
           "ascendancy": "Knight",
           "patch": "1.0 CoW",
           "author": "Woolie",
-          "favorites": 116,
+          "favorites": 150,
           "updatedAt": "2026-12-11T02:47:03Z",
           "url": "https://mobalytics.gg/poe-2/profile/woolie/builds/1-0-woolie-s-swordspin-cyclone-duelist"
-        },
-        {
-          "name": "[1.0] Echoing Strikes Cyclone | MAX Block",
-          "class": "Duelist",
-          "ascendancy": "Knight",
-          "patch": "1.0 CoW",
-          "author": "Big Ducks",
-          "favorites": 69,
-          "updatedAt": "2026-12-11T11:38:20Z",
-          "url": "https://mobalytics.gg/poe-2/profile/bigducks/builds/echoing-strikes-cyclone"
         },
         {
           "name": "[1.0] Chayula Null Trap imexile",
@@ -363,9 +363,19 @@
           "ascendancy": "Acolyte of Chayula",
           "patch": "1.0 CoW",
           "author": "imexile",
-          "favorites": 66,
-          "updatedAt": "2026-12-11T13:17:45Z",
+          "favorites": 107,
+          "updatedAt": "2026-12-11T15:15:19Z",
           "url": "https://mobalytics.gg/poe-2/profile/imexile/builds/1-0-infiltrator-traps"
+        },
+        {
+          "name": "[1.0] Echoing Strikes Cyclone | MAX Block",
+          "class": "Duelist",
+          "ascendancy": "Knight",
+          "patch": "1.0 CoW",
+          "author": "Big Ducks",
+          "favorites": 74,
+          "updatedAt": "2026-12-11T11:38:20Z",
+          "url": "https://mobalytics.gg/poe-2/profile/bigducks/builds/echoing-strikes-cyclone"
         },
         {
           "name": "[1.0] Radiant Grief Ritualist - Leveling & End Game",
@@ -373,9 +383,29 @@
           "ascendancy": "Ritualist",
           "patch": "1.0 CoW",
           "author": "KallTorak",
-          "favorites": 60,
+          "favorites": 67,
           "updatedAt": "2026-12-11T01:58:52Z",
           "url": "https://mobalytics.gg/poe-2/profile/kalltorak/builds/radiant-grief-ritualist-leveling-and-end-game"
+        },
+        {
+          "name": "[1.0] Ancestral Shadow Bells Martial Artist",
+          "class": "Monk",
+          "ascendancy": "Martial Artist",
+          "patch": "1.0 CoW",
+          "author": "snoobae85",
+          "favorites": 39,
+          "updatedAt": "2026-12-11T16:10:48Z",
+          "url": "https://mobalytics.gg/poe-2/profile/snoobae85/builds/1-0-ancestral-shadow-bells-martial-artist"
+        },
+        {
+          "name": "Screamheart's Shadow/Daggers League Starter for 1.0",
+          "class": "Shadow",
+          "ascendancy": "Infiltrator",
+          "patch": "1.0 CoW",
+          "author": "Screamheart",
+          "favorites": 26,
+          "updatedAt": "2026-12-11T16:58:08Z",
+          "url": "https://mobalytics.gg/poe-2/profile/screamheart/builds/shadow-daggers-build-guide"
         },
         {
           "name": "[1.0] Sorc leveling Guide by Fubgun",
@@ -383,7 +413,7 @@
           "ascendancy": "Chronomancer",
           "patch": "1.0 CoW",
           "author": "Fubgun",
-          "favorites": 231,
+          "favorites": 242,
           "updatedAt": "2026-12-11T04:53:05Z",
           "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/fubgun-ice-nova-sorcerer"
         },
@@ -393,29 +423,9 @@
           "ascendancy": "Martial Artist",
           "patch": "1.0 CoW",
           "author": "Ronarray",
-          "favorites": 11555,
+          "favorites": 11542,
           "updatedAt": "2026-12-11T02:36:58Z",
           "url": "https://mobalytics.gg/poe-2/profile/ronarray/builds/0-5-trinity-martial-artist-monk-build-league-starter-to-endgame"
-        },
-        {
-          "name": "Screamheart's Shadow/Daggers League Starter for 1.0",
-          "class": "Shadow",
-          "ascendancy": "Infiltrator",
-          "patch": "1.0 CoW",
-          "author": "Screamheart",
-          "favorites": 17,
-          "updatedAt": "2026-12-11T08:18:11Z",
-          "url": "https://mobalytics.gg/poe-2/profile/screamheart/builds/shadow-daggers-build-guide"
-        },
-        {
-          "name": "[1.0] Plants Abyssal Lich  League Starter (Level 1 to Endgame)",
-          "class": "Witch",
-          "ascendancy": "Abyssal Lich",
-          "patch": "1.0 CoW",
-          "author": "DEADRABB1T",
-          "favorites": 5296,
-          "updatedAt": "2026-12-10T10:33:33Z",
-          "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/0-4-plants-lich"
         },
         {
           "name": "[1.0] ED Contagion Lich League Starter (Level 1 to Endgame)",
@@ -423,9 +433,19 @@
           "ascendancy": "Lich",
           "patch": "1.0 CoW",
           "author": "DEADRABB1T",
-          "favorites": 7849,
-          "updatedAt": "2026-12-10T22:03:25Z",
+          "favorites": 8090,
+          "updatedAt": "2026-12-11T16:59:48Z",
           "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/0-3-ed-contagion-lich-league-starter-level-1-to-endgame"
+        },
+        {
+          "name": "[1.0] Plants Abyssal Lich  League Starter (Level 1 to Endgame)",
+          "class": "Witch",
+          "ascendancy": "Abyssal Lich",
+          "patch": "1.0 CoW",
+          "author": "DEADRABB1T",
+          "favorites": 5307,
+          "updatedAt": "2026-12-11T14:44:51Z",
+          "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/0-4-plants-lich"
         },
         {
           "name": "[1.0] SPARK COMET Stormweaver – Complete League Starter Guide (Level 1 to Endgame)",
@@ -433,19 +453,9 @@
           "ascendancy": "Stormweaver",
           "patch": "1.0 CoW",
           "author": "animeprincess",
-          "favorites": 8363,
+          "favorites": 8461,
           "updatedAt": "2026-12-11T06:31:20Z",
           "url": "https://mobalytics.gg/poe-2/profile/animeprincess/builds/stormweaver-sorc-leaguestarter-0-3-0-atanimeprincess"
-        },
-        {
-          "name": "[1.0] Spin to Win ONE-Shot Bosses",
-          "class": "Monk",
-          "ascendancy": "Martial Artist",
-          "patch": "1.0 CoW",
-          "author": "Scorpius",
-          "favorites": 2435,
-          "updatedAt": "2026-12-10T07:26:03Z",
-          "url": "https://mobalytics.gg/poe-2/profile/scorpius/builds/my-build"
         },
         {
           "name": "[1.0] Lundburgerr's Shield Wall Smith Leaguestarter",
@@ -453,19 +463,9 @@
           "ascendancy": "Smith of Kitava",
           "patch": "1.0 CoW",
           "author": "lundburgerr",
-          "favorites": 1042,
+          "favorites": 1052,
           "updatedAt": "2026-12-10T22:03:24Z",
           "url": "https://mobalytics.gg/poe-2/profile/lundburgerr-jx67n8/builds/lundburgerr-s-0-5-shield-wall-smith-leaguestarter"
-        },
-        {
-          "name": "Comprehensive CoC Frostbolt/Spark Comet Recoup Infernalist - by Ignatius",
-          "class": "Witch",
-          "ascendancy": "Infernalist",
-          "patch": "1.0 CoW",
-          "author": "Ignatius",
-          "favorites": 2663,
-          "updatedAt": "2026-12-09T23:48:38Z",
-          "url": "https://mobalytics.gg/poe-2/profile/ignatius/builds/comprehensive-coc-spark-comet-recoup-infernalist-by-ignatius"
         },
         {
           "name": "[1.0] Shaman BEAR Druid Build - League Starter to Endgame",
@@ -473,9 +473,29 @@
           "ascendancy": "Shaman",
           "patch": "1.0 CoW",
           "author": "Ronarray",
-          "favorites": 8542,
-          "updatedAt": "2026-12-11T10:34:28Z",
+          "favorites": 8547,
+          "updatedAt": "2026-12-11T16:12:40Z",
           "url": "https://mobalytics.gg/poe-2/profile/ronarray/builds/0-4-bear-druid-build-league-starter-to-endgame"
+        },
+        {
+          "name": "Comprehensive CoC Frostbolt/Spark Comet Recoup Infernalist - by Ignatius",
+          "class": "Witch",
+          "ascendancy": "Infernalist",
+          "patch": "1.0 CoW",
+          "author": "Ignatius",
+          "favorites": 2656,
+          "updatedAt": "2026-12-09T23:48:38Z",
+          "url": "https://mobalytics.gg/poe-2/profile/ignatius/builds/comprehensive-coc-spark-comet-recoup-infernalist-by-ignatius"
+        },
+        {
+          "name": "1.0 Tactician Buff stacker",
+          "class": "Mercenary",
+          "ascendancy": "Tactician",
+          "patch": "1.0 CoW",
+          "author": "Ruetoo",
+          "favorites": 2033,
+          "updatedAt": "2026-12-11T16:45:59Z",
+          "url": "https://mobalytics.gg/poe-2/profile/ruetoo/builds/0-4-tactician-mirage-live"
         },
         {
           "name": "[1.0] Lightning Arrow Deadeye leveling Guide by Fubgun",
@@ -483,7 +503,7 @@
           "ascendancy": "Deadeye",
           "patch": "1.0 CoW",
           "author": "Fubgun",
-          "favorites": 10526,
+          "favorites": 10592,
           "updatedAt": "2026-12-11T03:44:48Z",
           "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/0-2-fubgun-s-ranger-lightning-arrow-leveling"
         },
@@ -493,19 +513,9 @@
           "ascendancy": "Deadeye",
           "patch": "1.0 CoW",
           "author": "Fubgun",
-          "favorites": 17235,
+          "favorites": 17279,
           "updatedAt": "2026-12-11T07:52:02Z",
           "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/0-2-lightning-arrow-deadeye"
-        },
-        {
-          "name": "1.0 Tactician Buff stacker",
-          "class": "Mercenary",
-          "ascendancy": "Tactician",
-          "patch": "1.0 CoW",
-          "author": "Ruetoo",
-          "favorites": 1941,
-          "updatedAt": "2026-12-11T02:53:26Z",
-          "url": "https://mobalytics.gg/poe-2/profile/ruetoo/builds/0-4-tactician-mirage-live"
         },
         {
           "name": "[1.0] Chaos ED + Contagion LICH Build - Full Guide - League Starter to Endgame",
@@ -513,9 +523,19 @@
           "ascendancy": "Lich",
           "patch": "1.0 CoW",
           "author": "Ronarray",
-          "favorites": 7904,
+          "favorites": 7911,
           "updatedAt": "2026-12-10T17:43:24Z",
           "url": "https://mobalytics.gg/poe-2/profile/ronarray/builds/0-3-chaos-dot-minions-lich-full-guide-league-starter-to-endgame"
+        },
+        {
+          "name": "[1.0] Fubgun Shadow Endgame Guide",
+          "class": "Shadow",
+          "ascendancy": "Infiltrator",
+          "patch": "1.0 CoW",
+          "author": "Fubgun",
+          "favorites": 203,
+          "updatedAt": "2026-12-11T08:53:20Z",
+          "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/1-0-fubgun-endgame-shadow-guide"
         },
         {
           "name": "[1.0] Plants Oracle League Starter (Level 1 to Endgame)",
@@ -523,9 +543,19 @@
           "ascendancy": "Oracle",
           "patch": "1.0 CoW",
           "author": "DEADRABB1T",
-          "favorites": 4334,
+          "favorites": 4343,
           "updatedAt": "2026-12-10T10:14:41Z",
           "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/0-4-deadrabb1t-druid-build"
+        },
+        {
+          "name": "[1.0] Stampede Titan + Oneshotter - Budget Friendly -Full Screen Clear and HUGE ST",
+          "class": "Warrior",
+          "ascendancy": "Titan",
+          "patch": "1.0 CoW",
+          "author": "kingkongor",
+          "favorites": 1012,
+          "updatedAt": "2026-12-11T16:51:54Z",
+          "url": "https://mobalytics.gg/poe-2/profile/kingkongor/builds/0-3-stampede-warrior-work-in-progress"
         },
         {
           "name": "[0.5] Varashta Levelling",
@@ -533,7 +563,7 @@
           "ascendancy": "Disciple of Varashta",
           "patch": "1.0 CoW",
           "author": "GuyThatDies",
-          "favorites": 497,
+          "favorites": 491,
           "updatedAt": "2026-12-09T23:30:35Z",
           "url": "https://mobalytics.gg/poe-2/profile/guythatdies/builds/0-4-varashta-levelling"
         },
@@ -543,29 +573,19 @@
           "ascendancy": "Blood Mage",
           "patch": "1.0 CoW",
           "author": "ImJustAnthony",
-          "favorites": 7445,
+          "favorites": 7439,
           "updatedAt": "2026-12-11T04:18:34Z",
           "url": "https://mobalytics.gg/poe-2/profile/imjustanthony/builds/0-2-1-all-content-100-crit-blood-mage"
         },
         {
-          "name": "[1.0] ED Contagion Campaign Leveling Guide",
+          "name": "[0.5.5] ED Contagion Campaign Leveling Guide",
           "class": "Witch",
           "ascendancy": "Lich",
           "patch": "1.0 CoW",
           "author": "DEADRABB1T",
-          "favorites": 1243,
-          "updatedAt": "2026-12-10T10:14:58Z",
+          "favorites": 1238,
+          "updatedAt": "2026-12-11T14:00:28Z",
           "url": "https://mobalytics.gg/poe-2/profile/deadrabb1t/builds/0-3-last-lament-crossbow-lich"
-        },
-        {
-          "name": "[1.0] Stampede Titan + Oneshotter - Budget Friendly -Full Screen Clear and HUGE ST",
-          "class": "Warrior",
-          "ascendancy": "Titan",
-          "patch": "1.0 CoW",
-          "author": "kingkongor",
-          "favorites": 985,
-          "updatedAt": "2026-12-11T12:24:06Z",
-          "url": "https://mobalytics.gg/poe-2/profile/kingkongor/builds/0-3-stampede-warrior-work-in-progress"
         },
         {
           "name": "[1.0 Ready] Snap/Comet Chronomancer",
@@ -573,19 +593,9 @@
           "ascendancy": "Chronomancer",
           "patch": "1.0 CoW",
           "author": "PaintMasterPoE",
-          "favorites": 2893,
-          "updatedAt": "2026-12-11T13:10:58Z",
+          "favorites": 2900,
+          "updatedAt": "2026-12-11T16:36:17Z",
           "url": "https://mobalytics.gg/poe-2/profile/paintmaster/builds/cold-coc-cof-chronomancer"
-        },
-        {
-          "name": "[1.0] Fubgun Shadow Endgame Guide",
-          "class": "Shadow",
-          "ascendancy": "Infiltrator",
-          "patch": "1.0 CoW",
-          "author": "Fubgun",
-          "favorites": 120,
-          "updatedAt": "2026-12-11T08:53:20Z",
-          "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/1-0-fubgun-endgame-shadow-guide"
         },
         {
           "name": "[0.5.5] BALROG - (1* button) Fire Bear Fury of the King Kitava",
@@ -593,29 +603,9 @@
           "ascendancy": "Smith of Kitava",
           "patch": "1.0 CoW",
           "author": "Skadoosh",
-          "favorites": 2102,
+          "favorites": 2096,
           "updatedAt": "2026-12-10T17:50:41Z",
           "url": "https://mobalytics.gg/poe-2/profile/skadoosh/builds/balrog-fire-bear-smith-skadoosh"
-        },
-        {
-          "name": "[1.0] Ice Shot Deadeye Leveling Guide by Fubgun",
-          "class": "Ranger",
-          "ascendancy": "Deadeye",
-          "patch": "1.0 CoW",
-          "author": "Fubgun",
-          "favorites": 7612,
-          "updatedAt": "2026-12-11T07:50:12Z",
-          "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/0-5-ice-shot-deadeye-leveling-guide"
-        },
-        {
-          "name": "[1.0] Ancestral Bear Titan",
-          "class": "Warrior",
-          "ascendancy": "Titan",
-          "patch": "1.0 CoW",
-          "author": "Dreamcore",
-          "favorites": 638,
-          "updatedAt": "2026-12-11T11:25:46Z",
-          "url": "https://mobalytics.gg/poe-2/profile/dreamcore/builds/0-4-dreamcore-s-bear-slams-titan"
         },
         {
           "name": "[1.0] Zoo Companion Huntress - League Starter",
@@ -623,9 +613,19 @@
           "ascendancy": "Spirit Walker",
           "patch": "1.0 CoW",
           "author": "imortilize",
-          "favorites": 485,
+          "favorites": 501,
           "updatedAt": "2026-12-11T06:34:00Z",
           "url": "https://mobalytics.gg/poe-2/profile/imortilize/builds/companion-huntress-league-starter"
+        },
+        {
+          "name": "[1.0] Ice Shot Deadeye Leveling Guide by Fubgun",
+          "class": "Ranger",
+          "ascendancy": "Deadeye",
+          "patch": "1.0 CoW",
+          "author": "Fubgun",
+          "favorites": 7609,
+          "updatedAt": "2026-12-11T07:50:12Z",
+          "url": "https://mobalytics.gg/poe-2/profile/fubgun/builds/0-5-ice-shot-deadeye-leveling-guide"
         }
       ]
     },
@@ -700,7 +700,8 @@
     "season": {
       "version": "1.0",
       "name": "Conquerors of Wraeclast",
-      "source": "https://poe2db.tw/kr/Conquerors_of_Wraeclast"
+      "source": "https://poe2db.tw/kr/Conquerors_of_Wraeclast",
+      "korean": "레이클라스트의 정복자들"
     },
     "ascendancyClass": {
       "Titan": "Warrior",
@@ -733,6 +734,7 @@
     },
     "koreanNames": {
       "Forbidden Rites": "금단의 의식",
+      "Conquerors of Wraeclast": "레이클라스트의 정복자들",
       "Abyssal Lich": "심연의 리치",
       "Amazon": "아마존",
       "Blood Mage": "블러드 메이지",
@@ -766,7 +768,8 @@
       "Infiltrator": "인필트레이터",
       "Knight": "나이트",
       "Pathfinder": "패스파인더",
-      "Shadow": "쉐도우"
+      "Shadow": "쉐도우",
+      "Master-at-Arms": "마스터 앳 암즈"
     }
   }
 }

@@ -63,7 +63,8 @@ NINJA2_INDEX = "https://poe.ninja/poe2/api/data/build-index-state"
 POE2DB_KR = "https://poe2db.tw/kr/"
 # poe2db에 문서가 없는 PoE 2 리그의 한글 이름 (카카오게임즈 공지 표기)
 # - Forbidden Rites: "패스 오브 엑자일 2: 금단의 의식 업데이트 및 서비스 안내" (poe.kakaogames.com/forum/view-forum/news2)
-KNOWN_POE2_LEAGUES_KR = {"Forbidden Rites": "금단의 의식"}
+# - Conquerors of Wraeclast: "12월 12일(토), 패스 오브 엑자일 2가 정식 출시됩니다!" (같은 게시판, "신규 리그, 레이클라스트의 정복자들")
+KNOWN_POE2_LEAGUES_KR = {"Forbidden Rites": "금단의 의식", "Conquerors of Wraeclast": "레이클라스트의 정복자들"}
 
 # 빌드 목록에 아직 안 나온 전직도 직업 색을 칠하도록 넣어 둔 기본값 (나머지는 Mobalytics 태그에서 모읍니다)
 KNOWN_ASCENDANCY_CLASS = {
@@ -245,9 +246,13 @@ def crawl_korean_names(data: dict, known: dict, base: str = POEDB_KR) -> dict:
         wanted.add(data["season"]["name"])
     for name in sorted(wanted - names.keys()):
         try:
-            page = get_text(base + urllib.parse.quote(name.replace(" ", "_")))
-            m = OG_TITLE.search(page)
-            korean = html.unescape(m.group(1)).strip() if m else ""
+            korean = ""
+            # 하이픈이 든 이름은 문서 주소가 밑줄로 바뀌기도 합니다 (예: Master-at-Arms → Master_at_Arms).
+            for slug in dict.fromkeys([name.replace(" ", "_"), re.sub(r"[ -]", "_", name)]):
+                m = OG_TITLE.search(get_text(base + urllib.parse.quote(slug)))
+                korean = html.unescape(m.group(1)).strip() if m else ""
+                if re.search(r"[가-힣]", korean):
+                    break
             # 한글이 없으면 (번역 없음·없는 페이지) 저장하지 않습니다.
             if re.search(r"[가-힣]", korean):
                 names[name] = korean
