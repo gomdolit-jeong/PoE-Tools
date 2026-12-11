@@ -89,3 +89,7 @@
 ### [2026-12-11] PoE 2 1.0 출시와 새 PoB의 한글 패치 자리 (PoB-PoE2 v0.25.0, PoB v2.69.1)
 - **핵심 결론 및 설계 방향:** PoE 2 1.0이 2026-12-12 04:00 KST(12-11 11:00 PST)에 출시된다(웹 기사 다수로 확인). PoB-PoE2 v0.25.0(트리 1_0)과 PoB v2.69.1이 나와 있다(GitHub releases로 확인). v0.25.0은 Lua 표를 `{ 0, 0, 72, 20 }`처럼, `..`를 띄어 쓰도록 바뀌었다. 그래서 `korean_tooltips.py`는 원문이 없으면 중괄호 안쪽을 띄어 쓴 모양(`spaced_replacement`)도 찾는다.
 - **적용 근거/주의사항:** v0.25.0 원본에는 `+=`·`?`·`|` 같은 LuaJIT 밖 문법이 있다(loadstring 실패, 한글 패치와 무관). pob-web 드라이버가 이 문법을 돌리는지는 배포해 보고 확인해야 한다. 리그 이름 "Conquerors of Wraeclast"·"레이클라스트의 정복자들"은 agy 조사 결과일 뿐 공식 출처는 미확인이다.
+
+### [2026-12-12] 새 PoB의 확장 Lua 문법과 pob-web 실행기 (PoB-PoE2 v0.25.0, pob-web 7f25457 / atty303/lua afbf5f5)
+- **핵심 결론 및 설계 방향:** pob2를 v0.25.0으로 올린 뒤 "PoB를 시작하지 못했어요: Start offset -1 is outside the bounds of the buffer"로 시작이 안 됐다. pob-web의 version.json도 PoE2 v0.24.0·v0.25.0, PoE1 v2.69.0·v2.69.1을 "failed"로 표시한다. 새 PoB는 `continue`, `a?.b`·`a?.[k]`, `|x| -> 식` 문법을 쓰는데 pob-web의 Lua(5.2 기반)는 복합 대입(`+=`, `..=` 등)만 지원한다. 그래서 빌드 때 `tools/pob/lua_compat.py`로 세 문법을 `goto continue_N`(+ 반복문 끝 `::continue_N::`), `(a and a.b)`, `function(x) return 식 end`로 바꾼다.
+- **적용 근거/주의사항:** 복합 대입 지원은 atty303/lua 커밋 afbf5f5(“support LuaJIT compound assignments”)에서 확인했다. `goto continue`처럼 라벨 이름인 continue는 건드리지 않는다. `a?.b`의 `a`는 두 번 계산되지만 PoB 코드의 해당 자리는 모두 부작용 없는 변수·필드다. 변환 결과(+ 복합 대입까지 바꾼 사본)는 LuaJIT 문법 검사를 모두 통과했다. "Start offset -1" 오류가 이 문법 때문이라는 것과 pob-web에서 실제로 도는지는 배포 후 확인해야 한다. pob-web이 나중에 이 문법을 지원하면 변환은 할 일이 없어진다.

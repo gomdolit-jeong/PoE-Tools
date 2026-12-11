@@ -78,6 +78,9 @@ else
   KOREAN_DIR="$HERE/../poe2"
 fi
 python3 "$HERE/korean_tooltips.py" "$POB_REPO" "$KOREAN_DIR/timeless_korean.json" "$KOREAN_DIR/korean_stats.json" || echo "경고: 한글 툴팁을 넣지 못했습니다 (PoB는 영어로 빌드)"
+# PoB 새 버전(PoE2 v0.24.0~, PoE1 v2.69.0~)이 쓰는 확장 문법(continue, a?.b, |x| -> 식)을 pob-web의 Lua가 읽게 일반 Lua로 바꿉니다.
+# 바꾸지 못한 파일이 있으면 경고가 나오고, 그 파일을 읽는 순간 PoB가 시작되지 않습니다.
+python3 "$HERE/lua_compat.py" "$POB_REPO"
 (cd packages/packer && deno task pack "$POB_TAG" "$GAME")
 
 # 3) 이 사이트용 시작 페이지로 바꾸고, 사이트 루트(/)를 가정한 경로를 하위 경로로 고치기
