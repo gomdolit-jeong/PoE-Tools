@@ -3,7 +3,7 @@
 한글로 쓰는 Path of Exile 도구 모음입니다. 빌드 뽑기, 브라우저용 Path of Building(한글 툴팁), 군단주얼탐색기가 있습니다.
 (예전 이름: PoE Build Gacha, PoE KR Tools)
 
-**👉 바로 가기: https://gomdolit-jeong.github.io/PoE-Tools/**
+**👉 바로 가기: https://poe.gomdolit.com/PoE-Tools/**
 
 - **빌드 뽑기**: "운명 뽑기" 버튼을 누르면 주사위가 굴러가고, Path of Exile 1의 직업, 전직, 주요 스킬 젬을 무작위로 뽑아 줍니다.
 - 누를 때마다 완전히 새로 뽑습니다.
