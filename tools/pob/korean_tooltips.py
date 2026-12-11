@@ -1384,6 +1384,32 @@ local function gachaSlotLabel(label)
 end
 """
 SLOT_DRAW = ('"^7"..self.label..":"', '"^7"..gachaSlotLabel(self.label)..":"')
+# 드롭다운 글자(직업·전직·혈맹 이름, "None", "Default", 로드아웃 메뉴): 값은 직업 찾기·로드아웃 비교에 쓰여서
+# 그릴 때만 한글로 바꿉니다 (korean_screens.json의 dropdown_labels). 목록에서 글자를 쳐서 찾는 중에는 영어 그대로 그립니다.
+DROP_LABEL_HELPER = """-- PoE Tools: 드롭다운 글자를 그릴 때만 한글로 바꿉니다 (tools/pob/korean_tooltips.py)
+local gachaDropLabels = {
+%s
+}
+local function gachaDropLabel(label)
+	return type(label) == "string" and gachaDropLabels[label] or label
+end
+"""
+DROP_LABEL_DRAW = [
+    # 닫힌 상자에 보이는 고른 값
+    ('DrawString(0, 0, "LEFT", lineHeight, "VAR", selLabel or "")',
+     'DrawString(0, 0, "LEFT", lineHeight, "VAR", gachaDropLabel(selLabel) or "")'),
+    # 펼친 목록의 줄
+    ('DrawString(0, y, "LEFT", lineHeight, "VAR", label)',
+     'DrawString(0, y, "LEFT", lineHeight, "VAR", self:IsSearchActive() and label or gachaDropLabel(label))'),
+    # 펼친 목록·상자 폭 계산 (두 곳)
+    ('DrawStringWidth(lineHeight, "VAR", line or "")', 'DrawStringWidth(lineHeight, "VAR", gachaDropLabel(line) or "")'),
+]
+
+
+def lua_quote(text: str) -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 # 툴팁은 "Equipping…"/"Removing…" 줄에서 비교 묶음을 새로 시작합니다. 한글로 바꾼 머리글("^7이 아이템을 …")도 같이 봅니다.
 TOOLTIP_BLOCK = ('line:match("^.*(Removing)") == "Removing" then',
                  'line:match("^.*(Removing)") == "Removing" or line:find("^%^7이 아이템을 ") then')
@@ -1503,6 +1529,16 @@ def patch_ui_text(src: Path) -> None:
         blocks += 1
     else:
         missing.append("Tooltip.lua: 비교 묶음 머리글")
+    drop = src / "Classes" / "DropDownControl.lua"
+    text = drop.read_text(encoding="utf-8")
+    if all(text.count(old) >= 1 for old, _ in DROP_LABEL_DRAW):
+        for old, new in DROP_LABEL_DRAW:
+            text = text.replace(old, new)
+        rows = ",\n".join(f"\t[{lua_quote(en)}] = {lua_quote(ko)}" for en, ko in screens["dropdown_labels"].items())
+        drop.write_text(DROP_LABEL_HELPER % rows + text, encoding="utf-8")
+        blocks += 1
+    else:
+        missing.append("DropDownControl.lua: 드롭다운 글자")
     print(f"한글 화면 글자: 버튼·안내문·툴팁 {total}곳, 여러 줄 글자·장비 칸 {blocks}곳")
     if missing:
         # 표는 PoE 1·PoE 2가 같이 쓰므로 한쪽에만 있는 글자는 다른 쪽에서 못 찾는 것이 정상입니다.
