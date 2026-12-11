@@ -365,6 +365,14 @@ POE2_REPLACEMENTS = {
     "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color],\n\t\t\t\tactiveEffect.grantedEffect.name,\n":
         ("\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color] or colorCodes.NORMAL,\n\t\t\t\tactiveEffect.grantedEffect.name,\n",
          "\t\t\t\tdata.skillColorMap[activeEffect.grantedEffect.color] or colorCodes.NORMAL,\n\t\t\t\tgachaKoreanGem(activeEffect.grantedEffect.name),\n"),
+    # PoB-PoE2 v0.25.0: 중괄호 안쪽과 `..` 앞뒤를 띄어 씁니다.
+    'DrawStringWidth(14, "VAR", varData.label) > 228 and 12 or 14}, "^7"..varData.label)':
+        ('DrawStringWidth(14, "VAR", varData.label) > 228 and 12 or 14 }, "^7" .. varData.label)',
+         'DrawStringWidth(14, "VAR", gachaKoreanText(varData.label)) > 228 and 12 or 14 }, "^7" .. gachaKoreanText(varData.label))'),
+    # PoB v2.69부터 장비 칸 목록 항목이 표 모양입니다.
+    "t_insert(self.list, colorCodes[item.rarity]..item.name)":
+        ("t_insert(self.list, { label = colorCodes[item.rarity]..item.name })",
+         "t_insert(self.list, { label = colorCodes[item.rarity]..item.name, koreanLabel = colorCodes[item.rarity]..gachaKoreanItemName(item) })"),
     '"VAR BOLD", "^8"..(subSec.label or ""))':
         ('"VAR BOLD", "^8"..subSec.label)', '"VAR BOLD", "^8"..gachaKoreanText(subSec.label))'),
     '"VAR BOLD", textColor..(subSec.label or "")..":")':
@@ -378,6 +386,23 @@ def poe2_replacement(text: str, old: str, new: str) -> tuple[str, str]:
     """PoE 1 원문이 없고 PoE 2 원문이 있으면 PoE 2 쪽 (원문, 바꿀 글자)를 돌려줍니다."""
     if old not in text and old in POE2_REPLACEMENTS and POE2_REPLACEMENTS[old][0] in text:
         return POE2_REPLACEMENTS[old]
+    return spaced_replacement(text, old, new)
+
+
+# PoB-PoE2 v0.25.0부터 표 글자를 `{0, 0, 72, 20}` 대신 `{ 0, 0, 72, 20 }`처럼 중괄호 안쪽을 띄어 씁니다.
+INLINE_TABLE = re.compile(r"\{(?! )([^{}\n]+?)(?<! )\}")
+
+
+def spaced_braces(code: str) -> str:
+    return INLINE_TABLE.sub(r"{ \1 }", code)
+
+
+def spaced_replacement(text: str, old: str, new: str) -> tuple[str, str]:
+    """원문이 없고 중괄호 안쪽을 띄어 쓴 모양이 있으면 그 모양으로 (원문, 바꿀 글자)를 돌려줍니다."""
+    if old not in text:
+        spaced = spaced_braces(old)
+        if spaced != old and spaced in text:
+            return spaced, spaced_braces(new)
     return old, new
 
 
@@ -1001,7 +1026,10 @@ POE2_ANCHORS = {
     ITEM_ANCHOR: [("""					for _ = 1, variantCount do
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg)
 					end
-""", ITEM_BLOCK)],
+""", ITEM_BLOCK), ("""					for _ = 1, variantCount do
+						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
+					end
+""", ITEM_BLOCK)],  # PoB-PoE2 v0.25.0
     NAME_ANCHOR: [(NAME_ANCHOR.replace('gsub(" %(.+%)",""),"FONTIN SC")', 'gsub(" %(.+%)",""), "FONTIN SC")'), NAME_BLOCK)],
     # 젬 툴팁 제목이 스킬 이름이 아니라 젬 이름(gemData.name)이고 아이콘 자리만큼 들여 씁니다.
     GEM_ANCHOR: [("""		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. gemInstance.gemData.name, "FONTIN SC")
@@ -1031,6 +1059,7 @@ def patch(path: Path, anchor: str, block: str, label: str) -> bool:
     """anchor 바로 뒤에 block을 넣습니다. PoE 2 PoB에서 모양이 다른 자리는 POE2_ANCHORS의 (자리, 넣을 코드)도 찾아봅니다."""
     text = path.read_text(encoding="utf-8")
     for candidate, code in [(anchor, block), *POE2_ANCHORS.get(anchor, [])]:
+        candidate = spaced_replacement(text, candidate, "")[0]
         if candidate in text:
             path.write_text(text.replace(candidate, candidate + code, 1), encoding="utf-8")
             return True
@@ -1184,6 +1213,7 @@ def patch_compare(src: Path) -> None:
     for rel, old, new in COMPARE_PATCHES:
         path = src / rel
         text = path.read_text(encoding="utf-8")
+        old, new = spaced_replacement(text, old, new)
         n = text.count(old)
         if n:
             path.write_text(text.replace(old, new), encoding="utf-8")
@@ -1302,6 +1332,7 @@ def patch_ui(src: Path) -> None:
     text = build.read_text(encoding="utf-8")
     done, missing = 0, []
     for old, new in LABEL_DRAWS + [tuple(pair) for pair in ui["buttons"]]:
+        old, new = spaced_replacement(text, old, new)
         if old in text:
             text = text.replace(old, new)
             done += 1
