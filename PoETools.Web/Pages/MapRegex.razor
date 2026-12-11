@@ -62,7 +62,7 @@
         @if (kind == Kind.Waystone)
         {
             <section class="panel">
-                <h2>경로석 등급</h2>
+                <h2>경로석 등급·상태</h2>
                 <div class="tj-mode" style="margin-top:0">
                     <input type="number" min="1" max="16" class="tj-weight" placeholder="1" value="@(S.TierMin?.ToString() ?? "")"
                            @onchange="e => SetTier(e.Value?.ToString(), true)" />
@@ -71,6 +71,29 @@
                            @onchange="e => SetTier(e.Value?.ToString(), false)" />
                     <span>등급 (비우면 상관없음)</span>
                 </div>
+                <div class="tj-mode">
+                    <span>부활 횟수</span>
+                    <input type="number" min="0" max="9" class="tj-weight" value="@(S.RevivesMin?.ToString() ?? "")"
+                           @onchange="e => SetRevives(e.Value?.ToString(), true)" />
+                    <span>~</span>
+                    <input type="number" min="0" max="9" class="tj-weight" value="@(S.RevivesMax?.ToString() ?? "")"
+                           @onchange="e => SetRevives(e.Value?.ToString(), false)" />
+                    <button type="button" class="@(S.RevivesMin == 0 && S.RevivesMax == 0 ? "on" : "")" @onclick="SixMods">옵션 6개 이상</button>
+                </div>
+                <div class="tj-mode">
+                    <span>희귀도 (하나라도)</span>
+                    @foreach (var (r, name) in new[] { (0, "일반"), (1, "마법"), (2, "희귀") })
+                    {
+                        <button type="button" class="@(S.Rarities.Contains(r) ? "on" : "")" @onclick="() => ToggleRarity(r)">@name</button>
+                    }
+                </div>
+                <div class="tj-mode">
+                    <span>타락</span>
+                    <button type="button" class="@(S.Corrupted is null ? "on" : "")" @onclick="() => SetCorrupted(null)">상관없음</button>
+                    <button type="button" class="@(S.Corrupted == true ? "on" : "")" @onclick="() => SetCorrupted(true)">타락만</button>
+                    <button type="button" class="@(S.Corrupted == false ? "on" : "")" @onclick="() => SetCorrupted(false)">타락 안 된 것만</button>
+                </div>
+                <p class="tj-help">경로석은 옵션이 많을수록 부활 횟수가 줄어서, 부활 횟수 0이면 옵션 6개 이상이에요. 타락으로 7~8개가 붙은 것도 똑같이 0이라 6개와 구분하지 못해요.</p>
             </section>
         }
 
@@ -221,10 +244,15 @@
         public int? UsesMin;
         public int? TierMin;
         public int? TierMax;
+        public int? RevivesMin;
+        public int? RevivesMax;
+        public readonly HashSet<int> Rarities = [];
+        public bool? Corrupted;
     }
 
     sealed record Saved(string? Language, List<string>? Avoid, List<string>? Want, Dictionary<string, int>? Mins, bool WantAll, bool HeaderAny,
-                        List<string>? Types = null, int? UsesMin = null, int? TierMin = null, int? TierMax = null);
+                        List<string>? Types = null, int? UsesMin = null, int? TierMin = null, int? TierMax = null,
+                        int? RevivesMin = null, int? RevivesMax = null, List<int>? Rarities = null, bool? Corrupted = null);
 
     static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
 
@@ -293,6 +321,10 @@
             state.UsesMin = s.UsesMin;
             state.TierMin = s.TierMin;
             state.TierMax = s.TierMax;
+            state.RevivesMin = s.RevivesMin;
+            state.RevivesMax = s.RevivesMax;
+            state.Rarities.UnionWith((s.Rarities ?? []).Where(r => r is >= 0 and <= 2));
+            state.Corrupted = s.Corrupted;
         }
         catch
         {
@@ -304,7 +336,8 @@
     {
         var s = S;
         var saved = new Saved(s.Language == MapLanguage.English ? "en" : "ko", [.. s.Avoid], [.. s.Want], s.Mins, s.WantAll, s.HeaderAny,
-                              [.. s.Types], s.UsesMin, s.TierMin, s.TierMax);
+                              [.. s.Types], s.UsesMin, s.TierMin, s.TierMax,
+                              s.RevivesMin, s.RevivesMax, [.. s.Rarities], s.Corrupted);
         try
         {
             await JS.InvokeVoidAsync("localStorage.setItem", StorageKey(kind), JsonSerializer.Serialize(saved, Options));
@@ -337,6 +370,21 @@
             int min = Math.Clamp(s.TierMin ?? 1, 1, 16), max = Math.Clamp(s.TierMax ?? 16, 1, 16);
             if (min <= max && !(min == 1 && max == 16))
                 parts.Add(MapRegexBuilder.TierRange(min, max, s.Language));
+        }
+
+        // 경로석 부활 횟수(옵션 개수 대신), 희귀도, 타락
+        if (kind == Kind.Waystone)
+        {
+            if (s.RevivesMin is not null || s.RevivesMax is not null)
+            {
+                int min = s.RevivesMin ?? 0, max = s.RevivesMax ?? 9;
+                if (min <= max && !(min == 0 && max == 9))
+                    parts.Add(MapRegexBuilder.RevivesRange(min, max, s.Language));
+            }
+            if (s.Rarities.Count is > 0 and < 3)
+                parts.Add(MapRegexBuilder.RarityAny(s.Rarities, s.Language));
+            if (s.Corrupted is { } corrupted)
+                parts.Add(MapRegexBuilder.Corruption(corrupted, s.Language));
         }
 
         // 서판 종류(하나라도)와 잔여 사용 횟수
@@ -441,6 +489,36 @@
         int? value = int.TryParse(text, out var n) && n > 0 ? Math.Clamp(n, 1, 16) : null;
         if (isMin) S.TierMin = value;
         else S.TierMax = value;
+        await Changed();
+    }
+
+    async Task SetRevives(string? text, bool isMin)
+    {
+        int? value = int.TryParse(text, out var n) && n >= 0 ? Math.Min(n, 9) : null;
+        if (isMin) S.RevivesMin = value;
+        else S.RevivesMax = value;
+        await Changed();
+    }
+
+    async Task SixMods()
+    {
+        // 다시 누르면 풉니다.
+        var on = S.RevivesMin == 0 && S.RevivesMax == 0;
+        S.RevivesMin = on ? null : 0;
+        S.RevivesMax = on ? null : 0;
+        await Changed();
+    }
+
+    async Task ToggleRarity(int rarity)
+    {
+        if (!S.Rarities.Remove(rarity))
+            S.Rarities.Add(rarity);
+        await Changed();
+    }
+
+    async Task SetCorrupted(bool? value)
+    {
+        S.Corrupted = value;
         await Changed();
     }
 

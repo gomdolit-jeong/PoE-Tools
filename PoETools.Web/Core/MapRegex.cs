@@ -472,5 +472,31 @@ public static class MapRegexBuilder
         return language == MapLanguage.Korean ? $"\"\\(({number})등급\"" : $"\"ier ({number})\\)\"";
     }
 
+    /// <summary>
+    /// 경로석 부활 횟수 <paramref name="min"/>~<paramref name="max"/>(0~9). 머리 줄 "Revives Available: 2"·"부활 횟수: 2".
+    /// 옵션이 많을수록 줄어서 0이면 옵션 6개 이상(6·7·8개는 구분 못 함).
+    /// </summary>
+    public static string RevivesRange(int min, int max, MapLanguage language)
+    {
+        var number = Range(Math.Clamp(min, 0, 9), Math.Clamp(max, 0, 9));
+        return language == MapLanguage.Korean ? $"\"활 횟수: {number}\"" : $"\"le: {number}\"";
+    }
+
+    /// <summary>경로석 희귀도 줄 "Rarity: Rare"·"아이템 희귀도: 희귀". 고른 것 중 하나라도(0=일반, 1=마법, 2=희귀).</summary>
+    public static string RarityAny(IEnumerable<int> rarities, MapLanguage language)
+    {
+        string[] names = language == MapLanguage.Korean ? ["일", "마", "희"] : ["n", "m", "r"];
+        var picked = rarities.Distinct().Order().Select(r => names[r]).ToList();
+        var body = picked.Count == 1 ? picked[0] : "(" + string.Join("|", picked) + ")";
+        return language == MapLanguage.Korean ? $"\"도: {body}\"" : $"\"y: {body}\"";
+    }
+
+    /// <summary>타락 줄 "Corrupted"·"타락"이 있는 것(<paramref name="corrupted"/>) 또는 없는 것.</summary>
+    public static string Corruption(bool corrupted, MapLanguage language)
+    {
+        var word = language == MapLanguage.Korean ? "타락" : "corr";
+        return corrupted ? $"\"{word}\"" : $"\"!{word}\"";
+    }
+
     private static string Range(int lo, int hi) => lo == hi ? lo.ToString() : lo == 0 && hi == 9 ? "\\d" : $"[{lo}-{hi}]";
 }
