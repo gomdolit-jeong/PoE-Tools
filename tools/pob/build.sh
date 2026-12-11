@@ -89,6 +89,10 @@ cp "$HERE/pob-run.ts" packages/driver/src/js/pob-run.ts
 cp "$HERE/vite.config.ts" packages/driver/vite.gacha.config.ts
 # root.zip을 받는 동안 받은 양을 시작 페이지에 알리게 합니다 (못 넣으면 경고만).
 python3 "$HERE/progress_patch.py" packages/driver/src/js/broker.ts
+# root.zip 주소는 같은 버전이면 배포해도 그대로라, 브라우저가 캐시(Cloudflare가 4시간으로 내려줌)에 든 옛 파일을 씁니다.
+# 받을 때마다 서버에 바뀌었는지 물어보게 합니다 (안 바뀌었으면 304라 다시 받지 않습니다).
+sed -i 's#fetch(`${assetPrefix}/root.zip`)#fetch(`${assetPrefix}/root.zip`, { cache: "no-cache" })#' packages/driver/src/js/broker.ts
+grep -q 'root.zip`, { cache: "no-cache" })' packages/driver/src/js/broker.ts
 sed -i 's#loadFont("/#loadFont(import.meta.env.BASE_URL + "#' packages/driver/src/js/renderer/text.ts
 sed -i 's#new URL("/texture2ddecoder/#new URL(import.meta.env.BASE_URL + "texture2ddecoder/#' packages/driver/src/js/bc7.ts
 grep -q 'loadFont(import.meta.env.BASE_URL' packages/driver/src/js/renderer/text.ts
