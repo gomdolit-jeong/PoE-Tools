@@ -115,6 +115,10 @@
                                 <span class="rank-body">
                                     <span class="rank-title">
                                         @AscendancyLabel(t.Ascendancy)
+                                        @if (IsBaseClass(t.Ascendancy))
+                                        {
+                                            <span class="muted" title="리그 초반이라 아직 전직하지 않은 캐릭터예요"> (전직 전)</span>
+                                        }
                                         @if (t.Skill is { } skill)
                                         {
                                             @(" · " + (view.Korean(skill) ?? skill))
@@ -222,9 +226,13 @@
     string RankColor(string ascendancy)
     {
         if (game != 2) return PoeData.ClassOfAscendancy(ascendancy)?.Color ?? "#7f8c8d";
-        var cls = view?.AscendancyClass?.GetValueOrDefault(ascendancy);
+        // 리그 초반에는 전직 전 캐릭터가 직업 이름(예: Duelist)으로 순위에 나옵니다.
+        var cls = IsBaseClass(ascendancy) ? ascendancy : view?.AscendancyClass?.GetValueOrDefault(ascendancy);
         return Poe2Classes.FirstOrDefault(c => c.Name == cls).Color ?? "#7f8c8d";
     }
+
+    /// <summary>PoE 2 순위 항목이 전직이 아니라 직업 이름인지 (아직 전직하지 않은 캐릭터)</summary>
+    bool IsBaseClass(string ascendancy) => game == 2 && Poe2Classes.Any(c => c.Name == ascendancy);
 
     string NinjaLink(NinjaList ninja, NinjaEntry t) =>
         $"https://poe.ninja/{GamePath}/builds/{ninja.LeagueUrl}?class={Uri.EscapeDataString(t.Ascendancy)}"
