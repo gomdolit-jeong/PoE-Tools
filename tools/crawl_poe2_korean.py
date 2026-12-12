@@ -11,6 +11,8 @@ PoE 1용(crawl_korean_stats.py, crawl_korean_tree.py)과 같은 형식으로 만
   - stats: 같은 영어 원문(ref)의 영어·한국어 matchers가 같은 순서로 짝지어져 있습니다. 숫자 자리는 모두 "#"이고
     부호(+)는 빠져 있어서, 자리 목록의 세 번째 값을 2(PoB 줄의 부호를 그대로 씀)로 둡니다.
   - 숫자 자리 번호가 없어서 한국어의 n번째 "#"에 영어의 n번째 "#" 값을 넣습니다 (어순이 바뀌는 문장은 드묾).
+- EE2에 없는 스킬(무기·전직·고유 아이템이 주는 것)·새 고유 아이템 이름: poe2db us·kr 목록 문서(스킬 젬·보조 젬·정신 젬·고유 아이템)를
+  같은 주소끼리 짝지어 채웁니다.
 - 패시브 트리: poe2db(https://poe2db.tw/kr/passive-skill-tree)가 읽는 게임 트리 데이터 한국어판. 노드 번호는 PoB와 같습니다.
 
 결과 파일은 저장소에 넣어 두고, 배포할 때 GitHub Actions가 다시 받습니다 (실패하거나 너무 적으면 저장소 파일을 씀).
@@ -19,6 +21,7 @@ PoE 1용(crawl_korean_stats.py, crawl_korean_tree.py)과 같은 형식으로 만
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import urllib.request
@@ -77,18 +80,32 @@ def korean_template(text: str, slots: list[int]) -> tuple[str, list[list[int]]] 
     return template, [[n, position, KEEP_SIGN] for n, position in enumerate(slots)]
 
 
+def stat_entries(lang: str) -> list[dict]:
+    """stats.ndjson 줄 목록. 같은 문장이 아이템마다 다르게 풀리는 줄은 {"resolve": …, "stats": [...]}로 묶여 있어서 풀어 씁니다."""
+    entries = []
+    for entry in ndjson(lang, "stats"):
+        entries.extend(entry["stats"] if "ref" not in entry and isinstance(entry.get("stats"), list) else [entry])
+    return [entry for entry in entries if "ref" in entry]
+
+
 def stat_rows() -> tuple[list[list], int]:
-    english = {e["ref"]: e for e in ndjson("en", "stats")}
+    english = {e["ref"]: e for e in stat_entries("en")}
     table: dict[str, list] = {}
     skipped = 0
-    for ko_entry in ndjson("ko", "stats"):
+    for ko_entry in stat_entries("ko"):
         en_entry = english.get(ko_entry["ref"])
         en_matchers = (en_entry or {}).get("matchers", [])
         ko_matchers = ko_entry.get("matchers", [])
         if len(en_matchers) != len(ko_matchers):
             skipped += 1
             continue
-        for en, ko in zip(en_matchers, ko_matchers):
+        pairs = list(zip(en_matchers, ko_matchers))
+        # "Allocates #"·"# to Level of all # Skills"처럼 이름이 여러 개 딸린 줄은 언어마다 순서가 달라서
+        # 순서가 아니라 항목 번호(value)로 짝짓습니다.
+        if all("value" in m for m in en_matchers + ko_matchers):
+            korean_by_value = {m["value"]: m for m in ko_matchers}
+            pairs = [(en, korean_by_value[en["value"]]) for en in en_matchers if en["value"] in korean_by_value]
+        for en, ko in pairs:
             if "\n" in en["string"] or "\n" in ko["string"] or en.get("negate") != ko.get("negate"):
                 skipped += 1
                 continue
@@ -114,12 +131,42 @@ def item_names() -> dict[str, str]:
             if item.get("namespace") == "GEM" and en_name.endswith(" Support"):
                 names.setdefault(en_name[: -len(" Support")], ko_name)
     # 아이템이 주는 스킬("Grants Skill: Level # Purity of Fire")의 이름 — 계산 탭 자세히 보기의 출처 이름에 씁니다.
-    granted = {row.get("ref"): row for row in ndjson("ko", "stats")}
+    granted = {row.get("ref"): row for row in stat_entries("ko")}
     for ref, row in granted.items():
         en_match = re.fullmatch(r"Grants Skill: Level # (.+)", ref or "")
         ko_match = en_match and re.fullmatch(r"스킬 부여: #레벨 (.+)", (row.get("matchers") or [{}])[0].get("string", ""))
         if ko_match:
             names.setdefault(en_match.group(1), ko_match.group(1))
+    return names
+
+
+# poe2db 목록 문서: 같은 주소(영어 이름 기반)를 us·kr 판에서 짝지어 EE2에 없는 이름을 채웁니다.
+# 무기·전직·고유 아이템이 주는 스킬과 새 시즌 고유 아이템은 EE2 items에 늦게 들어오거나 아예 없습니다.
+POE2DB_LISTS = ("Skill_Gems", "Support_Gems", "Spirit_Gems", "Unique_item")
+POE2DB_LINK = re.compile(r'<a class="(?:gemitem|UniqueItem)"[^>]*href="/(?:us|kr)/([^"#?]+)">(.*?)</a>', re.S)
+
+
+def poe2db_list(lang: str, page: str) -> dict[str, str]:
+    """poe2db 목록 문서 → {주소: 표시 이름}. 고유 아이템은 기본 아이템 이름을 빼고 고유 이름만 씁니다."""
+    names: dict[str, str] = {}
+    for slug, inner in POE2DB_LINK.findall(fetch(f"https://poe2db.tw/{lang}/{page}").decode("utf-8")):
+        unique = re.search(r'<span class="uniqueName">(.*?)</span>', inner, re.S)
+        text = html.unescape(re.sub(r"<[^<>]*>", "", unique.group(1) if unique else inner)).strip()
+        if text:  # 그림만 있는 링크는 건너뜁니다.
+            names.setdefault(slug, text)
+    return names
+
+
+def poe2db_names() -> dict[str, str]:
+    names: dict[str, str] = {}
+    for page in POE2DB_LISTS:
+        english, korean = poe2db_list("us", page), poe2db_list("kr", page)
+        for slug, en_name in english.items():
+            ko_name = korean.get(slug)
+            if ko_name and ko_name != en_name and re.search(r"[가-힣]", ko_name):
+                names.setdefault(en_name, ko_name)
+                if en_name.endswith(" Support"):
+                    names.setdefault(en_name[: -len(" Support")], ko_name)
     return names
 
 
@@ -166,6 +213,18 @@ def main() -> None:
                 save("korean_stats.json", rows, 1500, len(rows), label)
             elif job == "items":
                 names = item_names()
+                try:
+                    extra = {k: v for k, v in poe2db_names().items() if k not in names}
+                    names.update(extra)
+                    print(f"poe2db에서 채운 스킬·고유 아이템 이름 {len(extra)}개")
+                except Exception as error:  # poe2db가 안 되면 EE2 이름만 씁니다.
+                    print(f"경고: poe2db 스킬·고유 아이템 이름을 받지 못했습니다: {error}")
+                # 출처에서 빠진 옛 이름(게임에서 없어진 보조 젬 단계·고유 아이템 등)도 PoB에는 남아 있어서 기존 번역을 둡니다.
+                old_path = OUT_DIR / "korean_items.json"
+                if old_path.exists():
+                    kept = {k: v for k, v in json.loads(old_path.read_text(encoding="utf-8")).items() if k not in names}
+                    names.update(kept)
+                    print(f"출처에 없어 기존 번역을 둔 이름 {len(kept)}개")
                 save("korean_items.json", dict(sorted(names.items())), 2000, len(names), label)
             else:
                 nodes = tree_nodes()

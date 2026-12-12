@@ -97,3 +97,7 @@
 ### [2026-12-12] poe.gomdolit.com의 PoB root.zip 캐시와 1.0 트리 .webp (Cloudflare, pob-web packer)
 - **핵심 결론 및 설계 방향:** poe.gomdolit.com(Cloudflare)은 root.zip을 `max-age=14400`으로 캐시해서, 같은 버전 주소(`versions/v0.25.0/root.zip`)로 다시 배포해도 옛 파일(문법 변환 전)을 4시간 내려줬다. build.sh가 broker.ts의 root.zip 주소에 root.zip 내용 해시(`?v=…`)를 붙인다. 쿼리가 다르면 Cloudflare도 캐시 MISS로 원본을 받는 것을 확인했다. 또 PoE 2 1.0 트리는 그림을 .webp로 써서, 묶음 도구(pack.ts)의 그림 확장자에 .webp를 더한다.
 - **적용 근거/주의사항:** COOP/COEP 헤더를 붙인 로컬 중계 서버로 확인했다. GitHub 원본을 쓰면 v0.25.0이 한글 화면·트리 1_0으로 시작했고, Cloudflare를 거치면 ModParser `?` 오류가 났다. 사이트 주소는 `poe.gomdolit.com/PoE-Tools/…`이고, `poe.gomdolit.com/pob2/…`는 없는 경로다. 콘솔의 DataCloneError(pob-web 이슈 #234)는 시작을 막지 않았다.
+
+### [2026-12-12] PoE 2 1.0 스킬·고유 아이템 한글 이름 보충 (poe2db us/kr 목록, EE2 stats 형식 변경)
+- **핵심 결론 및 설계 방향:** EE2 items에 없는 이름(무기·전직·고유 아이템이 주는 스킬, 새 고유 아이템)은 poe2db `Skill_Gems·Support_Gems·Spirit_Gems·Unique_item` 문서의 us·kr 판을 같은 링크 주소(`/us|kr/<주소>`)끼리 짝지어 채운다(EE2가 우선). 출처에서 빠진 옛 이름(구 보조 젬 단계 등)은 PoB에 남아 있어 기존 `korean_items.json` 번역을 유지한다. v0.25.0 기준 남은 영어 이름: 스킬 21개(대부분 템플릿·옛 스킬), 고유 1개(The Road Warrior).
+- **적용 근거/주의사항:** poe2db 주소는 아포스트로피를 빼서(`Eshteras_Path`) 영어 이름은 주소가 아니라 us 판 표시 글자를 쓴다. 고유 아이템 링크 안 `span.uniqueName`만 쓰고 그림만 있는 링크는 건너뜀. EE2 stats.ndjson에 `{"resolve":…, "stats":[…]}` 묶음 줄이 생겨 풀어서 읽음. 또 "Allocates #"·"# to Level of all # Skills"처럼 matchers가 여러 개인 줄은 언어마다 순서가 달라 기존 순서 짝짓기가 엉뚱한 한글(예: Brain Freeze→"올빼미의 유대")을 붙였으므로 `value`로 짝짓는다.
