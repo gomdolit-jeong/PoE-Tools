@@ -5,6 +5,7 @@ pob-web의 Lua(5.2 기반)는 복합 대입(+= 등)만 지원해서, 나머지�
   - continue                → goto continue_N 과, 그 반복문 끝(end 바로 앞)의 ::continue_N::
   - a?.b / a?[k] / a?.:m()  → (a and a.b) / (a and a[k]) / (a and a:m())   (뒤에 이어지는 .c 등도 괄호 안에 함께 넣습니다)
   - |x, y| -> 식            → function(x, y) return 식 end
+  - const a, b = 식         → local a, b = 식          (PoE2 v0.27.0부터)
 --compound를 주면 복합 대입(x += e → x = x + (e))도 바꿉니다. 일반 Lua 5.2로 문법 검사를 할 때만 씁니다.
 
 사용법: python lua_compat.py <PoB 저장소 폴더> [--compound]
@@ -358,8 +359,23 @@ def convert_compound(src: str) -> tuple[str, int]:
     return apply_edits(src, edits), count
 
 
+def convert_const(src: str) -> tuple[str, int]:
+    """const x = 식 → local x = 식. const라는 이름의 변수는 그대로 두게, 같은 줄에서 바로 뒤에 이름이나 function이 올 때만 바꿉니다."""
+    toks = tokenize(src)
+    edits = []
+    for k in range(len(toks) - 1):
+        t, nxt = toks[k], toks[k + 1]
+        if t.kind != "name" or t.text != "const" or "\n" in src[t.end:nxt.start]:
+            continue
+        if nxt.kind == "name" or (nxt.kind == "keyword" and nxt.text == "function"):
+            edits.append((t.start, t.end, "local"))
+    return apply_edits(src, edits), len(edits)
+
+
 def convert(src: str, compound: bool = False) -> tuple[str, int]:
     total = 0
+    src, n = convert_const(src)
+    total += n
     src, n = convert_continue_and_lambda(src)
     total += n
     src, n = convert_safe_navigation(src)
@@ -386,7 +402,7 @@ def main() -> int:
             enc = "latin-1"
             text = raw.decode(enc)
         # 확장 문법이 없을 파일은 읽지 않고 넘어갑니다 (빠르게, 그리고 해석 실패로 경고가 나지 않게).
-        if not re.search(r"\bcontinue\b|\?[.\[]|\|[\w\s,.]*\|\s*->" + (r"|[-+*/%^.]=" if compound else ""), text):
+        if not re.search(r"\bcontinue\b|\bconst\s+\w|\?[.\[]|\|[\w\s,.]*\|\s*->" + (r"|[-+*/%^.]=" if compound else ""), text):
             continue
         try:
             new, n = convert(text, compound)
