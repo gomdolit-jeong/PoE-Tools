@@ -11,13 +11,15 @@ set -euo pipefail
 # 검증한 버전에 고정합니다. 올릴 때는 PobCode.cs의 트리 버전도 같이 확인합니다.
 # PoB를 올릴 때는 pob-web의 version.json에서 그 버전이 "tested"인 커밋을 고릅니다
 # (PoB 새 버전이 pob-web의 Lua 실행기 수정을 요구하기도 합니다. 예: v2.68).
+# v2.69.x는 pob-web version.json에 "failed"로 되어 있습니다(이유는 확인 못 함, 새 Lua 문법으로 보임).
+# 새 문법은 lua_compat.py가 바꾸고, pob-web 커밋은 그 뒤 version.json만 바뀌어서 그대로 둡니다.
 POB_WEB_COMMIT="${POB_WEB_COMMIT:-7f25457763b0452bf4f024e9a305442418c26601}"
 COI_VERSION="0.1.7"
 GAME="${3:-poe1}"
 case "$GAME" in
   poe1)
     POB_REPO_URL="https://github.com/PathOfBuildingCommunity/PathOfBuilding.git"
-    POB_TAG="${POB_TAG:-v2.68.1}"
+    POB_TAG="${POB_TAG:-v2.69.1}"
     # 이 패시브 트리 버전만 올립니다 (최신 정규 리그 2개 + 최신 프레시아). 나머지는 용량 때문에 뺍니다.
     # PobCode.cs의 TreeVersion·PhreciaTreeVersion이 이 안에 있어야 합니다.
     KEEP_TREES="3_30 3_29 3_28_alternate"
@@ -26,7 +28,7 @@ case "$GAME" in
     # PoE 2용 PoB (PathOfBuilding-PoE2). pob-web의 version.json에 아직 "tested" 표시가 없는 버전이라
     # 올릴 때는 배포된 pob2/에서 빌드를 열고 계산까지 되는지 직접 확인합니다.
     POB_REPO_URL="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git"
-    POB_TAG="${POB2_TAG:-v0.25.0}"
+    POB_TAG="${POB2_TAG:-v0.27.0}"
     KEEP_TREES="1_0 0_5"
     ;;
   *)

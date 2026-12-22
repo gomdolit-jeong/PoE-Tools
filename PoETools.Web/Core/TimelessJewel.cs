@@ -15,7 +15,7 @@ public sealed record Conqueror(string Name, string? Korean, string Keystone, str
 }
 
 /// <summary>
-/// 군단 주얼 한 종류. 문구·시드 범위·정복자는 PoB v2.68.1의 Data/Uniques/jewel.lua 기준이고,
+/// 군단 주얼 한 종류. 문구·시드 범위·정복자는 PoB v2.69.1의 Data/Uniques/jewel.lua 기준이고,
 /// 한글 이름은 poedb(kr) 기준입니다. 3.11 이전에만 있던 정복자(Zerphi 등)는 뺐습니다.
 /// </summary>
 public sealed record TimelessJewelType(

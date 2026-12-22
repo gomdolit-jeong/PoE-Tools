@@ -6476,6 +6476,24 @@
       "Sort by Class": "직업순",
       "Sort by Last Edited": "최근 수정순",
       "Sort by Level": "레벨순"
+    },
+    "Classes/BuildSetListControl.lua": {
+      "New": "새로",
+      "Rename": "이름 변경",
+      "Copy": "복사",
+      "Delete": "삭제",
+      "New/Copy Custom": "골라서 만들기/복사",
+      "^7Enter name for this loadout:": "^7이 장비 구성의 이름:",
+      "^7Copy from Tree:": "^7가져올 트리:",
+      "^7Copy from Skill Set:": "^7가져올 스킬 세트:",
+      "^7Copy from Item Set:": "^7가져올 아이템 세트:",
+      "^7Copy from Config Set:": "^7가져올 설정 세트:",
+      "Save": "저장",
+      "Cancel": "취소",
+      "Create Custom Loadout": "구성 골라서 만들기",
+      "Delete Loadout": "구성 삭제",
+      "Are you sure you want to delete '": "'",
+      "'?": "'을(를) 삭제할까요?"
     }
   },
   "ui_blocks": [
@@ -6493,6 +6511,31 @@
       "Modules/Build.lua",
       "\t\t[\"LIST\"] = \"now?\",\n\t\t[\"EXIT\"] = \"before exiting?\",\n\t\t[\"UPDATE\"] = \"before updating?\",\n",
       "\t\t[\"LIST\"] = \"?\",\n\t\t[\"EXIT\"] = \" (종료하기 전에)?\",\n\t\t[\"UPDATE\"] = \" (업데이트하기 전에)?\",\n"
+    ],
+    [
+      "Classes/BuildSetListControl.lua",
+      "popupTitle = \"Rename Loadout\",",
+      "popupTitle = \"구성 이름 바꾸기\","
+    ],
+    [
+      "Classes/BuildSetListControl.lua",
+      "popupTitle = \"Copy Loadout\",",
+      "popupTitle = \"구성 복사\","
+    ],
+    [
+      "Classes/BuildSetListControl.lua",
+      "popupTitle = \"New Loadout\",",
+      "popupTitle = \"새 구성\","
+    ],
+    [
+      "Classes/BuildSetListControl.lua",
+      "local newSetList = { \"^7New\" }",
+      "local newSetList = { \"^7새로 만들기\" }"
+    ],
+    [
+      "Classes/BuildSetListControl.lua",
+      "t_insert(treeList, 1, \"^7New\")",
+      "t_insert(treeList, 1, \"^7새로 만들기\")"
     ]
   ],
   "dropdown_labels": {
@@ -6566,10 +6609,11 @@
     "Martial Artist": "마셜 아티스트",
     "None": "없음",
     "Default": "기본",
-    "No Loadouts": "로드아웃 없음",
-    "^7^7Loadouts:": "^7^7로드아웃:",
-    "^7^7New Loadout": "^7^7새 로드아웃",
+    "No Loadouts": "장비 구성 없음",
+    "^7^7Loadouts:": "^7^7장비 구성:",
+    "^7^7New Loadout": "^7^7새 구성",
     "^7^7Sync": "^7^7동기화",
-    "^7^7Help >>": "^7^7도움말 >>"
+    "^7^7Help >>": "^7^7도움말 >>",
+    "^7^7Manage": "^7^7구성 관리"
   }
 }

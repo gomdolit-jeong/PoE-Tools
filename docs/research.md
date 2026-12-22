@@ -101,3 +101,8 @@
 ### [2026-12-12] PoE 2 1.0 스킬·고유 아이템 한글 이름 보충 (poe2db us/kr 목록, EE2 stats 형식 변경)
 - **핵심 결론 및 설계 방향:** EE2 items에 없는 이름(무기·전직·고유 아이템이 주는 스킬, 새 고유 아이템)은 poe2db `Skill_Gems·Support_Gems·Spirit_Gems·Unique_item` 문서의 us·kr 판을 같은 링크 주소(`/us|kr/<주소>`)끼리 짝지어 채운다(EE2가 우선). 출처에서 빠진 옛 이름(구 보조 젬 단계 등)은 PoB에 남아 있어 기존 `korean_items.json` 번역을 유지한다. v0.25.0 기준 남은 영어 이름: 스킬 21개(대부분 템플릿·옛 스킬), 고유 1개(The Road Warrior).
 - **적용 근거/주의사항:** poe2db 주소는 아포스트로피를 빼서(`Eshteras_Path`) 영어 이름은 주소가 아니라 us 판 표시 글자를 쓴다. 고유 아이템 링크 안 `span.uniqueName`만 쓰고 그림만 있는 링크는 건너뜀. EE2 stats.ndjson에 `{"resolve":…, "stats":[…]}` 묶음 줄이 생겨 풀어서 읽음. 또 "Allocates #"·"# to Level of all # Skills"처럼 matchers가 여러 개인 줄은 언어마다 순서가 달라 기존 순서 짝짓기가 엉뚱한 한글(예: Brain Freeze→"올빼미의 유대")을 붙였으므로 `value`로 짝짓는다.
+
+### [2026-12-18] PoB 버전 올리기 (PoE1 v2.68.1 → v2.69.1, PoE2 v0.25.0 → v0.26.0)
+- **핵심 결론 및 설계 방향:** 두 버전 모두 트리 버전(3_30, 1_0·0_5)은 그대로라 KEEP_TREES·PobCode.cs는 바꾸지 않는다. pob-web은 고정 커밋 뒤로 version.json만 바뀌어 그대로 둔다. v2.69.1에 `(식)?.:lower()`처럼 `?.` 뒤에 메서드 호출이 오는 문법이 새로 나와 lua_compat.py가 `(식 and 식:lower())`로 바꾸게 했다. 로드아웃 관리 창이 새 파일 `Classes/BuildSetListControl.lua`(PoE2 v0.26.0에도 있음)로 옮겨져 ui_text·ui_blocks에 추가했고, 위쪽 로드아웃 목록에 "^7^7Manage" 항목이 생겼다.
+- **적용 근거/주의사항:** pob-web version.json은 v2.69.0·v2.69.1을 "failed"로 표시한다(이유 미확인). PoE2 한글화 경고는 v0.25.0과 같았다. Lua 실행·실제 화면은 이 PC에서 확인하지 못해 배포 뒤 pob/·pob2/에서 빌드를 열어 계산까지 되는지 봐야 한다.
+- **[2026-12-23 추가] PoE2 v0.27.0:** 한글화 경고는 v0.26.0과 같고, 새 문법은 모두 lua_compat.py가 변환했다. 1_0 트리의 노드가 바뀌어 `build_timeless2_tree.py`로 `timeless2-tree.json`을 다시 만들었다(배포에서 자동으로 만들지 않으므로 POB2_TAG를 올릴 때마다 직접 돌려야 함). pob-web은 v0.24.0~v0.27.0을 모두 "failed"로 표시하지만 v0.25.0은 이미 배포에 쓰고 있다.

@@ -3,7 +3,7 @@
 PoB(PoE2 v0.24.0부터, PoE1 v2.69.0부터)는 LuaJIT에 문법을 덧붙인 실행기를 쓰고, 그 문법을 코드에 씁니다.
 pob-web의 Lua(5.2 기반)는 복합 대입(+= 등)만 지원해서, 나머지가 든 파일을 읽지 못하고 PoB가 시작되지 않습니다.
   - continue                → goto continue_N 과, 그 반복문 끝(end 바로 앞)의 ::continue_N::
-  - a?.b / a?[k]            → (a and a.b) / (a and a[k])   (뒤에 이어지는 .c 등도 괄호 안에 함께 넣습니다)
+  - a?.b / a?[k] / a?.:m()  → (a and a.b) / (a and a[k]) / (a and a:m())   (뒤에 이어지는 .c 등도 괄호 안에 함께 넣습니다)
   - |x, y| -> 식            → function(x, y) return 식 end
 --compound를 주면 복합 대입(x += e → x = x + (e))도 바꿉니다. 일반 Lua 5.2로 문법 검사를 할 때만 씁니다.
 
@@ -199,8 +199,8 @@ def suffix_end(toks: list[Tok], k: int) -> int:
         t = toks[j]
         if t.kind == "op" and t.text == "?":
             j += 1
-            if j + 1 < len(toks) and toks[j].text == "." and toks[j + 1].text == "[":
-                j += 1     # ?.[k]
+            if j + 1 < len(toks) and toks[j].text == "." and toks[j + 1].text in ("[", ":"):
+                j += 1     # ?.[k] 이나 ?.:m()
             continue
         if t.kind == "op" and t.text in (".", ":") and j + 1 < len(toks) and toks[j + 1].kind == "name":
             last = j + 1
@@ -314,8 +314,8 @@ def convert_safe_navigation(src: str) -> tuple[str, int]:
             return src, count
         if q + 1 >= len(toks) or toks[q + 1].text not in (".", "["):
             raise LexError("?. 이나 ?[ 가 아닌 ?")
-        # a?.[k] 는 a?[k] 와 같습니다 (. 을 빼고 [k] 부터 이어 붙입니다).
-        first = q + 2 if toks[q + 1].text == "." and q + 2 < len(toks) and toks[q + 2].text == "[" else q + 1
+        # a?.[k] 는 a?[k] 와, a?.:m() 은 a?:m() 과 같습니다 (. 을 빼고 [k]·:m() 부터 이어 붙입니다).
+        first = q + 2 if toks[q + 1].text == "." and q + 2 < len(toks) and toks[q + 2].text in ("[", ":") else q + 1
         start = prefix_start(toks, q)
         last = suffix_end(toks, first)
         if last < first:
