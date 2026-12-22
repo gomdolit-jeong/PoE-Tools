@@ -78,7 +78,7 @@
                     <span>~</span>
                     <input type="number" min="0" max="9" class="tj-weight" value="@(S.RevivesMax?.ToString() ?? "")"
                            @onchange="e => SetRevives(e.Value?.ToString(), false)" />
-                    <button type="button" class="@(S.RevivesMin == 0 && S.RevivesMax == 0 ? "on" : "")" @onclick="SixMods">옵션 6개 이상</button>
+                    <button type="button" class="@(S.RevivesMin == 0 && S.RevivesMax == 0 ? "on" : "")" @onclick="ToggleNoRevives">부활 0회</button>
                 </div>
                 <div class="tj-mode">
                     <span>희귀도 (하나라도)</span>
@@ -93,7 +93,7 @@
                     <button type="button" class="@(S.Corrupted == true ? "on" : "")" @onclick="() => SetCorrupted(true)">타락만</button>
                     <button type="button" class="@(S.Corrupted == false ? "on" : "")" @onclick="() => SetCorrupted(false)">타락 안 된 것만</button>
                 </div>
-                <p class="tj-help">경로석은 옵션이 많을수록 부활 횟수가 줄어서, 부활 횟수 0이면 옵션 6개 이상이에요. 타락으로 7~8개가 붙은 것도 똑같이 0이라 6개와 구분하지 못해요.</p>
+                <p class="tj-help">경로석은 옵션이 많을수록 부활 횟수가 줄어드는 편이라, 부활 0회로 찾으면 옵션이 많은 경로석이 주로 나와요. 다만 옵션이 6개인데 부활 횟수가 남아 있는 경로석도 있어서 옵션 개수를 정확히 고르지는 못해요.</p>
             </section>
         }
 
@@ -500,7 +500,7 @@
         await Changed();
     }
 
-    async Task SixMods()
+    async Task ToggleNoRevives()
     {
         // 다시 누르면 풉니다.
         var on = S.RevivesMin == 0 && S.RevivesMax == 0;

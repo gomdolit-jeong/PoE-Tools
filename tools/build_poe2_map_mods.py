@@ -51,7 +51,7 @@ WAYSTONE_HEADERS = [
     ("effectiveness", "몬스터 효율", "Monster Effectiveness", "몬스터 효율"),
 ]
 # 머리 줄이 아닌 경로석 위쪽 줄(정규식 글자가 여기에 걸리면 안 됨)
-WAYSTONE_OTHER_LINES = [("Revives Available", "부활 횟수"), ("Waystone Tier", "경로석 등급"),
+WAYSTONE_OTHER_LINES = [("Monster Level", "몬스터 레벨"), ("Revives Available", "부활 횟수"), ("Waystone Tier", "경로석 등급"),
                         ("Item Level", "아이템 레벨"), ("Rarity", "아이템 희귀도"), ("Corrupted", "타락")]
 
 
@@ -91,19 +91,20 @@ def placeholders(text: str) -> str:
     return re.sub(r"[+-]?(?:#|\d+(?:\.\d+)?)", "#", text).strip()
 
 
+def stats(url: str) -> list[dict]:
+    """EE2 옵션 데이터(한 줄에 JSON 하나). 1.0부터 글자가 같은 옵션 여러 개를 {"resolve", "stats": [...]} 한 줄로 묶은 것은 풉니다."""
+    rows = [json.loads(raw) for raw in fetch(url).splitlines() if raw.strip()]
+    return [stat for row in rows for stat in (row["stats"] if "stats" in row else [row])]
+
+
 def trade_text() -> dict[str, set[str]]:
     """거래소 영어 문구(key) → 같은 옵션의 한국어 문구(key)들. 한국어 줄 순서가 영어와 다를 때 짝을 찾는 데 씁니다.
     같은 옵션의 다른 모양(값이 1일 때의 단수형 등, 반대 뜻 "reduced"는 뺌)은 VARIANTS에 모읍니다."""
     korean: dict[str, list[dict]] = {}
-    for raw in fetch(EE2_KO_STATS).splitlines():
-        if raw.strip():
-            stat = json.loads(raw)
-            korean.setdefault(stat["ref"], stat["matchers"])
+    for stat in stats(EE2_KO_STATS):
+        korean.setdefault(stat["ref"], stat["matchers"])
     result: dict[str, set[str]] = {}
-    for raw in fetch(EE2_STATS).splitlines():
-        if not raw.strip():
-            continue
-        stat = json.loads(raw)
+    for stat in stats(EE2_STATS):
         ko_matchers = korean.get(stat["ref"], [])
         same = [m for m in stat["matchers"] if not m.get("negate")]
         same_ko = [m for m in ko_matchers if not m.get("negate")]

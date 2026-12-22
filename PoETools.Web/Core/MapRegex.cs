@@ -474,7 +474,7 @@ public static class MapRegexBuilder
 
     /// <summary>
     /// 경로석 부활 횟수 <paramref name="min"/>~<paramref name="max"/>(0~9). 머리 줄 "Revives Available: 2"·"부활 횟수: 2".
-    /// 옵션이 많을수록 줄어서 0이면 옵션 6개 이상(6·7·8개는 구분 못 함).
+    /// 옵션이 많을수록 줄어드는 편이지만, 옵션 6개에 부활 2인 1.0 경로석도 있어 옵션 개수와 정확히 맞지는 않는다.
     /// </summary>
     public static string RevivesRange(int min, int max, MapLanguage language)
     {
