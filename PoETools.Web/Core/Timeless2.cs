@@ -76,8 +76,8 @@ public sealed record Tree2Data(string TreeVersion, Dictionary<string, double[]> 
 /// <summary>PoE 2 패시브 트리와 반경 계산 (tools/build_timeless2_tree.py로 만든 데이터)</summary>
 public sealed class Timeless2Tree
 {
-    // PoB-PoE2 Data.lua: 매우 넓은 반경 1500 × PassiveTreeJewelDistanceMultiplier 1.2
-    public const double Radius = 1800;
+    // PoB-PoE2 Data.lua: 매우 넓은 반경 1500 × PassiveTreeJewelDistanceMultiplier 0.84 (1.0에서 반경 30% 감소, 그전은 1.2)
+    public const double Radius = 1260;
 
     public Tree2Data Data { get; }
     public IReadOnlyDictionary<int, Tree2Node> Nodes { get; }
